@@ -11,7 +11,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | Document | Section | Status |
 |---|---|---|
 | Bipolar 2018 (Yatham et al., *Bipolar Disorders* 2018;20:97-170) | 1. How to read the guideline | Ready (1.0.0) |
-| | 2. Foundations of management | To do |
+| | 2. Foundations of management | Ready (1.7.0) |
 | | 3. Acute mania | Ready (1.0.0) |
 | | 4. Acute bipolar I depression | Ready (1.1.0) |
 | | 5. Maintenance | Ready (1.2.0) |
@@ -27,7 +27,7 @@ Study content comes only from the guidelines, in the app's own words, with journ
 - **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
 - **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with a reason for every wrong answer, Timed exam, Group quiz link, Weak topics with drills.
 - **While reading**: 2-minute summary, step tracker, Check yourself, bookmarks, pre-test and post-test, Report an error. Confidence ratings (Guessed, Unsure, Sure) are optional.
-- **Look it up**: Next-step finder, Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view (with side-effect features), One drug every phase, Why this line?, High yield, Glossary.
+- **Look it up**: Next-step finder, Diagnostic helper, Look-alikes (with case drill), Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view (with side-effect features), One drug every phase, Why this line?, High yield, Glossary.
 - Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
 
 ## Files
@@ -37,10 +37,12 @@ index.html, css/app.css          shell and styles
 js/app.js                        shared shell (menu, search, theme, backup, router)
 js/screens.js                    main study and tool screens
 js/extras.js                     look-up tools from 1.5.0; js/pdf.js builds the handouts
+js/dx.js                         diagnostic helper and look-alikes (1.7.0); ticks are never saved
 js/learn.js                      learning layer: bookmarks, checks, confidence, weak topics, exam, pre/post-test, group quiz
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js, -s3 to -s6, -s8   reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js to -s6, -s8        reading, high yield, cards, quiz, glossary for a section
+                                 (bd-s2.js also holds CM.look, CM.lookQ and CM.dx)
                                  (bd-s8.js also holds CM.safety: Table 24, monitoring, levels, drug risks and side-effect features)
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points

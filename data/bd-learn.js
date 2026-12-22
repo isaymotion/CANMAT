@@ -1,4 +1,4 @@
-/* Learning layer for Bipolar 2018: why each wrong quiz choice is wrong (Sections 6 and 8 keep theirs in bd-s6.js and bd-s8.js), and which flashcards check each reading block. */
+/* Learning layer for Bipolar 2018: why each wrong quiz choice is wrong (Sections 2, 6 and 8 keep theirs in their own files), and which flashcards check each reading block. */
 CM.wrong = {
   'bd/1': {
     q1: ['Level 1 needs that result replicated, or a meta-analysis with a narrow confidence interval.', '', 'Level 3 covers smaller RCTs, with 10 to 29 patients per arm.', 'Level 4 is for uncontrolled trials, anecdotal reports or expert opinion.'],
@@ -66,6 +66,27 @@ CM.checks = {
     nospec: ['nospec', 'notrec'],
     rank: ['rank'],
     words: ['adj', 'ms']
+  },
+  'bd/2': {
+    fprev: ['prev'],
+    fage: ['onset', 'early', 'late'],
+    fburd: ['half', 'young'],
+    fspec: ['spect', 'nos'],
+    fspecif: ['spdep', 'spcrs'],
+    fstage: ['prog', 'stage', 'stuse'],
+    fmiss: ['delay', 'misdx', 'over'],
+    fclue: ['clsl', 'clco', 'cluni'],
+    fscr: ['mdq', 'conf'],
+    fmim: ['lbpd', 'lpsy', 'lmed'],
+    fsui: ['srate', 'sdis'],
+    fsuif: ['ssex', 'ssig'],
+    fsuit: ['sscale', 'srx'],
+    fcdm: ['cdm', 'team'],
+    fstig: ['self'],
+    fpsy: ['pe1', 'mania'],
+    fpe: ['pedose', 'pewhen', 'pecbt'],
+    ftalk: ['cbtw', 'fftw', 'ips'],
+    fpeer: ['peer', 'frm']
   },
   'bd/3': {
     present: ['dur', 'irrit', 'critA'],
@@ -143,6 +164,6 @@ CM.checks = {
   }
 };
 /* "If you only have 2 minutes": index of each section's high-yield facts to show at the top. */
-CM.two = { 'bd/1': [0, 4, 5, 6, 7], 'bd/3': [1, 2, 3, 7, 9], 'bd/4': [4, 6, 7, 11, 12], 'bd/5': [5, 6, 7, 8, 3], 'bd/6': [0, 5, 6, 10, 13], 'bd/8': [3, 4, 7, 9, 14] };
+CM.two = { 'bd/1': [0, 4, 5, 6, 7], 'bd/2': [1, 6, 7, 12, 16], 'bd/3': [1, 2, 3, 7, 9], 'bd/4': [4, 6, 7, 11, 12], 'bd/5': [5, 6, 7, 8, 3], 'bd/6': [0, 5, 6, 10, 13], 'bd/8': [3, 4, 7, 9, 14] };
 /* Reading blocks that are CANMAT's steps 1 to 5, for the step tracker. */
 CM.steps = { 'bd/3': ['step1', 'step2', 'step3', 'step4', 'step5'], 'bd/4': ['dstep1', 'dstep2', 'dstep3', 'dstep4', 'dstep5'], 'bd/5': ['mstep1', 'mstep2', 'mstep3', 'mstep4', 'mstep5'] };

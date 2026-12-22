@@ -6,7 +6,7 @@ window.CM.guidelines = [
     cite: 'Yatham LN, Kennedy SH, Parikh SV, et al. Bipolar Disorders. 2018;20:97–170.', url: 'https://doi.org/10.1111/bdi.12609',
     sections: [
       { id: '1', title: 'How to read the guideline', pages: '98–100', ready: true, blurb: 'Levels of evidence, lines of treatment and the ranking' },
-      { id: '2', title: 'Foundations of management', pages: '100–108', blurb: 'Epidemiology, diagnosis, suicide risk, psychosocial care' },
+      { id: '2', title: 'Foundations of management', pages: '100–108', ready: true, blurb: 'Epidemiology, diagnosis, suicide risk, psychosocial care' },
       { id: '3', title: 'Acute mania', pages: '108–114', ready: true, blurb: 'Agitation, the five steps, and matching treatment to the patient' },
       { id: '4', title: 'Acute bipolar I depression', pages: '114–121', ready: true, blurb: 'The five steps, antidepressant rules, and matching treatment to the patient' },
       { id: '5', title: 'Maintenance', pages: '121–126', ready: true, blurb: 'Preventing recurrence, adherence, long-term choices' },

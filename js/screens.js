@@ -52,7 +52,7 @@ window.SCREENS = function (S) {
   PKEYS.forEach(function (k) { var t = PHASES[k].tb; if (t.flat) t.other.forEach(function (r) { r.grp = 'l' + r.line; }); });
   /* Traps, ladder cases and why cards are filed by section, and one section can hold two phases. */
   var SECTS = []; PKEYS.forEach(function (k) { var P = PHASES[k]; if (!SECTS.some(function (x) { return x.s === P.s; })) SECTS.push({ s: P.s, tab: P.s === '6' ? 'Bipolar II' : P.tab }); });
-  SECTS.push({ s: '8', tab: 'Safety and monitoring' });   // traps and why cards, but no treatment table or ladder
+  SECTS.unshift({ s: '2', tab: 'Foundations' }); SECTS.push({ s: '8', tab: 'Safety and monitoring' });   // traps and why cards, but no treatment table or ladder
   function sectOf(s) { return SECTS.filter(function (x) { return x.s === s; })[0]; }
   /* Section 8's patient features, turned into tags for each phase from the drug ids in every row. */
   PKEYS.forEach(function (k) {
@@ -116,6 +116,8 @@ window.SCREENS = function (S) {
   ];
   var TOOLS = [
     { label: 'Next-step finder', href: '#/next', icon: 'compass', d: 'Phase and what has been tried, to the step CANMAT gives', meta: 'Six phases' },
+    { label: 'Diagnostic helper', href: '#/dx', icon: 'search2', d: 'Sort out a depression or a possible high, step by step', meta: 'Depressed, or high' },
+    { label: 'Look-alikes', href: '#/look', icon: 'users2', d: 'What separates bipolar disorder from its mimics, with a drill', meta: CM.look.length + ' conditions' },
     { label: 'Same drug, different answer', href: '#/same', icon: 'split', d: 'Bipolar I beside bipolar II', meta: 'Depression, maintenance' },
     { label: 'One-page summaries', href: '#/one', icon: 'page', d: 'The line-up and watch-outs, for duty', meta: 'Five phases' },
     { label: 'Numbers to know', href: '#/numbers', icon: 'hash', d: 'Targets, time limits and rates, with a drill', meta: CM.numbers.length + ' numbers' },
@@ -134,6 +136,7 @@ window.SCREENS = function (S) {
   TOOLS.forEach(function (x) { nav.push({ label: x.label, href: x.href, icon: x.icon, group: 'Reference', tile: false }); });
   S.addNav(nav);
   S.icons({
+    search2: '<path d="M5 4v5a5 5 0 0 0 10 0V4M10 14v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>', users2: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13 14.5A5.5 5.5 0 0 1 21.5 19"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', split: '<path d="M12 4v16M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5"/>', page: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/>', hash: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M4 15h16"/>', print: '<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', flag: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>', ribbon: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
     steps: '<path d="M4 20h4v-5h4v-5h4V5h4"/>', alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
@@ -154,7 +157,7 @@ window.SCREENS = function (S) {
     var d = dueCount(), n = Math.min(newLeft(), fresh(CARDS).length);
     return '<a class="resume resume--plain" href="#/cards"><span class="resume__ico">' + icon('cards', '') + '</span><span class="resume__body"><span class="resume__k">Today’s review</span><span class="resume__t">' + (d + n ? d + ' due, ' + n + ' new' : 'All done for today') + '</span></span>' + icon('chevron', 'resume__go') + '</a>' +
       '<h2 class="home2__sub">Practice</h2><div class="hubs hubs--3">' + PRACTICE.slice(0, 4).concat(PRACTICE.slice(6)).map(hub).join('') + '</div>' +
-      '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 8).map(hub).join('') + '</div>' +
+      '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 10).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Guidelines</h2>' + CM.guidelines.map(function (g) { var n = g.sections.filter(function (s) { return s.ready; }).length;
         return g.soon ? '<div class="hub hub--soon hub--row"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">Coming after the bipolar guideline</span></div>' : '<a class="hub hub--row" href="#/read"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">' + n + ' of ' + g.sections.length + ' sections ready</span></a>'; }).join('');
   };
@@ -503,5 +506,6 @@ window.SCREENS = function (S) {
   var API = { $: $, $$: $$, md: md, plain: plain, pg: pg, head: head, page: page, READY: READY, meta: meta, sec: sec, player: player, quizItems: quizItems, trapItem: trapItem, miss: miss, setBest: setBest, hook: HOOK, PHASES: PHASES, PKEYS: PKEYS, LINE: LINE, lineTag: lineTag, lvText: lvText, lvCell: lvCell, solo: solo, drugRows: drugRows };
   if (window.LEARN) window.LEARN(S, API);
   if (window.EXTRAS) window.EXTRAS(S, API);
+  if (window.DX) window.DX(S, API);
   PRACTICE.concat(TOOLS).forEach(function (p) { S.search({ title: p.label, kind: 'Tool', href: p.href, text: p.d }); });
 };

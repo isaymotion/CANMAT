@@ -3,6 +3,17 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018: foundations and diagnosis',
+    items: [
+      { type: 'content', text: 'Section 2, foundations of management: how common it is, DSM-5 types and specifiers, missed diagnosis, suicide risk, long-term care and psychosocial treatment. Includes 47 flashcards, 16 quiz questions, 20 traps and 6 “Why this line?” cards.', href: '#/read/bd/2' },
+      { type: 'feature', text: 'Diagnostic helper: tick the clues in a depressed patient, or work through a possible high, and see what the guideline points to.', href: '#/dx' },
+      { type: 'feature', text: 'Look-alikes: nine conditions that can pass for bipolar disorder, what separates each, and questions to ask, with an 11-case drill.', href: '#/look' },
+      { type: 'content', text: '17 new numbers, five new notes on where the article disagrees, and three new PDF handouts.', href: '#/handouts' }
+    ]
+  },
+  {
     version: '1.6.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: safety and monitoring',
