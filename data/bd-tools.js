@@ -248,7 +248,7 @@
     { id: 'fast', t: 'Needs a fast response, severe or at risk', fav: COMBO, say: 'Lithium or divalproex plus an atypical antipsychotic.', p: '113' },
     { id: 'part', t: 'Partial response to monotherapy before', fav: COMBO, say: 'Combination therapy is recommended.', p: '113' },
     { id: 'rc', t: 'Rapid cycling', fav: [], say: 'No first-line agent is superior acutely. Check thyroid function, stop antidepressants and stimulants (gradually if the severity allows), and choose by maintenance effectiveness. Combinations are often needed.', p: '114' },
-    { id: 'child', t: 'Childbearing potential', caut: ['dvp', 'cbz', 'qtpc', 'aric', 'risc', 'asnc', 'olzc', 'lidvp'], say: 'Caution with divalproex (teratogenic) and carbamazepine. For combinations, the article’s footnote names only divalproex. That does not make lithium risk-free in pregnancy, which Section 7 covers (not yet in this app).', p: '111, 113' },
+    { id: 'child', t: 'Childbearing potential', caut: ['dvp', 'cbz', 'qtpc', 'aric', 'risc', 'asnc', 'olzc', 'lidvp'], say: 'Caution with divalproex (teratogenic) and carbamazepine. For combinations, the article’s footnote names only divalproex. Avoid divalproex in pregnancy. Lithium in the first trimester calls for a fetal ultrasound.', p: '111, 113, 132' },
     { id: 'lifail', t: 'Lithium did not work before', caut: ['li'], say: 'Previous non-response is a named reason not to start with lithium.', p: '112' },
     { id: 'ad', t: 'Taking an antidepressant', say: 'Stop it. If this is the first-ever mania, observe for a period and get collateral information before confirming bipolar disorder.', p: '110' },
     { id: 'oncbz', t: 'Already taking carbamazepine', caut: ['olz', 'ris'], say: 'Carbamazepine induces enzymes; trials of added olanzapine and risperidone were negative, so no specific recommendation is made.', p: '113' },
@@ -272,7 +272,7 @@
     { id: 'adman', t: 'Past mania or hypomania on an antidepressant', caut: ['dssri', 'dofc'], say: 'Ideally avoid antidepressants, or use them cautiously. Olanzapine-fluoxetine is tagged by this app because it contains one.', p: '118' },
     { id: 'rc', t: 'Rapid cycling', caut: ['dssri', 'dofc'], say: 'No agent has specific evidence for acute depression in rapid cycling. Check thyroid function, and stop antidepressants, stimulants and drugs of abuse. Choose by acute and maintenance effectiveness. Lithium, divalproex, olanzapine and quetiapine look comparable in maintenance; lamotrigine did not beat placebo. Olanzapine-fluoxetine is tagged by this app because it contains an antidepressant.', p: '118, 120' },
     { id: 'refr', t: 'Treatment-refractory', fav: ['dect'], say: 'Consider ECT particularly.', p: '118' },
-    { id: 'child', t: 'Childbearing potential', caut: ['dlurc', 'ddvp'], say: 'Caution with divalproex and carbamazepine. For lurasidone + Li/DVP, the article’s footnote names only divalproex. That does not make lithium risk-free in pregnancy, which Section 7 covers (not yet in this app).', p: '116' },
+    { id: 'child', t: 'Childbearing potential', caut: ['dlurc', 'ddvp'], say: 'Caution with divalproex and carbamazepine. For lurasidone + Li/DVP, the article’s footnote names only divalproex. Avoid divalproex in pregnancy. Lithium in the first trimester calls for a fetal ultrasound.', p: '116, 132' },
     { id: 'season', t: 'Seasonal pattern', say: 'No agent is superior, although the article’s sentence refers to manic episodes. Adjunctive light therapy is third line for bipolar depression in general.', p: '119–121' }
   ];
 
@@ -291,7 +291,7 @@
     { id: 'atyp', t: 'Atypical illness or schizoaffective disorder', fav: ['mcbz'], say: 'Carbamazepine responders were more likely to have these, or bipolar II, in a trial against lithium.', p: '126' },
     { id: 'rc', t: 'Rapid cycling', caut: ['mltg'], say: 'Stop stimulants and antidepressants, and treat hypothyroidism. One mood stabilizer is often not enough. Lamotrigine did not beat placebo in maintenance for rapid cycling.', p: '120, 126' },
     { id: 'nonad', t: 'Does not take oral medication', fav: ['mariom', 'mris', 'mrisa'], say: 'Start with psychoeducation. If that fails, offer a long-acting injectable.', p: '126' },
-    { id: 'child', t: 'Childbearing potential', caut: ['mdvp', 'mcbz', 'mqtpc', 'maric', 'mlurc', 'mzipc'], say: 'Caution with divalproex and carbamazepine. For combinations, the article’s footnote names only divalproex. That does not make lithium risk-free in pregnancy, which Section 7 covers (not yet in this app).', p: '123' },
+    { id: 'child', t: 'Childbearing potential', caut: ['mdvp', 'mcbz', 'mqtpc', 'maric', 'mlurc', 'mzipc'], say: 'Caution with divalproex and carbamazepine. For combinations, the article’s footnote names only divalproex. Avoid divalproex in pregnancy. Lithium in the first trimester calls for a fetal ultrasound.', p: '123, 132' },
     { id: 'ad', t: 'Taking an antidepressant', say: 'Long-term use is not recommended. But if the patient is stable on a combination that includes one, withdrawing it may destabilize them.', p: '122' },
     { id: 'refr', t: 'Seems treatment-refractory', say: 'Check adherence, dose and duration, and comorbidity first. Adjunctive clozapine (third line) has helped treatment-resistant patients.', p: '125–126' }
   ];
@@ -307,7 +307,7 @@
     { id: 'refr', t: 'First- and second-line drugs have failed', fav: ['2ect', '2ket'], say: 'ECT suits treatment-refractory illness, and ketamine may be considered.', p: '129' },
     { id: 'slow', t: 'Can accept a slow start', fav: ['2ltg'], say: 'Lamotrigine is recommended particularly for these patients.', p: '128' },
     { id: 'lilow', t: 'On lithium, level below 0.8 mEq/L', say: 'A level of 0.8 to 1.2 mEq/L seems most likely to help. Optimize it before you call lithium a failure.', p: '127' },
-    { id: 'child', t: 'Childbearing potential', caut: ['2dvp'], say: 'Caution with divalproex because it can harm the fetus. This advice comes from the bipolar I sections. Pregnancy is covered in Section 7, not yet in this app.', p: '113, 116' }
+    { id: 'child', t: 'Childbearing potential', caut: ['2dvp'], say: 'Caution with divalproex because it can harm the fetus. This advice comes from the bipolar I sections. Avoid divalproex in pregnancy.', p: '113, 116, 132' }
   ];
   CM.fitB2m = [
     { id: 'resp', t: 'Responded to a drug in the acute phase', say: 'Let the acute response guide the maintenance choice.', p: '129' },
@@ -319,7 +319,7 @@
     { id: 'rc', t: 'Rapid cycling', fav: ['3ltg'], say: 'Lamotrigine kept more bipolar II patients stable than placebo (post hoc). In another trial that mixed bipolar I and II, lithium and divalproex were equally effective.', p: '129–130' },
     { id: 'mix', t: 'Mixed symptoms, or past antidepressant-induced hypomania', caut: B2MAD, say: 'The authors advise avoiding antidepressants in these patients. They say so when discussing depression.', p: '127' },
     { id: 'lilow', t: 'On lithium, level around 0.7 mEq/L', say: 'The positive trials used 0.8 to 1.2 mEq/L. At a mean of 0.7, lithium did worse than fluoxetine and venlafaxine.', p: '129–130' },
-    { id: 'child', t: 'Childbearing potential', caut: ['3dvp', '3cbz'], say: 'Caution with divalproex and carbamazepine. This advice comes from the bipolar I tables. Pregnancy is covered in Section 7, not yet in this app.', p: '123' }
+    { id: 'child', t: 'Childbearing potential', caut: ['3dvp', '3cbz'], say: 'Caution with divalproex and carbamazepine. This advice comes from the bipolar I tables. Avoid divalproex in pregnancy.', p: '123, 132' }
   ];
   CM.why = [
     { id: 'f-delay', s: '2', t: 'Why does a bipolar diagnosis take up to 10 years?', a: ['Patients are more likely to seek help when **depressed**. They may not remember highs, or may not see them as illness. Recall and insight are at their worst during acute depression.', 'Symptoms also shift over time, comorbidity is common, and some patients have not had a high yet. Ask every depressed patient, ask the family, and ask **again** later.'], take: 'If you do not ask about highs, you will not hear about them.', p: '102–103, 114–115' },

@@ -14,7 +14,8 @@ window.LEARN = function (S, X) {
     return [id, new RegExp((id === 'fluoxetine' ? '' : '\\b') + '(?:' + src + ')\\b', 'i')];
   });
   function topicsOf(sec, text) { return ['s' + sec].concat(WORDS.filter(function (w) { return w[1].test(text); }).map(function (w) { return w[0]; })); }
-  function topicName(t) { var m = /^s(\d)$/.exec(t); if (!m) return CM.drugNames[t]; var x = X.sec('bd', m[1]); return x ? title(x) : t; }
+  var SECT = /^s([a-z]?\d+)$/;
+  function topicName(t) { var m = SECT.exec(t); if (!m) return CM.drugNames[t]; var x = X.sec(X.gOf(m[1]), m[1]); return x ? title(x) : t; }
   /* Last 20 outcomes per topic: r right, w wrong, c wrong but sure, g right but guessed (counts as a miss) */
   function log(topics, ch) { var L = store.get('topics', {}) || {}; topics.forEach(function (t) { L[t] = ((L[t] || '') + ch).slice(-20); }); store.set('topics', L); }
   function missN(s) { return s.replace(/r/g, '').length; }
@@ -74,9 +75,9 @@ window.LEARN = function (S, X) {
   TITLES.weak = 'Weak topics';
   VIEWS.weak = function () {
     var L = store.get('topics', {}) || {}, list = Object.keys(L).filter(function (t) { return topicName(t) && L[t].length >= 3 && missN(L[t]); }).map(function (t) { return { t: t, n: L[t].length, m: missN(L[t]), c: L[t].split('c').length - 1 }; }).sort(function (a, b) { return b.m / b.n - a.m / a.n || b.n - a.n; });
-    function row(r) { var sec = /^s(\d)$/.exec(r.t), pc = Math.round(100 * r.m / r.n), n = drillItems(r.t).length;
-      return '<li class="wk"><div class="wk__h"><strong>' + esc(topicName(r.t)) + '</strong><span>' + r.m + ' of the last ' + r.n + ' missed</span></div><div class="meter__bar"><span style="width:' + pc + '%"></span></div>' + (r.c ? '<p class="wk__c">Sure but wrong: ' + r.c + '</p>' : '') + '<p>' + (n ? '<a class="btn" href="#/drill/' + r.t + '">Drill ' + n + ' questions</a> ' : '') + '<a class="btn" href="' + (sec ? '#/read/bd/' + sec[1] : '#/drug/' + r.t) + '">' + (sec ? 'Read it again' : 'Drug page') + '</a></p></li>'; }
-    var a = list.filter(function (r) { return /^s\d$/.test(r.t); }), b = list.filter(function (r) { return !/^s\d$/.test(r.t); }).slice(0, 12);
+    function row(r) { var sec = SECT.exec(r.t), pc = Math.round(100 * r.m / r.n), n = drillItems(r.t).length;
+      return '<li class="wk"><div class="wk__h"><strong>' + esc(topicName(r.t)) + '</strong><span>' + r.m + ' of the last ' + r.n + ' missed</span></div><div class="meter__bar"><span style="width:' + pc + '%"></span></div>' + (r.c ? '<p class="wk__c">Sure but wrong: ' + r.c + '</p>' : '') + '<p>' + (n ? '<a class="btn" href="#/drill/' + r.t + '">Drill ' + n + ' questions</a> ' : '') + '<a class="btn" href="' + (sec ? '#/read/' + X.gOf(sec[1]) + '/' + sec[1] : '#/drug/' + r.t) + '">' + (sec ? 'Read it again' : 'Drug page') + '</a></p></li>'; }
+    var a = list.filter(function (r) { return SECT.test(r.t); }), b = list.filter(function (r) { return !SECT.test(r.t); }).slice(0, 12);
     return page(head('Weak topics', 'Your weakest first, from the last 20 answers on each topic in the quiz, exam, traps, drills, ladder and flashcards. A lucky guess counts as a miss.') + (list.length ? (a.length ? '<h2>By section</h2><ol class="wks">' + a.map(row).join('') + '</ol>' : '') + (b.length ? '<h2>By treatment</h2><ol class="wks">' + b.map(row).join('') + '</ol>' : '') + '<p><button type="button" class="link-btn" id="wreset">Clear this record</button></p>' : '<div class="empty"><h2>Nothing to show yet</h2><p>A topic appears once you have answered it three times and missed at least one.</p><p><a class="btn btn--solid" href="#/quiz">Take a quiz</a></p></div>'), 'narrow');
   };
   AFTER.weak = function () { var b = $('#wreset'); if (b) b.addEventListener('click', function () { if (window.confirm('Clear your weak-topic record? Flashcards and best scores stay.')) { store.set('topics', {}); S.rerender(); } }); };
@@ -115,7 +116,7 @@ window.LEARN = function (S, X) {
     if (E.o.done) E.o.done(ok, E.items.length, by);
     var keys = Object.keys(by).sort(function (a, b) { return by[a][0] / by[a][1] - by[b][0] / by[b][1]; });
     box.innerHTML = '<div class="empty"><h2 tabindex="-1">' + ok + ' of ' + E.items.length + '</h2>' + (late ? '<p>Time is up.</p>' : '') + (E.o.msg ? '<p>' + E.o.msg(ok, E.items.length) + '</p>' : '') + '<p>' + E.o.exit + (bad.length && !E.o.quiet ? ' <button type="button" class="btn" id="rm">Practise the misses</button>' : '') + (E.key === 'exam' ? ' <button type="button" class="btn" id="xag">New exam</button>' : '') + '</p></div>' +
-      (keys.length > 1 ? '<h2>By section, weakest first</h2><div class="table-wrap"><table><tbody>' + keys.map(function (k) { return '<tr><th scope="row"><a href="#/read/bd/' + k + '">' + esc(topicName('s' + k)) + '</a></th><td>' + by[k][0] + ' of ' + by[k][1] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + H.confTable(conf) +
+      (keys.length > 1 ? '<h2>By section, weakest first</h2><div class="table-wrap"><table><tbody>' + keys.map(function (k) { return '<tr><th scope="row"><a href="#/read/' + X.gOf(k) + '/' + k + '">' + esc(topicName('s' + k)) + '</a></th><td>' + by[k][0] + ' of ' + by[k][1] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + H.confTable(conf) +
       (E.o.quiet ? '' : '<h2>Review</h2><ol class="rev">' + E.items.map(function (it, i) { var a = E.ans[i], good = a != null && it.c[a].ok === true, r = it.c.filter(function (c) { return c.ok === true; })[0];
         return '<li class="' + (good ? 'is-g' : 'is-b') + '"><details' + (good ? '' : ' open') + '><summary>' + it.q + '</summary>' + (good ? '' : '<p>You chose: ' + (a == null ? 'no answer' : it.c[a].t) + '.' + (a != null && it.c[a].why ? ' ' + esc(it.c[a].why) : '') + '</p>') + '<p><b>' + r.t + '.</b> ' + it.why + ' ' + pg(it.p) + '</p></details></li>'; }).join('') + '</ol>');
     if ($('#xag', box)) $('#xag', box).addEventListener('click', function () { S.rerender(); window.scrollTo(0, 0); });
@@ -158,14 +159,14 @@ window.LEARN = function (S, X) {
 
   /* ---------- Group quiz: everyone who opens the link gets the same questions ---------- */
   TITLES.group = 'Group quiz';
-  function groupItems(code) { var all = quizPool(); return String(code || '').split('-').map(function (k) { return all.filter(function (i) { return i.miss === 'bd' + k.replace('.', '/'); })[0]; }).filter(Boolean); }
+  function groupItems(code) { var all = quizPool(); return String(code || '').split('-').map(function (k) { return all.filter(function (i) { return i.miss === X.gOf(k.split('.')[0]) + k.replace('.', '/'); })[0]; }).filter(Boolean); }
   VIEWS.group = function (code) { return page(crumb('#/exam', 'Timed exam') + head('Group quiz', code ? 'Everyone with this link gets the same questions. Compare scores at the end.' : 'Make a link to 10 questions and send it to your group.') + '<div id="ex"></div>', 'narrow'); };
   AFTER.group = function (code) {
     var box = $('#ex'), items = groupItems(code);
     if (!items.length) {
       box.innerHTML = (code ? '<p>This link has no questions this version recognizes.</p>' : '') + '<p class="exset"><label>From <select id="gs"><option value="">All sections</option>' + READY.map(function (x) { return '<option value="' + x.id + '">' + esc(title(x)) + '</option>'; }).join('') + '</select></label></p><p><button type="button" class="btn btn--solid" id="gm">Make a link</button></p><div id="gl" aria-live="polite"></div>';
       $('#gm').addEventListener('click', function () {
-        var v = $('#gs').value, l = S.shuffle(X.quizItems(READY.filter(function (x) { return !v || x.id === v; }))).slice(0, 10), h = '#/group/' + l.map(function (i) { return i.miss.replace('bd', '').replace('/', '.'); }).join('-'), url = location.href.split('#')[0] + h;
+        var v = $('#gs').value, l = S.shuffle(X.quizItems(READY.filter(function (x) { return !v || x.id === v; }))).slice(0, 10), h = '#/group/' + l.map(function (i) { return i.sec + '.' + i.miss.split('/')[1]; }).join('-'), url = location.href.split('#')[0] + h;
         $('#gl').innerHTML = '<p class="glink">' + esc(url) + '</p><p><button type="button" class="btn btn--solid" id="gc">' + (navigator.share ? 'Share' : 'Copy link') + '</button> <a class="btn" href="' + h + '">Open it</a></p>';
         $('#gc').addEventListener('click', function () { var b = this; if (navigator.share) navigator.share({ title: 'CANMAT group quiz', url: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the link above'; }); });
       }); return;

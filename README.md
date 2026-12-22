@@ -16,7 +16,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 4. Acute bipolar I depression | Ready (1.1.0) |
 | | 5. Maintenance | Ready (1.2.0) |
 | | 6. Bipolar II disorder | Ready (1.3.0) |
-| | 7. Specific populations | To do |
+| | 7. Specific populations | Ready (1.8.0) |
 | | 8. Safety and monitoring | Ready (1.6.0) |
 | MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | | After bipolar |
 
@@ -41,9 +41,10 @@ js/dx.js                         diagnostic helper and look-alikes (1.7.0); tick
 js/learn.js                      learning layer: bookmarks, checks, confidence, weak topics, exam, pre/post-test, group quiz
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js to -s6, -s8        reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js to -s8             reading, high yield, cards, quiz, glossary for a section
                                  (bd-s2.js also holds CM.look, CM.lookQ and CM.dx)
                                  (bd-s8.js also holds CM.safety: Table 24, monitoring, levels, drug risks and side-effect features)
+data/bd-s7-tools.js              Section 7: youth and older-adult tables, cases, traps, why cards, look-ups (CM.preg and CM.comorb are in bd-s7.js)
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/bd-learn.js                 wrong-answer reasons, check-yourself cards, 2-minute facts, step ids

@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.8.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018 is complete: specific populations',
+    items: [
+      { type: 'content', text: 'Section 7, specific populations: pregnancy and breastfeeding, youth, older adults, and comorbid conditions. Includes 62 flashcards, 22 quiz questions, 5 ladder cases, 26 traps and 8 “Why this line?” cards.', href: '#/read/bd/7' },
+      { type: 'feature', text: 'Youth and older adults now have their own evidence maps, patient-fit view, next-step finder, one-page summaries and line drills.', href: '#/map/ym' },
+      { type: 'feature', text: 'Same drug, different answer now compares adults with youth and older adults.', href: '#/same/agem' },
+      { type: 'feature', text: 'Evidence map has a Comorbidity tab: alcohol and drug use, anxiety, OCD, personality disorders and ADHD.', href: '#/map/comorbid' },
+      { type: 'feature', text: 'Drug pages show use in comorbid conditions, and the old FDA pregnancy and breastfeeding categories.', href: '#/drug/lithium' },
+      { type: 'content', text: 'Two new look-alikes, ODD and DMDD, 22 new numbers, five new notes on where the article disagrees, and new PDF handouts.', href: '#/look' }
+    ]
+  },
+  {
     version: '1.7.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: foundations and diagnosis',

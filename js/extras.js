@@ -9,23 +9,30 @@ window.EXTRAS = function (S, X) {
 
   /* ---------- Same drug, different answer ---------- */
   TITLES.same = 'Same drug, different answer';
-  var PAIR = { dep: ['dep', 'b2d', 'Depression'], maint: ['maint', 'b2m', 'Maintenance'] };
+  /* t = tab, c = phases side by side with their column heads. Contrast rows: [treatment, one cell per column..., page, why card] */
+  var PAIR = {
+    dep: { t: 'Depression', c: [['dep', 'Bipolar I'], ['b2d', 'Bipolar II']] }, maint: { t: 'Maintenance', c: [['maint', 'Bipolar I'], ['b2m', 'Bipolar II']] },
+    agem: { t: 'Mania by age', c: [['mania', 'Adults'], ['ym', 'Youth'], ['om', 'Older adults']] }, aged: { t: 'Depression by age', c: [['dep', 'Adults'], ['yd', 'Youth'], ['od', 'Older adults']] }, aget: { t: 'Maintenance by age', c: [['maint', 'Adults'], ['yt', 'Youth']] }
+  };
   function cell(k, id) {
     var all = X.drugRows(id)[k], r = X.solo(all, id), out = r ? [r] : []; if (r && r.line === 0) out = out.concat(all.filter(function (y) { return y.adj && y !== r; }).slice(0, 1));
     if (!r) { var c = all.filter(function (y) { return y.line > 0; })[0]; return c ? '<small>Only as ' + esc(c.name) + '</small><br>' + X.lineTag(c.line) : '<span class="muted">Not listed</span>'; }
     return out.map(function (y) { return (y.adj ? '<small>Added on</small><br>' : y.form ? '<small>Injection</small><br>' : out.length > 1 ? '<small>Alone</small><br>' : '') + X.lineTag(y.line); }).join('<br>');
   }
   VIEWS.same = function (k) {
-    k = PAIR[k] ? k : 'dep'; var P = PAIR[k];
-    var ids = Object.keys(CM.drugNames).filter(function (id) { var r = X.drugRows(id); return r[P[0]].concat(r[P[1]]).some(function (y) { return y.line > 0; }); });
-    return page(head('Same drug, different answer', 'Bipolar I beside bipolar II. MDD joins when its guideline is added.') + tabs('same', [['dep', 'Depression'], ['maint', 'Maintenance']], k) +
-      '<h2>Learn these first</h2><ul class="cmp">' + CM.contrast[k].map(function (c) { return '<li><h3>' + esc(c[0]) + '</h3><dl><div><dt>Bipolar I</dt><dd>' + esc(c[1]) + '</dd></div><div><dt>Bipolar II</dt><dd>' + esc(c[2]) + '</dd></div></dl><p>' + pg(c[3]) + (c[4] ? ' <a href="#/why/' + c[4] + '">Why?</a>' : '') + '</p></li>'; }).join('') + '</ul>' +
-      '<h2>Every recommended treatment</h2><div class="table-wrap"><table class="ag"><thead><tr><th scope="col">Treatment</th><th scope="col">Bipolar I</th><th scope="col">Bipolar II</th></tr></thead><tbody>' + ids.map(function (id) { return '<tr><th scope="row"><a href="#/drug/' + id + '">' + esc(CM.drugNames[id]) + '</a></th><td>' + cell(P[0], id) + '</td><td>' + cell(P[1], id) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="srcnote">“Not listed” means the article does not give the treatment a line for that phase. ' + pg(PH[P[0]].pg + ', ' + PH[P[1]].pg) + '</p>', 'narrow');
+    k = PAIR[k] ? k : 'dep'; var P = PAIR[k], C = P.c, n = C.length;
+    var ids = Object.keys(CM.drugNames).filter(function (id) { var r = X.drugRows(id); return C.some(function (c) { return r[c[0]].some(function (y) { return y.line > 0; }); }); });
+    return page(head('Same drug, different answer', 'The same treatment can change line with the diagnosis or the patient’s age.') + tabs('same', Object.keys(PAIR).map(function (y) { return [y, PAIR[y].t]; }), k) +
+      '<h2>Learn these first</h2><ul class="cmp">' + CM.contrast[k].map(function (c) { return '<li><h3>' + esc(c[0]) + '</h3><dl' + (n > 2 ? ' class="cmp--3"' : '') + '>' + C.map(function (y, i) { return '<div><dt>' + y[1] + '</dt><dd>' + esc(c[i + 1]) + '</dd></div>'; }).join('') + '</dl><p>' + pg(c[n + 1]) + (c[n + 2] ? ' <a href="#/why/' + c[n + 2] + '">Why?</a>' : '') + '</p></li>'; }).join('') + '</ul>' +
+      '<h2>Every recommended treatment</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Every recommended treatment, side by side"><table class="ag"><thead><tr><th scope="col">Treatment</th>' + C.map(function (y) { return '<th scope="col">' + y[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + ids.map(function (id) { return '<tr><th scope="row"><a href="#/drug/' + id + '">' + esc(CM.drugNames[id]) + '</a></th>' + C.map(function (y) { return '<td>' + cell(y[0], id) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="srcnote">“Not listed” means the article does not give the treatment a line for that phase. ' + pg(C.map(function (y) { return PH[y[0]].pg; }).join(', ')) + '</p>', 'narrow');
   };
 
   /* ---------- Next-step finder ---------- */
   TITLES.next = 'Next-step finder';
-  var NEXT = [['mania', 'Acute mania'], ['dep', 'Bipolar I depression'], ['maint', 'Bipolar I maintenance'], ['hypo', 'Hypomania'], ['b2d', 'Bipolar II depression'], ['b2m', 'Bipolar II maintenance']], tried = {};
+  var tried = {};
+  function setOf(k) { return PH[k] ? PH[k].set : 'bd'; }
+  function inSet(k) { var l = PK.filter(function (y) { return PH[y].set === setOf(k); }).map(function (y) { return [y, PH[y].tab]; }); return l; }
+  function nextTabs(k) { var l = inSet(k); if (setOf(k) === 'bd') l.splice(3, 0, ['hypo', 'Hypomania']); return X.setTabs('next', setOf(k)) + tabs('next', l, k); }
   VIEWS.next = function (k, o) {
     k = CM.next[k] ? k : 'mania'; var N = CM.next[k], x = N.opts.filter(function (y) { return y.id === o; })[0], T = tried[k] = tried[k] || {}, out = '';
     if (x) {
@@ -35,7 +42,7 @@ window.EXTRAS = function (S, X) {
         Object.keys(grp).map(function (g) { return '<h2>' + (g === 'mono' ? 'First line, alone' : g === 'combo' ? 'First line, in combination' : { 1: 'First line', 2: 'Second line', 3: 'Third line' }[x.l]) + '</h2>' + (g === 'combo' ? '' : '<p class="muted">Tick what the patient has already tried.' + (flat ? ' These are not ranked.' : ' These are in CANMAT’s order.') + '</p>') + '<ol class="tr' + (flat ? ' tr--flat' : '') + '">' + grp[g].map(function (r) { return '<li' + (T[r.id] ? ' class="is-tried"' : '') + '><label><input type="checkbox" data-tr="' + r.id + '"' + (T[r.id] ? ' checked' : '') + '><span>' + esc(r.name) + '</span></label>' + (r.d.length ? '<a href="#/drug/' + r.d[0] + '" aria-label="Open ' + esc(CM.drugNames[r.d[0]]) + '">Open</a>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') +
         '<p class="srcnote">For study and discussion with your senior, not a treatment order. It does not check doses, interactions, pregnancy or medical conditions.</p>' + (k === 'hypo' ? '' : '<p><a class="btn" href="#/fit' + PH[k].path + '">Match to the patient</a> <a class="btn" href="#/map' + PH[k].path + '">Evidence map</a></p>');
     }
-    return page(head('Next-step finder', 'Pick the phase and what has happened so far. You get the step the guideline points to, with its page.') + tabs('next', NEXT, k) + '<h2>What has happened so far?</h2><div class="lst nxq">' + N.opts.map(function (y) { return '<a class="li" href="#/next/' + k + '/' + y.id + '"' + (x === y ? ' aria-current="true"' : '') + '><span class="li__b"><strong>' + esc(y.t) + '</strong></span></a>'; }).join('') + '</div>' + out, 'narrow');
+    return page(head('Next-step finder', 'Pick the phase and what has happened so far. You get the step the guideline points to, with its page.') + nextTabs(k) + '<h2>What has happened so far?</h2><div class="lst nxq">' + N.opts.map(function (y) { return '<a class="li" href="#/next/' + k + '/' + y.id + '"' + (x === y ? ' aria-current="true"' : '') + '><span class="li__b"><strong>' + esc(y.t) + '</strong></span></a>'; }).join('') + '</div>' + out, 'narrow');
   };
   AFTER.next = function (k, o) {
     k = CM.next[k] ? k : 'mania';
@@ -62,9 +69,9 @@ window.EXTRAS = function (S, X) {
     k = PH[k] ? k : 'mania'; var t = PH[k].tb;
     function list(rs, ranked) { return '<' + (ranked ? 'ol' : 'ul') + '>' + rs.map(function (r) { return '<li>' + esc(r.name) + '</li>'; }).join('') + '</' + (ranked ? 'ol' : 'ul') + '>'; }
     var one = rowsOf(k, 1), no = rowsOf(k, 0);
-    return page(head('One-page summaries', 'The line-up and the watch-outs, for a quick look on duty.') + tabs('one', PK.map(function (y) { return [y, PH[y].tab]; }), k) + '<div class="one card"><h2>' + esc(t.title) + '</h2>' +
+    return page(head('One-page summaries', 'The line-up and the watch-outs, for a quick look on duty.') + X.setTabs('one', setOf(k)) + tabs('one', inSet(k), k) + '<div class="one card"><h2>' + esc(t.title) + '</h2>' +
       (k === 'mania' ? '<div class="one__c"><div><h3>First line, alone</h3>' + list(one.filter(function (r) { return r.grp === 'mono'; }), 1) + '</div><div><h3>First line, combined</h3>' + list(one.filter(function (r) { return r.grp === 'combo'; }), 1) + '</div></div>' : '<h3>First line</h3>' + list(one, !t.flat)) +
-      '<h3>Second line</h3>' + list(rowsOf(k, 2).filter(function (r) { return !r.nd || r.line === 2; }), !t.flat) + (no.length ? '<h3>Not recommended</h3><p>' + no.map(function (r) { return esc(r.name); }).join(', ') + '.</p>' : '') +
+      '<h3>Second line</h3>' + (rowsOf(k, 2).length ? list(rowsOf(k, 2), !t.flat) : '<p>None listed.</p>') + (setOf(k) === 'bd' ? '' : '<h3>Third line</h3>' + list(rowsOf(k, 3)) + (rowsOf(k, 9).length ? '<h3>Other options, no line given</h3>' + list(rowsOf(k, 9)) : '')) + (no.length ? '<h3>Not recommended</h3><p>' + no.map(function (r) { return esc(r.name); }).join(', ') + '.</p>' : '') +
       '<h3>Watch out</h3><ul class="one__w">' + CM.watch[k].map(function (w) { return '<li>' + esc(w[0]) + ' ' + pg(w[1]) + '</li>'; }).join('') + '</ul>' +
       (k === 'mania' ? '<h3>Agitation, first line</h3><p>' + CM.tables.agitation.rows.filter(function (r) { return r.line === 1; }).map(function (r) { return esc(r.name); }).join(', ') + '. ' + pg('109–110') + '</p>' : '') + '<p class="srcnote">' + (t.flat ? 'Not ranked within a line.' : 'Numbered lists are in CANMAT’s order.') + ' ' + esc(t.src) + '. Li/DVP: lithium or divalproex.</p></div><p><a class="btn" href="#/next/' + k + '">Next-step finder</a> <a class="btn" href="#/handouts">PDF handouts</a></p>', 'narrow');
   };
@@ -73,7 +80,7 @@ window.EXTRAS = function (S, X) {
   TITLES.clash = 'Where the article disagrees';
   VIEWS.clash = function () {
     var ss = []; CM.clash.forEach(function (c) { if (ss.indexOf(c[0]) < 0) ss.push(c[0]); });
-    return page(head('Where the article disagrees with itself', 'If an exam or a consultant quotes a different line or level, check here first.') + ss.map(function (s) { return '<h2>' + esc(X.meta('bd', s).title) + '</h2>' + CM.clash.filter(function (c) { return c[0] === s; }).map(function (c) { return '<div class="cl"><h3>' + esc(c[1]) + '</h3><ul><li>' + esc(c[2]) + '</li><li>' + esc(c[3]) + '</li></ul><p><b>This app:</b> ' + esc(c[4]) + '</p></div>'; }).join(''); }).join(''), 'narrow');
+    return page(head('Where the article disagrees with itself', 'If an exam or a consultant quotes a different line or level, check here first.') + ss.map(function (s) { return '<h2>' + esc(X.meta(X.gOf(s), s).title) + '</h2>' + CM.clash.filter(function (c) { return c[0] === s; }).map(function (c) { return '<div class="cl"><h3>' + esc(c[1]) + '</h3><ul><li>' + esc(c[2]) + '</li><li>' + esc(c[3]) + '</li></ul><p><b>This app:</b> ' + esc(c[4]) + '</p></div>'; }).join(''); }).join(''), 'narrow');
   };
 
   /* ---------- PDF handouts ---------- */
@@ -87,7 +94,10 @@ window.EXTRAS = function (S, X) {
     return base;
   }
   var SHEETS = PK.map(function (k) { return { id: k, t: PH[k].tb.title, make: function () { return mapSheet(k); } }; }).concat([
-    { id: 'same', t: 'Bipolar I beside bipolar II', make: function () { return { title: 'Same drug, different answer', summary: 'Bipolar I beside bipolar II.', first: 'Treatment', items: ['Phase', 'Bipolar I', 'Bipolar II', 'Pages'], rows: ['dep', 'maint'].reduce(function (a, k) { return a.concat(CM.contrast[k].map(function (c) { return [c[0], PAIR[k][2], c[1], c[2], c[3]]; })); }, []) }; } },
+    { id: 'same', t: 'Bipolar I beside bipolar II', make: function () { return { title: 'Same drug, different answer', summary: 'Bipolar I beside bipolar II.', first: 'Treatment', items: ['Phase', 'Bipolar I', 'Bipolar II', 'Pages'], rows: ['dep', 'maint'].reduce(function (a, k) { return a.concat(CM.contrast[k].map(function (c) { return [c[0], PAIR[k].t, c[1], c[2], c[3]]; })); }, []) }; } },
+    { id: 'ages', t: 'Adults beside youth and older adults', make: function () { return { title: 'Same drug, different age', summary: 'How the line changes with age. Section 7, pp. 134-137.', first: 'Treatment', items: ['Phase', 'Adults', 'Youth', 'Older adults', 'Pages'], rows: ['agem', 'aged', 'aget'].reduce(function (a, k) { return a.concat(CM.contrast[k].map(function (c) { return [c[0], PAIR[k].t.replace(' by age', '')].concat(k === 'aget' ? [c[1], c[2], '', c[3]] : c.slice(1, 5)); })); }, []) }; } },
+    { id: 'comorbid', t: 'Bipolar disorder with another condition', make: function () { return { title: 'Bipolar disorder with another condition', summary: 'Section 7, pp. 137-140. Most have a level of evidence but no line.', first: 'Treatment', items: ['Condition', 'Level', 'Note', 'Page'], rows: CM.comorb.reduce(function (a, c) { return a.concat(c.rows.map(function (r) { return [r[0], c.t, r[1] == null ? 'Not rated' : lv(r[1]), r[2], r[3]]; })); }, []), keys: ['Treat the most dangerous problem first (p. 137)', 'Treat substance use and bipolar disorder at the same time (p. 138)', 'Never a stimulant without a mood stabilizer (p. 140)'] }; } },
+    { id: 'youthdx', t: 'Mania, ADHD or ODD? (Table 22)', make: function () { var t = X.sec('bd', '7').read.filter(function (b) { return b.id === 'ytab'; })[0].b[0].table; return { title: 'Mania, ADHD or ODD?', summary: 'Children and adolescents. Table 22, p. 133.', first: 'Symptom', items: t.head.slice(1), rows: t.rows.map(function (r) { return r.map(X.plain); }), keys: ['Chronic irritability alone is not enough for bipolar disorder (p. 134)', 'With comorbid ADHD, count shared symptoms only if they intensify with the mood change (p. 133)'] }; } },
     { id: 'clues', t: 'Bipolar or unipolar depression?', make: function () { var t = X.sec('bd', '2').read.filter(function (b) { return b.id === 'fclue'; })[0].b[1].table; return { title: 'Bipolar or unipolar depression?', summary: 'Clues in a depressed patient. Table 6, p. 103.', first: 'Feature', items: ['Suggests bipolar', 'Suggests unipolar'], rows: t.rows.map(function (r) { return r.map(X.plain); }), keys: ['Also ask about postpartum onset, past suicide attempts, and manic symptoms or rapid cycling on an antidepressant (p. 102)', 'These are clues, not a score. Ask about past highs and get collateral history (p. 103)'] }; } },
     { id: 'lookalikes', t: 'Look-alikes of bipolar disorder', make: function () { return { title: 'Look-alikes of bipolar disorder', summary: 'Mostly from Table 7, p. 104.', first: 'Condition', items: ['Why it looks like bipolar disorder', 'What separates it', 'Pages'], rows: CM.look.map(function (l) { return [l.s + (l.co ? ' (can co-occur)' : ''), l.o, l.d, l.p]; }) }; } },
     { id: 'psychosocial', t: 'Psychosocial treatments (Table 10)', make: function () { var t = X.sec('bd', '2').read.filter(function (b) { return b.id === 'fpsy'; })[0].b[1].table; return { title: 'Psychosocial treatments', summary: 'Added to medication. Table 10, p. 107. Line (level of evidence).', first: 'Treatment', items: ['Maintenance', 'Acute depression'], rows: t.rows.map(function (r) { return r.map(X.plain); }), keys: ['Acute mania: no evidence, so no recommendation (p. 105)', 'Offer psychoeducation to every patient and family for relapse prevention (p. 105)'] }; } },
