@@ -1,0 +1,61 @@
+# CANMAT Study Companion
+
+CANMAT mood disorder guidelines for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
+
+**Live site:** https://isaymotion.github.io/CANMAT/ (after GitHub Pages is switched on; see below)
+
+App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com
+
+## Content
+
+| Document | Section | Status |
+|---|---|---|
+| Bipolar 2018 (Yatham et al., *Bipolar Disorders* 2018;20:97-170) | 1. How to read the guideline | Ready (1.0.0) |
+| | 2. Foundations of management | To do |
+| | 3. Acute mania | Ready (1.0.0) |
+| | 4. Acute bipolar I depression | To do |
+| | 5. Maintenance | To do |
+| | 6. Bipolar II disorder | To do |
+| | 7. Specific populations | To do |
+| | 8. Safety and monitoring | To do |
+| MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | | After bipolar |
+
+Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
+
+## Features
+
+- **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
+- **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with missed-question retry.
+- **Look it up**: Evidence map, Patient-fit view, One drug every phase, Why this line?, High yield, Glossary.
+- Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
+
+## Files
+
+```
+index.html, css/app.css          shell and styles
+js/app.js                        shared shell (menu, search, theme, backup, router)
+js/screens.js                    every study and tool screen
+js/skins.js, js/offline.js       shared files, do not edit
+data/guidelines.js               documents and sections; set ready:true when a section is added
+data/bd-s1.js, bd-s3.js          reading, high yield, cards, quiz, glossary for a section
+data/bd-tables.js                ranking and agitation tables as data
+data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
+data/ph.js                       Philippine formulary tags (not from CANMAT)
+data/app-meta.js, changelog.js, strings.js, hospital.js
+sw.js, offline-files.json, manifest.webmanifest, icons/
+```
+
+## Adding a section
+
+1. Create `data/bd-sN.js` like `data/bd-s3.js`. Keep card and quiz ids stable once published.
+2. Add it to `index.html` and to `CORE` in `sw.js`; set `ready: true` in `data/guidelines.js`.
+3. Add its table to `data/bd-tables.js` and its cases, traps and features to `data/bd-tools.js`.
+4. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
+
+## Publish on GitHub Pages
+
+Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save. The site is live after about a minute.
+
+Storage keys start with `canmat:v1:` and cache names with `canmat-`. All isaymotion apps share one origin, so never reuse another app's prefix.
+
+An independent study aid, not affiliated with or endorsed by CANMAT, ISBD, the authors or the publishers.
