@@ -47,6 +47,8 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 
 Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) comes from the Philippine National Formulary list of 2 Nov 2022, partly through the PsychDrugs app. The DOH's live list (pnf.doh.gov.ph) has not been checked.
 
+The perinatal and OCD content was built from the early PDFs. On 22 Dec 2026 the final articles (repository copies at UVic and Hertfordshire) were compared with them: lines of treatment and doses in the tables, recommendation boxes, and a sample of 145 phrases, most with figures. No difference was found. It was not a word-by-word comparison, and evidence symbols were not compared.
+
 ## Features
 
 - **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
@@ -83,7 +85,7 @@ data/mdd-tools.js                MDD tables (mad, madj, mth, mlife, mneu), Table
 data/per-1.js, per-2.js          Perinatal reading, high yield, cards, quiz, glossary (Questions 1-5 and 6-10). Section ids are p1 to p10
 data/per-tools.js                Perinatal tables: pairs pg... (pregnancy) and la... (breastfeeding) for each condition in CM.peri, plus pther, psoc, plife, pcam, pneu; cases, traps, fit, why, next steps, numbers
 data/ocd-1.js, ocd-2.js          OCD reading, high yield, cards, quiz, glossary (Sections 1-3 and 4-8). Section ids are o1 to o8
-data/ocd-tools.js                OCD tables (oad, oth, otr, oneu, ocam, okid, oold, oasd), cases, traps, fit, why, next steps, numbers. Line -1 here means "unable to make a recommendation"
+data/ocd-tools.js                OCD tables (oad, oth, otr, oneu, ocam, okid, oold, operi, oasd), cases, traps, fit, why, next steps, numbers. Line -1 here means "unable to make a recommendation"
 data/ph.js                       Philippine formulary tags (not from CANMAT)
 data/app-meta.js, changelog.js, strings.js, hospital.js
 sw.js, offline-files.json, manifest.webmanifest, icons/

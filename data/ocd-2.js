@@ -182,10 +182,10 @@ CM.section({ g: 'ocd', id: 'o6',
 
 CM.section({ g: 'ocd', id: 'o7',
  read: [
-  { id: 'e7preg', t: 'Pregnancy and breastfeeding', p: '456–457', link: ['#/map/pgocd', 'Open the 2024 perinatal table'], b: [
+  { id: 'e7preg', t: 'Pregnancy and breastfeeding', p: '451, 456–457', link: ['#/map/operi', 'Open the table'], b: [
     { p: 'OCD is more common in the **third trimester and after birth**. Typical fears are contamination, and harming the baby by accident or on purpose. Do not mistake these unwanted thoughts for psychosis or intent: that mistake can lead to a child being taken away for no reason.' },
-    { ul: ['**First line:** CBT/ERP, or **sertraline, escitalopram, citalopram or fluvoxamine**.', '**Second line:** fluoxetine, clomipramine. **Third line:** paroxetine, venlafaxine.', '**Before a second drug:** raise the dose, or add psychotherapy (level 4).', '**After birth:** time-intensive CBT helps (level 3), because weekly visits are hard with a newborn.'] },
-    { note: 'The drug lines agree with the 2024 perinatal guideline.' } ] },
+    { ul: ['**First line:** CBT/ERP, or **sertraline, escitalopram, citalopram or fluvoxamine**.', '**Second line:** fluoxetine, clomipramine. **Third line:** paroxetine, venlafaxine.', '**Before a second drug:** raise the dose, or add psychotherapy (level 4).', '**Add-ons to an SSRI:** risperidone is second line. Aripiprazole, haloperidol, lamotrigine and pregabalin are third line. No recommendation for quetiapine or olanzapine. Paliperidone is not recommended.', '**After birth:** time-intensive CBT helps (level 3), because weekly visits are hard with a newborn.'] },
+    { note: 'The antidepressant lines agree with the 2024 perinatal guideline, which does not rank add-ons for OCD. The add-on lines rest mostly on studies of resistant OCD outside this period.' } ] },
   { id: 'e7old', t: 'Older adults', p: '457–460', link: ['#/map/oold', 'Open the table'], b: [
     { warn: 'New OCD around **50 or later** is unusual. Look for a brain cause: examination and **imaging**.' },
     { ul: ['**First line:** an SSRI other than paroxetine, or CBT/ERP (level 4).', '**Second line:** paroxetine and clomipramine, because of anticholinergic and heart effects.', '**Start** at **25 to 50%** of the usual starting dose, and go slowly.', '**Check** sodium, ECG and kidney function. Protect the stomach if the patient takes an NSAID or aspirin.', '**Resistant:** add aripiprazole (second line), or lithium, lamotrigine or olanzapine (third line). Antipsychotics raise the risk of stroke.'] },
@@ -208,6 +208,7 @@ CM.section({ g: 'ocd', id: 'o7',
   ['mis', 'What is the danger of mistaking perinatal OCD for psychosis?', 'Wrong treatment, and even removal of the child.', '456'],
   ['pfl', 'First-line medication for OCD in pregnancy?', 'Sertraline, escitalopram, citalopram or fluvoxamine.', '451, 456'],
   ['add', 'An SSRI is not enough in pregnancy. What before a second drug?', 'A higher dose, or added psychotherapy.', '456–457'],
+  ['pad', 'Second-line add-on to an SSRI in perinatal OCD?', 'Risperidone. Aripiprazole, first line in other adults with resistant OCD, is third line here.', '422, 451'],
   ['late', 'New OCD at 62: what must you do?', 'Look for an organic brain cause, with examination and imaging.', '457'],
   ['ofl', 'First-line drugs for OCD in older adults?', 'SSRIs other than paroxetine.', '459–460'],
   ['ost', 'Starting dose of an SSRI in older adults with OCD?', '25 to 50% of the usual adult starting dose.', '458, 460'],

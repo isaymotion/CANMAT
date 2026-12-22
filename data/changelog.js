@@ -3,6 +3,16 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.4.0',
+    date: '2026-12-22',
+    title: 'OCD in pregnancy: the full table',
+    items: [
+      { type: 'content', text: 'New OCD table for pregnancy and after birth (Table 7a), with the add-ons to an SSRI: risperidone is second line, aripiprazole third line.', href: '#/map/operi' },
+      { type: 'content', text: 'Two more places where the OCD article disagrees with itself: the highest dose of citalopram, and the level of evidence for haloperidol.', href: '#/clash/ocd' },
+      { type: 'update', text: 'The perinatal and OCD tables were compared with the final published articles. Every line of treatment matched.', href: '#/read' }
+    ]
+  },
+  {
     version: '2.3.0',
     date: '2026-12-22',
     title: 'Teaching mode, study plan and QR codes',

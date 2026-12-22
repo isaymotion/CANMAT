@@ -77,6 +77,7 @@ window.SCREENS = function (S) {
     ocam: flatPhase('ocam', 'o3', 'ocd', 'Complementary', 'OCD', 'OCD', 'an adult with OCD', CM.fitOcam, '420'),
     okid: flatPhase('okid', 'o6', 'ocd', 'Children', 'OCD, children', 'OCD in children and adolescents', 'a child or adolescent with OCD', CM.fitOkid, '450, 454, 458'),
     oold: flatPhase('oold', 'o7', 'ocd', 'Older adults', 'OCD, older adults', 'OCD in older adults', 'an older adult with OCD', CM.fitOold, '457–460'),
+    operi: flatPhase('operi', 'o7', 'ocd', 'Perinatal', 'OCD, perinatal', 'OCD in pregnancy and after birth', 'a pregnant or postpartum patient with OCD', CM.fitOperi, '451'),
     oasd: flatPhase('oasd', 'o7', 'ocd', 'With autism', 'OCD with autism', 'OCD with autism', 'a patient with OCD and autism', CM.fitOasd, '452')
   };
   /* Perinatal medication tables come in pairs, pregnancy (pg...) and breastfeeding (la...), one pair for each condition in CM.peri. */

@@ -49,6 +49,16 @@
     d('fluoxetine', 1, 3, '452', 'Start low, go slow', { id: 'a-flx' }), d('fluvoxamine', 1, 2, '452', 'For OCD with restricted, repetitive behaviours', { id: 'a-flv' }), o('a-cbt', 'CBT, adapted', 2, 3, '452', 'The box under the table says first line for function-based CBT', { tl: 1 }),
     d('memantine', 3, 4, '452', '', { adj: true, id: 'a-mem' }), d('risperidone', 3, 4, '452', 'For OCD with restricted, repetitive behaviours', { adj: true, id: 'a-ris' }), o('a-dbs', 'Deep brain stimulation', 3, 4, '452'), o('a-dtms', 'Deep TMS, added on', 3, 4, '452', '', { d: ['rtms'] }) ]);
 
+  /* Table 7a: lv = perinatal level. Drugs not studied in perinatal OCD have lv null and stay out of the drill. */
+  var NS = 'Not studied in this period', ON = 'Outside this period: only as an add-on in resistant OCD';
+  T('operi', 'o7', 'OCD in pregnancy and after birth', 'Table 7a, p. 451', [
+    d('citalopram', 1, 4, '451', 'Level 1 outside this period. QT caution', { id: 'p-cit' }), d('escitalopram', 1, 4, '451', 'Level 1 outside this period', { id: 'p-esc' }), d('fluvoxamine', 1, 4, '451', 'Level 1 outside this period', { id: 'p-flv' }), d('sertraline', 1, 4, '451', 'Level 1 outside this period', { id: 'p-ser' }),
+    d('clomipramine', 2, 4, '451', 'Level 1 outside this period', { id: 'p-cmi' }), d('fluoxetine', 2, 4, '451', 'Level 1 outside this period', { id: 'p-flx' }), d('risperidone', 2, 4, '451', ON + ' (level 1)', { adj: true, id: 'p-ris' }),
+    d('paroxetine', 3, 4, '451', 'Level 1 outside this period. Perhaps more heart malformations and PPHN (p. 457)', { id: 'p-par' }), d('venlafaxine', 3, null, '451', NS + '. Level 2 outside this period', { id: 'p-ven', nd: 1 }),
+    d('aripiprazole', 3, null, '451', NS + '. ' + ON + ' (level 1)', { adj: true, id: 'p-ari', nd: 1 }), d('haloperidol', 3, null, '451', NS + '. ' + ON + ' (level 3 here, level 2 in Table 4a)', { adj: true, id: 'p-hal', nd: 1 }), d('lamotrigine', 3, null, '451', NS + '. ' + ON + ' (level 1)', { adj: true, id: 'p-ltg', nd: 1 }), d('pregabalin', 3, null, '451', NS + '. ' + ON + ' (level 3)', { adj: true, id: 'p-pgb', nd: 1 }),
+    d('paliperidone', 0, null, '451', NS + '. ' + ON + ' (negative, level 2)', { adj: true, id: 'p-pal', nd: 1 }),
+    d('quetiapine', -1, 4, '451', 'Poor-quality evidence in resistant OCD', { adj: true, id: 'p-que' }), d('olanzapine', -1, null, '451', NS + '. Poor-quality evidence in resistant OCD', { adj: true, id: 'p-ola', nd: 1 }) ]);
+
   /* ---------- Patient-fit ---------- */
   CM.fitOad = [
     { id: 'old', t: 'Over 65, or on a thiazide', caut: ['o-citalopram', 'o-escitalopram', 'o-paroxetine', 'o-clomipramine'], say: 'QT dose limits are lower, and paroxetine and clomipramine are anticholinergic. Check sodium.', p: '416, 418, 458–459' },
@@ -93,6 +103,7 @@
     { id: 'na', t: 'Low sodium or kidney disease', caut: ['o-l-ser', 'o-l-esc', 'o-l-cit', 'o-l-flx', 'o-l-flv', 'o-l-par'], say: 'Check sodium, above all after a dose change.', p: '458' },
     { id: 'new', t: 'OCD began at about 50 or later', say: 'Look for a brain cause: neurological examination and imaging.', p: '457–458' },
     { id: 'cva', t: 'Past stroke', caut: ['o-l-ari', 'o-l-ola'], say: 'Antipsychotics raise the risk of stroke. Use the lowest dose.', p: '459' } ];
+  CM.fitOperi = [ { id: 'more', t: 'An SSRI is not enough', fav: ['o-p-ris', 'o-p-cmi'], say: 'First raise the dose or add psychotherapy. If you must add a drug, the article names clomipramine or risperidone.', p: '457' }, { id: 'qt', t: 'Heart disease or long QTc', caut: ['o-p-cit', 'o-p-esc', 'o-p-cmi'], say: 'Monitor QTc, or choose sertraline or fluvoxamine.', p: '416, 418, 451' }, { id: 'again', t: 'May become pregnant again', caut: ['o-p-par'], say: 'Paroxetine is third line: perhaps more heart malformations. Think about the next pregnancy too.', p: '456–457' } ];
   CM.fitOasd = [ { id: 'act', t: 'Became restless on an SSRI', caut: ['o-a-flx', 'o-a-flv'], say: 'Activation is common in autism. Start low and go slow.', p: '461' }, { id: 'rrb', t: 'Restricted, repetitive behaviour stands out', fav: ['o-a-flv', 'o-a-ris'], say: 'Fluvoxamine is first line, although children may get more agitated. Risperidone is an add-on.', p: '452, 461' }, { id: 'talk', t: 'Finds it hard to describe thoughts', fav: ['o-a-cbt'], say: 'Adapt CBT: more sessions, less cognitive work, and help from caregivers.', p: '452, 460' } ];
 
   /* ---------- Next-step finder ---------- */
@@ -120,6 +131,7 @@
   CM.watch.oneu = [['Non-invasive options first.', '445'], ['TMS: ask about epilepsy, brain injury, alcohol, sleep loss and bupropion.', '440'], ['DBS: watch for hypomania.', '443–444'], ['Surgery only after more than 5 years of refractory OCD.', '442–443']];
   CM.watch.okid = [['Paroxetine is second line in children.', '454'], ['Warn about restlessness and suicidal thoughts.', '451–452'], ['Raise the dose every 3 weeks. Judge at 12 weeks.', '454'], ['Antipsychotic add-on: start at a very low dose, check metabolism.', '455'], ['Sudden onset: think of PANS.', '446']];
   CM.watch.oold = [['New at about 50 or later: brain imaging.', '457'], ['Start at 25 to 50% of the usual starting dose.', '458, 460'], ['Sodium, ECG, kidney function.', '458, 460'], ['Ask about eating, drinking and skin damage.', '457']];
+  CM.watch.operi = [['Raise the dose or add psychotherapy before a second drug.', '456–457'], ['Citalopram and escitalopram: QT caution.', '418, 451'], ['Paroxetine is third line.', '451, 456'], ['Unwanted thoughts of harming the baby are not psychosis.', '456']];
   CM.watch.oasd = [['Start low, go slow.', '452'], ['Watch for activation on an SSRI.', '461'], ['Adapt CBT, and involve caregivers.', '452, 460']];
 
   /* ---------- Cases (invented) ---------- */
@@ -179,6 +191,7 @@
     ['oc-kany', 'Children with OCD can always explain what they fear.', false, 'Young children may show compulsions only.', '445', 'o6'],
     ['oc-late', 'New OCD at 60 needs brain imaging.', true, 'Onset at about 50 or later is unusual, and may have an organic cause.', '457', 'o7'],
     ['oc-bab', 'A mother with OCD who fears harming her baby should be treated as psychotic.', false, 'Unwanted thoughts are typical of perinatal OCD.', '456', 'o7'],
+    ['oc-pris', 'In perinatal OCD, risperidone is a second-line add-on, but aripiprazole is third line.', true, 'Outside the perinatal period both are first-line add-ons in resistant OCD. Aripiprazole has not been studied in perinatal OCD.', '422, 451', 'o7'],
     ['oc-asd', 'Lining up toys happily is a compulsion.', false, 'In autism such behaviour is comforting and has no feared outcome.', '412, 460', 'o7']
   ]);
 
@@ -201,7 +214,7 @@
   CM.checks['ocd/o4'] = { e4def: ['def', 'int'], e4step: ['add1', 'add2'], e4ap: ['third', 'wks'], e4cbt: ['erpv'], e4sec: ['hid', 'mem'], e4third: ['nac', 'tro'], e4ket: ['ketm'] };
   CM.checks['ocd/o5'] = { e5sum: ['dt', 'td'], e5tms: ['rt', 'wh', 'sz'], e5tdcs: ['ec'], e5dbs: ['cr', 'dv', 'hy'] };
   CM.checks['ocd/o6'] = { e6look: ['yng'], e6first: ['kfl', 'spc'], e6med: ['kss', 'kst', 'kdur'], e6non: ['kcb', 'kfs'], e6pans: ['pan', 'ptx'] };
-  CM.checks['ocd/o7'] = { e7preg: ['pfl', 'mis'], e7old: ['late', 'ofl', 'ost'], e7asd: ['aut', 'acb'] };
+  CM.checks['ocd/o7'] = { e7preg: ['pfl', 'mis', 'pad'], e7old: ['late', 'ofl', 'ost'], e7asd: ['aut', 'acb'] };
   CM.checks['ocd/o8'] = { e8gap: ['gap'] };
   Object.assign(CM.two, { 'ocd/o1': [1, 2], 'ocd/o2': [0, 1, 3, 4, 6, 7], 'ocd/o3': [0, 1, 2, 4, 8, 9], 'ocd/o4': [2, 3, 4, 5, 6], 'ocd/o5': [0, 1, 4, 6], 'ocd/o6': [0, 1, 2, 3, 6], 'ocd/o7': [0, 2, 3, 5], 'ocd/o8': [0, 1] });
 
@@ -226,6 +239,8 @@
     ['o6', 'Are all SSRIs equal in children?', 'Text p. 451: all are first line', 'Table 6c (p. 454): paroxetine is second line', 'Follows the table.'],
     ['o6', 'D-cycloserine in children', 'Text p. 455: not recommended', 'Table 6d (p. 458): unable to recommend', 'Shows the table. The drill accepts both.'],
     ['o6', 'Clomipramine after a failed SSRI in children', 'Text p. 454: a second-line option', 'Table 6d (p. 458): third line', 'Follows the table for non-response, and Table 6c for first use.'],
+    ['o7', 'Highest dose of citalopram', 'Table 3c (p. 418): 40 mg', 'Note under Table 7a (p. 451): 20 mg, the same figures that Table 3c gives for escitalopram', 'Teaches 40 mg, and 20 mg for escitalopram. The note under Table 7a looks like a mix-up.'],
+    ['o7', 'Level of evidence for added haloperidol', 'Table 4a (p. 422) and text p. 435: level 2', 'Table 7a (p. 451): level 3', 'Shows level 2.'],
     ['o7', 'CBT for OCD with autism', 'Table 7b (p. 452): second line', 'The box under it: function-based CBT is the first-line psychological treatment', 'Shows second line. The drill accepts both.'],
     ['o2', 'Relapse prevention: for how long?', 'Text pp. 414–415: at least 12 months, possibly indefinitely', 'Table 3c (p. 418): consider it indefinite in many patients', 'Teaches at least 12 months, possibly indefinitely.']
   ]);
@@ -233,7 +248,7 @@
   /* ---------- Same drug, different answer ---------- */
   var U = 'No recommendation';
   CM.contrast.mocd = [ ['Sertraline', 'First line, 50–200 mg', 'First line, 100–200 mg', 'mdd:656|ocd:418', ''], ['Fluvoxamine', 'First line, 100–300 mg', 'First line, 200–300 mg', 'mdd:656|ocd:418', ''], ['Paroxetine', 'First line, 20–50 mg', 'First line, 40–60 mg', 'mdd:656|ocd:418', ''], ['Venlafaxine', 'First line, 75–225 mg', 'Third line, 150–300 mg', 'mdd:656|ocd:418', 'oc-ven'], ['Clomipramine', 'Second line, 150–300 mg', 'Second line, 100–250 mg', 'mdd:656|ocd:418', 'oc-cmi'], ['Time before you change it', '4 weeks without early improvement', 'At least 12 weeks', 'mdd:669, 675|ocd:413, 416', 'oc-12'], ['Response', 'A 50% drop on the scale', 'A 35% drop in Y-BOCS', 'mdd:669|ocd:415', ''], ['Lithium, added on', 'Second line', U, 'mdd:676|ocd:423', ''], ['Quetiapine or olanzapine, added on', 'Second line', U, 'mdd:676|ocd:422', 'oc-ap'] ];
-  CM.contrast.pocd = [ ['Citalopram, escitalopram, fluvoxamine, sertraline', 'First line', 'First line', 'First line', 'ocd:418|per:458', ''], ['Fluoxetine', 'First line', 'Second line', 'Second line', 'ocd:418|per:458', ''], ['Paroxetine', 'First line', 'Third line', 'Third line', 'ocd:418|per:458', 'pr-par'], ['Clomipramine', 'Second line', 'Second line', 'Second line', 'ocd:418|per:458', ''] ];
+  CM.contrast.pocd = [ ['Citalopram, escitalopram, fluvoxamine, sertraline', 'First line', 'First line', 'First line', 'ocd:418|per:458', ''], ['Fluoxetine', 'First line', 'Second line', 'Second line', 'ocd:418|per:458', ''], ['Paroxetine', 'First line', 'Third line', 'Third line', 'ocd:418|per:458', 'pr-par'], ['Clomipramine', 'Second line', 'Second line', 'Second line', 'ocd:418|per:458', ''], ['Risperidone, added on', 'First line in resistant OCD', 'Second line', 'Second line', 'ocd:422, 451', ''], ['Aripiprazole, added on', 'First line in resistant OCD', 'Third line', 'Third line', 'ocd:422, 451', ''] ];
   CM.contrast.aocd = [ ['Fluoxetine, sertraline, fluvoxamine', 'First line', 'First line', 'First line', '418, 454, 459', ''], ['Escitalopram', 'First line', 'First line, but after fluoxetine or sertraline', 'First line, with care above 10 mg', '418, 454, 459', ''], ['Paroxetine', 'First line', 'Second line', 'Second line', '418, 454, 459', 'oc-kpar'], ['Aripiprazole, added on', 'First line in resistant OCD', 'Third line', 'Second line', '422, 458–459', ''], ['CBT/ERP with an SSRI', 'Second line', 'First line if severe or comorbid', 'Not listed', '419, 452', 'oc-comb'] ];
 
   var P = CM.drugPearls;
