@@ -3,6 +3,18 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018: safety and monitoring',
+    items: [
+      { type: 'content', text: 'Section 8, safety and monitoring: baseline tests, follow-up by drug, serum levels, and side effects from kidney to skin. Includes 43 flashcards, 16 quiz questions, 19 traps and 7 “Why this line?” cards.', href: '#/read/bd/8' },
+      { type: 'feature', text: 'Drug pages now show Table 24, what to check and when, and what to watch for.', href: '#/drug/lithium' },
+      { type: 'feature', text: 'Patient-fit view: eight new features, including metabolic risk, kidney disease, long QT, high prolactin and Asian ancestry.', href: '#/fit/maint' },
+      { type: 'feature', text: 'Evidence map has a Safety tab with all of Table 24.', href: '#/map/safety' },
+      { type: 'content', text: '18 new numbers on levels, monitoring and side effects, four new notes on where the article disagrees, and three new PDF handouts.', href: '#/numbers' }
+    ]
+  },
+  {
     version: '1.5.0',
     date: '2026-12-22',
     title: 'Look-up tools and PDF handouts',

@@ -17,7 +17,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 5. Maintenance | Ready (1.2.0) |
 | | 6. Bipolar II disorder | Ready (1.3.0) |
 | | 7. Specific populations | To do |
-| | 8. Safety and monitoring | To do |
+| | 8. Safety and monitoring | Ready (1.6.0) |
 | MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | | After bipolar |
 
 Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
@@ -27,7 +27,7 @@ Study content comes only from the guidelines, in the app's own words, with journ
 - **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
 - **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with a reason for every wrong answer, Timed exam, Group quiz link, Weak topics with drills.
 - **While reading**: 2-minute summary, step tracker, Check yourself, bookmarks, pre-test and post-test, Report an error. Confidence ratings (Guessed, Unsure, Sure) are optional.
-- **Look it up**: Next-step finder, Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view, One drug every phase, Why this line?, High yield, Glossary.
+- **Look it up**: Next-step finder, Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view (with side-effect features), One drug every phase, Why this line?, High yield, Glossary.
 - Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
 
 ## Files
@@ -40,7 +40,8 @@ js/extras.js                     look-up tools from 1.5.0; js/pdf.js builds the 
 js/learn.js                      learning layer: bookmarks, checks, confidence, weak topics, exam, pre/post-test, group quiz
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js, -s3 to -s6.js     reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js, -s3 to -s6, -s8   reading, high yield, cards, quiz, glossary for a section
+                                 (bd-s8.js also holds CM.safety: Table 24, monitoring, levels, drug risks and side-effect features)
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/bd-learn.js                 wrong-answer reasons, check-yourself cards, 2-minute facts, step ids

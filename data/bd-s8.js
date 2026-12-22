@@ -1,0 +1,232 @@
+/* Bipolar 2018, Section 8 (safety and monitoring). Paraphrased from Yatham et al. 2018, pp. 142-146 (Table 23 is on p. 141).
+   CM.safety also feeds the drug pages, the patient-fit view, the evidence map (Safety tab) and the PDF handouts. */
+CM.safety = {
+  /* Table 24, p. 143. [name, group, drug pages, [acute safety, long-term safety, acute tolerability, long-term tolerability, switch to mania, switch to depression]]
+     0 limited, 1 minor, 2 moderate, 3 significant impact on treatment selection; null = not known */
+  rows: [
+    ['Lithium', 'Lithium', ['lithium'], [1, 2, 1, 2, 0, 0]],
+    ['Carbamazepine', 'Anticonvulsants', ['carbamazepine'], [2, 2, 1, 2, 0, 0], 'a'],
+    ['Divalproex', 'Anticonvulsants', ['divalproex'], [0, 2, 1, 1, 0, 0], 'a'],
+    ['Gabapentin', 'Anticonvulsants', ['gabapentin'], [0, 0, 1, 1, 0, 0]],
+    ['Oxcarbazepine', 'Anticonvulsants', ['oxcarbazepine'], [1, 1, 1, 1, 0, 0]],
+    ['Lamotrigine', 'Anticonvulsants', ['lamotrigine'], [2, 0, 0, 0, 0, 0]],
+    ['Aripiprazole', 'Atypical antipsychotics', ['aripiprazole'], [0, 0, 1, 1, 0, 0]],
+    ['Asenapine', 'Atypical antipsychotics', ['asenapine'], [0, 0, 1, 1, 0, 0]],
+    ['Cariprazine', 'Atypical antipsychotics', ['cariprazine'], [0, 0, 1, 0, 0, 0]],
+    ['Clozapine', 'Atypical antipsychotics', ['clozapine'], [2, 3, 2, 3, 0, 0]],
+    ['Lurasidone', 'Atypical antipsychotics', ['lurasidone'], [0, 0, 1, 1, 0, 0]],
+    ['Olanzapine', 'Atypical antipsychotics', ['olanzapine'], [1, 3, 2, 2, 0, 0]],
+    ['Paliperidone', 'Atypical antipsychotics', ['paliperidone'], [0, 1, 1, 2, 0, 0]],
+    ['Quetiapine', 'Atypical antipsychotics', ['quetiapine'], [1, 2, 2, 2, 0, 0]],
+    ['Risperidone', 'Atypical antipsychotics', ['risperidone'], [0, 1, 1, 2, 0, 0]],
+    ['Ziprasidone', 'Atypical antipsychotics', ['ziprasidone'], [2, 2, 2, 1, 0, 0]],
+    ['Haloperidol', 'Conventional antipsychotics', ['haloperidol'], [1, 3, 2, 2, 0, 2]],
+    ['Loxapine', 'Conventional antipsychotics', ['loxapine'], [1, 1, 1, 1, 0, null]],
+    ['Agomelatine', 'Antidepressants, added on', ['agomelatine', 'antidepressants'], [1, 0, 0, 0, 1, 0], 'b'],
+    ['Bupropion', 'Antidepressants, added on', ['bupropion', 'antidepressants'], [1, 0, 1, 0, 1, 0], 'b'],
+    ['Ketamine IV', 'Antidepressants, added on', ['ketamine'], [2, null, 2, null, null, null], 'b'],
+    ['MAOIs', 'Antidepressants, added on', ['antidepressants', 'tranylcypromine'], [2, 2, 1, 2, 2, 0], 'b'],
+    ['SNRIs', 'Antidepressants, added on', ['antidepressants', 'venlafaxine'], [0, 1, 1, 0, 2, 0], 'b'],
+    ['SSRIs', 'Antidepressants, added on', ['antidepressants', 'fluoxetine', 'sertraline', 'paroxetine', 'escitalopram'], [0, 0, 1, 1, 1, 0], 'b'],
+    ['Tricyclics', 'Antidepressants, added on', ['antidepressants'], [2, 2, 2, 2, 3, 0], 'b'],
+    ['Amphetamines', 'Stimulants', [], [0, 2, 1, 0, 3, 0]],
+    ['Modafinil', 'Stimulants', ['modafinil'], [0, 0, 0, 0, 2, null]],
+    ['Pramipexole', 'Dopamine agonists', ['pramipexole'], [0, 1, 0, 0, 2, null]]
+  ],
+  cols: ['Safety, acute', 'Safety, maintenance', 'Tolerability, acute', 'Tolerability, maintenance', 'Switch to mania or hypomania', 'Switch to depression'],
+  notes: { a: 'Use with caution in women of childbearing age.', b: 'An antidepressant alone is not recommended in bipolar I. Bipolar II differs: see Section 6.' },
+  /* What to check: [who, drug pages, before or at the start, follow-up, page] */
+  mon: [
+    ['Everyone', [], 'History, BMI and the baseline tests. Rule out pregnancy in women of childbearing age', 'Side effects at regular intervals, including weight and EPS', '141–142'],
+    ['Lithium', ['lithium'], 'Kidney, thyroid and calcium results from the baseline tests', 'Thyroid, kidney function and calcium at 6 months, then at least yearly. For creatinine, ideally with eGFR, p. 144 asks for at least every 3 to 6 months. Serum level: see the levels table', '141–142, 144'],
+    ['Divalproex', ['divalproex'], 'Blood count and liver results from the baseline tests', 'Menstrual history, blood count and liver tests every 3 to 6 months in the first year, then yearly. Serum level: see the levels table', '142'],
+    ['Carbamazepine', ['carbamazepine'], 'HLA-B*1502 test in at-risk ancestry, which includes Asian patients. Teach about rash. Counsel about oral contraceptives', 'Sodium at least yearly. Serum level every 6 to 12 months', '142'],
+    ['Lamotrigine', ['lamotrigine'], 'Teach about rash. Counsel about oral contraceptives', 'No fixed blood tests given', '142'],
+    ['Atypical antipsychotics', ['aripiprazole', 'asenapine', 'cariprazine', 'clozapine', 'lurasidone', 'olanzapine', 'paliperidone', 'quetiapine', 'risperidone', 'ziprasidone'], 'Weight, glucose and lipids from the baseline tests', 'Weight monthly for 3 months, then every 3 months. Blood pressure, fasting glucose and lipids at 3 and 6 months, then yearly', '141–142'],
+    ['Clozapine', ['clozapine'], 'Baseline blood count, and enrolment in the clozapine monitoring programme', 'Blood count weekly at first, then every 2 to 4 weeks later on, as well as the atypical antipsychotic checks', '144']
+  ],
+  /* Serum levels: [drug, target, when to draw, repeat, page] */
+  levels: [
+    ['Lithium', 'Acute: **0.8 to 1.2** mEq/L (older adults **0.4 to 0.8**). Maintenance: **0.6 to 1** may be enough', 'About 5 days after the last dose change', 'Two in a row in range during the acute phase, then every 3 to 6 months'],
+    ['Divalproex', 'Acute: **50 to 100** µg/mL. Maintenance: best level unknown, so stay within the laboratory range', '3 to 5 days after the last dose change', 'Two in a row in range during the acute phase, then every 3 to 6 months'],
+    ['Carbamazepine', 'No level is linked to response. Check for toxicity and adherence', 'Trough, like the others', 'Every 6 to 12 months']
+  ],
+  /* Watch for: shown on each drug page */
+  risk: {
+    lithium: [['Kidney: polyuria in more than 70% of long-term users, nephrogenic diabetes insipidus in 20 to 40%, and a lower filtration rate after 10 to 20 years or more. Ask about polyuria, because patients rarely report it.', '144'], ['Toxicity: the therapeutic window is narrow. Drugs that affect the kidney (such as NSAIDs, ACE inhibitors, ARBs and diuretics) and volume depletion add risk.', '144'], ['Hypothyroidism and hyperparathyroidism. Hypothyroidism is treated with thyroid supplements; it is not usually a reason to stop.', '145'], ['QT prolongation or T-wave changes, more so with age.', '144'], ['Nausea, vomiting and diarrhoea, mostly when starting or raising the dose quickly.', '144'], ['Tremor, weight gain, slower processing and memory, and skin problems such as acne, psoriasis and hair loss.', '144–146'], ['Less sedating than divalproex.', '145']],
+    divalproex: [['New neurological symptoms: suspect hyperammonaemic encephalopathy. It is rare but can be fatal, so recognize it and stop divalproex early.', '145'], ['Irregular periods or signs of high androgens. Whether it causes PCOS is disputed.', '145'], ['Weight gain.', '144, 146'], ['Nausea, vomiting and diarrhoea.', '144'], ['Sedation (21 to 29%) and tremor (up to 10%).', '145'], ['Serious rash is possible, but the risk is extremely low.', '145–146']],
+    carbamazepine: [['Rash and Stevens-Johnson syndrome. The baseline risk is extremely low, but it is higher in the first 8 weeks and with HLA-B*1502.', '142, 145'], ['Hyponatraemia.', '142'], ['It may lower white cells, though the evidence is not strong. This usually reverses. Rapid marrow suppression is also a concern, mainly in older patients.', '144'], ['Lowers other drugs’ levels. Monitor the levels of all psychotropics, above all if response is poor.', '143'], ['May weaken oral contraceptives.', '142'], ['Among the options with less weight gain.', '144']],
+    lamotrigine: [['Rash: about 10% get a non-serious one, and 0.3 to 1% a serious one. With a 25 mg start and slow increases, serious rash may be as rare as 1 in 5,000.', '145'], ['Any rash or mucosal ulcer needs urgent assessment. Stop the drug if a serious rash is suspected.', '142, 146'], ['May affect oral contraceptives.', '142'], ['Favourable for weight, sedation and cognition.', '144–145']],
+    gabapentin: [['Weight gain.', '144']],
+    olanzapine: [['With clozapine, the greatest metabolic risk.', '146'], ['Weight gain and more sedation.', '144–145'], ['Arrhythmias and QTc prolongation.', '144']],
+    clozapine: [['Highest risk of white cell changes: in about 0.18% of patients they are probably or definitely drug-induced.', '144'], ['With olanzapine, the greatest metabolic risk.', '146'], ['Rare but serious: cardiomyopathy, myocarditis and pericarditis.', '144'], ['Weight gain and more sedation.', '144–145']],
+    quetiapine: [['Metabolic risk comes next after clozapine and olanzapine, particularly at higher doses.', '146'], ['Weight gain and more sedation.', '144–145']],
+    risperidone: [['Raised prolactin: more likely than with most antipsychotics.', '145'], ['Metabolic risk comes next after clozapine and olanzapine. Weight gain.', '144, 146'], ['Causes EPS more often than most atypicals, above all as the dose rises.', '145'], ['Arrhythmias and QTc prolongation.', '144'], ['Less sedating than quetiapine, clozapine or olanzapine.', '145']],
+    paliperidone: [['Raised prolactin: more likely than with most antipsychotics.', '145']],
+    aripiprazole: [['Small metabolic impact, but longer use may add weight.', '144, 146'], ['Considered safe for the heart, though it may increase the risk of hypotension.', '144'], ['Causes EPS more often than most atypicals, above all as the dose rises.', '145'], ['Less sedating than quetiapine, clozapine or olanzapine.', '145']],
+    asenapine: [['Small metabolic impact, but it may add weight.', '144, 146'], ['Arrhythmias and QTc prolongation.', '144']],
+    lurasidone: [['Minimal effect on weight, and a small metabolic impact.', '144, 146'], ['Considered safe for the heart.', '144'], ['Causes EPS more often than most atypicals, above all as the dose rises.', '145']],
+    ziprasidone: [['Arrhythmias and QTc prolongation.', '144'], ['Less weight gain, and a small metabolic impact.', '144, 146'], ['Causes EPS more often than most atypicals, above all as the dose rises.', '145'], ['Less sedating than quetiapine, clozapine or olanzapine.', '145']],
+    cariprazine: [['Causes EPS more often than most atypicals, above all as the dose rises.', '145']],
+    haloperidol: [['Often causes EPS: parkinsonism, akathisia, acute dystonia and tardive dyskinesia.', '145'], ['Moderate risk of a switch to depression.', '143']],
+    antidepressants: [['Switch to mania or hypomania: tricyclics are rated highest, then SNRIs and MAOIs, then SSRIs, bupropion and agomelatine.', '143'], ['Some antidepressants may lower bone density.', '146']]
+  },
+  antipsychotics: ['aripiprazole', 'asenapine', 'cariprazine', 'clozapine', 'lurasidone', 'olanzapine', 'paliperidone', 'quetiapine', 'risperidone', 'ziprasidone', 'haloperidol', 'loxapine', 'chlorpromazine'],
+  classRisk: ['As with any antipsychotic: neuroleptic malignant syndrome (rare), and trouble coping with very hot or very cold weather.', '145'],
+  /* Patient-fit features. caut and fav are drug ids; js/screens.js turns them into tags in every phase.
+     A combination with lithium or divalproex is cautioned if either drug is. */
+  fit: [
+    { id: 'met', t: 'Metabolic syndrome, diabetes or high lipids', s: 'metabolic risk', sf: 'lower metabolic risk', caut: ['olanzapine', 'clozapine', 'quetiapine', 'risperidone'], fav: ['aripiprazole', 'ziprasidone', 'asenapine', 'lurasidone'], say: 'Clozapine and olanzapine carry the greatest metabolic risk, then quetiapine and risperidone. Aripiprazole, ziprasidone, asenapine and lurasidone have less impact. Lithium and divalproex are linked to weight gain, so combinations add to the risk. Paliperidone and cariprazine are not placed on this scale. If glucose or lipids become abnormal on an atypical, stop it if possible.', p: '146' },
+    { id: 'wt', t: 'Weight gain is a concern', s: 'weight gain', sf: 'less weight gain', caut: ['olanzapine', 'clozapine', 'risperidone', 'quetiapine', 'gabapentin', 'divalproex', 'lithium', 'asenapine', 'aripiprazole'], fav: ['carbamazepine', 'lamotrigine', 'ziprasidone', 'lurasidone'], say: 'Most often linked to weight gain: olanzapine, clozapine, risperidone, quetiapine, gabapentin, divalproex and lithium. Asenapine and longer-term aripiprazole may also add weight. Carbamazepine, lamotrigine, ziprasidone and lurasidone add less.', p: '144' },
+    { id: 'kid', t: 'Kidney disease, falling eGFR, or on an NSAID, ACE inhibitor, ARB or diuretic', s: 'kidney risk', caut: ['lithium'], fav: [], say: 'The concern is lithium, also when it is half of a combination. There is no strict eGFR cut-off for stopping it. Consult nephrology if eGFR falls quickly, is below 45 on two readings in a row, or worries you.', p: '144' },
+    { id: 'qt', t: 'Long QT or heart disease', s: 'QT or heart disease', sf: 'considered safe for the heart', caut: ['lithium', 'risperidone', 'olanzapine', 'ziprasidone', 'asenapine', 'clozapine'], fav: ['lurasidone', 'aripiprazole'], say: 'Lithium can change the QT interval and T wave. Risperidone, olanzapine, ziprasidone and asenapine are the antipsychotics named for arrhythmia and QTc; clozapine can rarely cause myocarditis and cardiomyopathy. Lurasidone and aripiprazole are considered safe for the heart, though aripiprazole may cause hypotension. The article’s list is not complete, so check any drug that has no tag.', p: '144' },
+    { id: 'prl', t: 'High prolactin, or its symptoms', s: 'high prolactin', caut: ['risperidone', 'paliperidone'], fav: [], say: 'Risperidone and paliperidone are more likely than others to raise prolactin. If effects appear, consider a lower dose or another drug.', p: '145' },
+    { id: 'eps', t: 'Prone to EPS', s: 'EPS', caut: ['haloperidol', 'chlorpromazine', 'loxapine', 'risperidone', 'aripiprazole', 'cariprazine', 'ziprasidone', 'lurasidone'], fav: [], say: 'Conventional antipsychotics such as haloperidol carry the main risk. Among atypicals, risperidone, aripiprazole, cariprazine, ziprasidone and lurasidone cause EPS more often, above all as the dose rises.', p: '145' },
+    { id: 'sed', t: 'Sedation would be a problem', s: 'sedation', sf: 'less sedating', caut: ['divalproex', 'quetiapine', 'clozapine', 'olanzapine'], fav: ['lithium', 'lamotrigine', 'ziprasidone', 'risperidone', 'aripiprazole'], say: 'Divalproex and atypical antipsychotics sedate most. Among atypicals, quetiapine, clozapine and olanzapine sedate more than ziprasidone, risperidone and aripiprazole. Lithium and lamotrigine sedate less than divalproex.', p: '145' },
+    { id: 'hla', t: 'Asian ancestry', s: 'test HLA-B*1502 first', caut: ['carbamazepine'], fav: [], say: 'Test for HLA-B*1502 before carbamazepine. The article names Han Chinese and other Asian patients, so by that wording Filipino patients are included. The allele brings a high risk of Stevens-Johnson syndrome and toxic epidermal necrolysis.', p: '142' }
+  ]
+};
+CM.section({ g: 'bd', id: '8',
+ read: [
+  { id: 'sbase', t: 'Before the first dose', p: '141–142', b: [
+    { p: 'Take a full medical history, measure **BMI** and send the baseline tests **before** starting medication. In an acute emergency, do them as soon as the patient can cooperate.' },
+    { table: { cap: 'Baseline tests (Table 23), grouped by the app', head: ['Group', 'Tests'], rows: [ ['Blood count and clotting', 'CBC, platelets, prothrombin time, partial thromboplastin time'], ['Metabolic', 'Fasting glucose, fasting lipid profile'], ['Kidney', 'Creatinine, eGFR, electrolytes, calcium, urinalysis. 24-hour creatinine clearance if there is a history of renal disease'], ['Liver', 'Liver enzymes, bilirubin'], ['Hormones', 'TSH, prolactin'], ['Heart', '**ECG** if over 40, or if indicated'], ['Others', 'Urine toxicology; pregnancy test if relevant'] ] } },
+    { p: 'In women of childbearing age, **rule out pregnancy**. Before treatment, explain that **lamotrigine and carbamazepine** may affect how well oral contraceptives work.' } ] },
+  { id: 'smon', t: 'What to check, and when', p: '141–142, 144', link: ['#/drug', 'Open a drug page'], b: [
+    { table: { stack: 1, cap: 'Follow-up by drug', head: ['Drug', 'At the start', 'Follow-up'], rows: CM.safety.mon.map(function (m) { return ['**' + m[0] + '**', m[2], m[3]]; }) } },
+    { p: 'These are the routine intervals. Check more often in **children under 10, older adults, medically ill patients and anyone on combination treatment**. Test again if mood symptoms return, or if there are signs of blood, liver, heart or neurological problems.' },
+    { note: 'Source note: the article gives two intervals for kidney checks on lithium. Page 142 says at 6 months, then at least yearly. Page 144 says creatinine, ideally with eGFR, at least every 3 to 6 months. This app shows both. The shorter one is the safer habit.' } ] },
+  { id: 'slev', t: 'Serum levels', p: '142–143', b: [
+    { p: 'Lithium, divalproex and carbamazepine all need regular levels, above all if you suspect missed doses. Draw a **[[trough level]]**, about **12 hours** after the last dose.' },
+    { table: { stack: 1, cap: 'Targets and timing', head: ['Drug', 'Target', 'When to draw', 'How often'], rows: CM.safety.levels } },
+    { ul: ['**Lithium:** avoid toxic levels. They raise the long-term risk of kidney damage.', '**Divalproex:** in acute mania, higher levels seem to work better, in a roughly linear way.', '**Carbamazepine** or another enzyme inducer: monitor the levels of **all** psychotropics, above all if response is poor. The levels may simply be too low.'] },
+    { note: 'Source note: the article prints the divalproex target as “350–700 mM/L (50–100 ug/mL)”. The first unit looks like a misprint for micromoles per litre (µmol/L). This app uses 50 to 100 µg/mL.' } ] },
+  { id: 'srate', t: 'Table 24: how heavily each risk counts', p: '143–144', link: ['#/map/safety', 'Open the full table'], b: [
+    { p: 'Table 24 rates how much each drug’s **safety**, **tolerability** and **switch risk** should affect your choice: **−** limited, **+** minor, **++** moderate, **+++** significant.' },
+    { ul: ['**Highest long-term safety concern (+++):** clozapine, olanzapine, haloperidol.', '**Highest long-term tolerability concern (+++):** clozapine alone.', '**Anticonvulsants and atypicals with no more than minor concern in any column:** aripiprazole, asenapine, cariprazine, lurasidone, gabapentin and oxcarbazepine.', '**Lamotrigine:** its only concern is **acute safety (++)**.', '**Switch to mania:** tricyclics and amphetamines **+++**; SNRIs, MAOIs, modafinil and pramipexole **++**; SSRIs, bupropion and agomelatine **+**.', '**Switch to depression:** haloperidol **++**.'] },
+    { tip: 'A low rating is not a promise that the drug works. Gabapentin’s ratings are low, but it is not recommended for mania (p. 113).' },
+    { p: 'Side effects are a big reason patients stop treatment, so discuss them **before** you choose together.' } ] },
+  { id: 'swt', t: 'Weight and metabolic effects', p: '144, 146', link: ['#/fit/maint', 'Match to the patient'], b: [
+    { p: 'Many patients have a normal weight when the illness starts and gain later. Weight gain is one of the commonest treatment-related reasons for **non-adherence**.' },
+    { table: { stack: 1, cap: 'Two related questions', head: ['', 'Weight gain (p. 144)', 'Metabolic risk (p. 146)'], rows: [ ['**More**', 'Olanzapine, clozapine, risperidone, quetiapine, gabapentin, divalproex, lithium', '**Clozapine and olanzapine** most, then quetiapine (particularly at higher doses) and risperidone'], ['**Less**', 'Carbamazepine, lamotrigine, ziprasidone, lurasidone', 'Aripiprazole, ziprasidone, asenapine, lurasidone'], ['**In between**', 'Asenapine, and aripiprazole with longer use, may add weight', '' ] ] } },
+    { p: 'If glucose or lipids become abnormal on an atypical antipsychotic, **stop it if possible** and treat the abnormality if needed.' },
+    { tip: 'Weigh **every** patient regularly, not only those on antipsychotics.' } ] },
+  { id: 'skid', t: 'Lithium and the kidney', p: '144', link: ['#/why/s-egfr', 'Why no single cut-off?'], b: [
+    { ul: ['**[[Nephrogenic diabetes insipidus]]** is reported in **20 to 40%**.', '**Polyuria** affects **more than 70%** of long-term users. Patients rarely mention it, so **ask**.', 'After **10 to 20 years or more**, lithium is linked to lower filtration and chronic kidney disease. In adults over 66, the risk of kidney disease is about **double**.', 'Progressive renal **failure** is still uncommon.'] },
+    { p: '**What adds risk:** higher levels, several doses a day instead of one, past toxicity, older age, hypertension, diabetes, coronary disease, and **NSAIDs, ACE inhibitors, ARBs or diuretics**.' },
+    { p: 'There is no strict eGFR at which to stop, because 37% of people over 70 are already below 60. The article cites the UK NICE criteria for a **nephrology consult**:' },
+    { ul: ['a fall of more than **5** mL/min per 1.73 m² in 1 year, or more than **10** within 5 years', 'eGFR below **45** on two readings in a row', 'any case that worries you'] },
+    { warn: 'Acute lithium toxicity is reversible but can reduce filtration. Anything that changes kidney function or lowers circulating volume raises the risk.' } ] },
+  { id: 'sgi', t: 'Everyday side effects', p: '144–145', b: [
+    { ul: ['**Stomach:** nausea, vomiting and diarrhoea affect 35 to 45% on lithium or divalproex. Go up slowly, give it with food or at bedtime, or use a slow-release form.', '**Tremor:** up to 10% on lithium or divalproex. A lower dose or a sustained-release form may help.', '**Sedation:** 30 to 50% on atypicals and 21 to 29% on divalproex, against 8 to 13% on placebo. More than half of patients give it as a reason for not taking medication. Quetiapine, clozapine and olanzapine sedate more than ziprasidone, risperidone and aripiprazole. Lithium and lamotrigine sedate less than divalproex.', '**Thinking and memory:** the illness itself may be the cause. Among drugs, antipsychotics have the largest effect. Lithium can slow processing and memory, but did better than quetiapine in a randomized trial. Anticonvulsants are also linked to cognitive complaints, except **lamotrigine**.'] } ] },
+  { id: 'sendo', t: 'Thyroid, calcium, hormones and bone', p: '145–146', link: ['#/why/s-thy', 'Why keep lithium?'], b: [
+    { ul: ['**Lithium and the thyroid:** hypothyroidism is strongly linked to lithium, and to more episodes, rapid cycling and worse depression. If lithium is working, **keep it and add thyroid supplements**.', '**Lithium and calcium:** lithium can cause hyperparathyroidism. If calcium is high, investigate.', '**Divalproex and periods:** new irregular periods or androgen signs are more common. Reports link it to PCOS, but a recent meta-analysis did not. In a small sample, some PCOS features cleared after stopping.', '**Prolactin:** risperidone, paliperidone and amisulpride are the most likely to raise it. Early effects include amenorrhoea, galactorrhoea and sexual dysfunction. Later ones include gynaecomastia and osteoporosis. Consider a lower dose or another drug.', '**Bone:** some anticonvulsants, antidepressants and antipsychotics may lower bone density and raise fracture risk in high-risk patients. Screening may be worthwhile.'] } ] },
+  { id: 'sheart', t: 'Heart and blood', p: '144', b: [
+    { ul: ['**Lithium:** QT prolongation or T-wave changes. Almost **60%** of older patients on long-term lithium have an abnormal ECG.', '**Risperidone, olanzapine, ziprasidone, asenapine:** arrhythmias and QTc prolongation.', '**Clozapine:** rarely, dilated cardiomyopathy, myocarditis or pericarditis.', '**Lurasidone and aripiprazole:** considered safe for the heart, though aripiprazole may increase the risk of hypotension.'] },
+    { ul: ['**Clozapine** has the greatest risk of white cell changes (probably or definitely drug-induced in about **0.18%**). Take a baseline count and enrol the patient in the monitoring programme: weekly tests at first, then every 2 to 4 weeks.', '**Carbamazepine** may lower white cells, though the evidence is not strong. This usually reverses with a lower dose or on stopping. Rapid marrow suppression from hypersensitivity is also a concern, mainly in older patients.'] },
+    { note: 'The article says “several antipsychotics, including” those four, so its QTc list is not complete.' } ] },
+  { id: 'sneuro', t: 'EPS and neurological red flags', p: '145', b: [
+    { p: '**[[EPS]]** are common with conventional antipsychotics such as **haloperidol**, and absent or uncommon with atypicals. Among atypicals, **risperidone, aripiprazole, cariprazine, ziprasidone and lurasidone** cause them more often, particularly at higher doses.' },
+    { warn: 'New neurological symptoms on **divalproex**: think of **hyperammonaemic encephalopathy**. It is rare but can be fatal. Recognize it early and stop divalproex.' },
+    { p: '**[[NMS|Neuroleptic malignant syndrome]]** is rare and life-threatening, and atypicals can cause it too. The risk is highest:' },
+    { ul: ['when starting or changing the dose, with **IM or IV** doses, high doses or polypharmacy', 'in patients who are **restrained, dehydrated**, older, in hot surroundings, or have medical or psychiatric comorbidity', 'after a previous NMS, or with a personal or family history of **catatonia**'] },
+    { p: 'Antipsychotics can also upset temperature control. Warn patients about **heat illness** and hypothermia in extreme weather. In older patients on atypicals, watch for trouble **swallowing**.' } ] },
+  { id: 'srash', t: 'Rash', p: '142, 145–146', link: ['#/why/s-hla', 'Why genotype first?'], b: [
+    { table: { stack: 1, cap: 'Rash risk by drug', head: ['Drug', 'Risk', 'How to lower it'], rows: [ ['**Lamotrigine**', 'About 10% non-serious; 0.3 to 1% serious (SJS, TEN)', 'Start at 25 mg and add 25 mg every 2 weeks: serious rash may fall to **1 in 5,000**. Some patients start at 12.5 mg/day'], ['**Carbamazepine**', 'Rash and SJS. Baseline risk is extremely low, but higher in the **first 8 weeks** and with HLA-B*1502', 'Test for **HLA-B*1502** first in at-risk ancestry, including people of Han Chinese or other Asian descent'], ['**Divalproex**', 'Possible, but extremely low', 'Teach patients to report it'] ] } },
+    { warn: 'Tell patients to report **any** rash or mucosal ulcer at once. It needs urgent assessment. If a serious rash is suspected, stop the drug and protect mood with another treatment.' },
+    { p: '**Lithium** causes a different kind of skin problem: acne, psoriasis, eczema, hair loss, hidradenitis suppurativa, nail changes and mucosal lesions, in 3 to 45% depending on the definition. Most can be managed without stopping lithium.' },
+    { note: 'The article writes “biweekly” for the lamotrigine increase. This app reads it as every 2 weeks. Confirm the titration in current labelling, above all with divalproex or carbamazepine. By the article’s wording, Filipino patients fall under “other Asian patients”.' } ] }
+ ],
+ hy: [
+  ['Baseline tests come **before** medication, or as soon as an acutely ill patient cooperates.', '142'],
+  ['Baseline **ECG** if the patient is over **40**, or if indicated.', '141'],
+  ['Draw serum levels at the trough, about **12 hours** after the last dose.', '142'],
+  ['Acute lithium target: **0.8 to 1.2 mEq/L**, or **0.4 to 0.8** in older adults. For maintenance, **0.6 to 1** may be enough.', '142'],
+  ['Lithium: check **thyroid, kidney function and calcium**.', '142'],
+  ['Acute divalproex target: **50 to 100 µg/mL**.', '142'],
+  ['Divalproex: **menstrual history, blood count and liver tests** every 3 to 6 months in the first year.', '142'],
+  ['Test **HLA-B*1502** before carbamazepine in at-risk ancestry, including **Asian** patients.', '142'],
+  ['Atypicals: weight **monthly for 3 months**, then every 3 months.', '142'],
+  ['Atypicals: blood pressure, glucose and lipids at **3 and 6 months**, then yearly.', '142'],
+  ['**Clozapine and olanzapine** carry the greatest metabolic risk.', '146'],
+  ['Hypothyroidism on lithium that works: **add thyroid supplements** and keep lithium.', '145'],
+  ['Ask about **polyuria** on lithium. More than 70% have it, and few report it.', '144'],
+  ['New neurological symptoms on divalproex: suspect **hyperammonaemic encephalopathy**.', '145'],
+  ['Any rash on **lamotrigine or carbamazepine** needs urgent assessment.', '142, 146'],
+  ['**Risperidone and paliperidone** are among the most likely to raise prolactin.', '145'],
+  ['Highest switch risk to mania in Table 24: **tricyclics and amphetamines** (+++).', '143']
+ ],
+ cards: [
+  ['when', 'When should baseline tests be done?', 'Before starting medication, or as soon as an acutely ill patient is cooperative.', '142'],
+  ['ecg', 'Who needs a baseline ECG?', 'Patients over 40, or anyone in whom it is indicated.', '141'],
+  ['ccr', 'When does Table 23 ask for a 24-hour creatinine clearance?', 'When there is a history of renal disease.', '141'],
+  ['women', 'What must you do before treating a woman of childbearing age?', 'Rule out pregnancy, and explain that lamotrigine and carbamazepine may affect oral contraceptives.', '142'],
+  ['limon', 'Which three things do you monitor in the blood on long-term lithium, besides its level?', 'Thyroid function, renal function and calcium.', '142'],
+  ['liint', 'How often should kidney function be checked on lithium?', 'Page 142: at 6 months, then at least yearly. Page 144: at least every 3 to 6 months.', '142, 144'],
+  ['dvpmon', 'What do you check on long-term divalproex, and how often?', 'Menstrual history, blood count and liver tests: every 3 to 6 months in the first year, then yearly.', '142'],
+  ['cbzna', 'Which electrolyte needs monitoring on carbamazepine, and how often?', 'Sodium, at least once a year.', '142'],
+  ['hla', 'Which test comes before carbamazepine in Asian patients?', 'HLA-B*1502 genotyping. The allele carries a high risk of SJS and TEN.', '142'],
+  ['atwt', 'How often do you weigh a patient on an atypical antipsychotic?', 'Monthly for the first 3 months, then every 3 months.', '142'],
+  ['atlab', 'When do you check blood pressure, glucose and lipids on an atypical antipsychotic?', 'At 3 and 6 months, then yearly.', '142'],
+  ['more', 'Who needs more frequent monitoring?', 'Children under 10, older adults, medically ill patients and those on combination treatment.', '142'],
+  ['trough', 'When do you draw a serum level?', 'At the trough, about 12 hours after the last dose.', '142'],
+  ['two', 'How many levels in range do you want in the acute phase of lithium or divalproex?', 'Two consecutive ones, then every 3 to 6 months or as indicated.', '142'],
+  ['liac', 'Acute lithium target for adults and for older adults?', '0.8 to 1.2 mEq/L, and 0.4 to 0.8 mEq/L in older adults.', '142'],
+  ['lima', 'Which lithium level may be sufficient in maintenance?', '0.6 to 1 mEq/L.', '142'],
+  ['lid', 'How long after a dose change do you draw a lithium level? A divalproex level?', 'Lithium: about 5 days. Divalproex: 3 to 5 days.', '142'],
+  ['dvpac', 'Acute divalproex target?', '50 to 100 µg/mL.', '142'],
+  ['dvpma', 'What divalproex level is best in maintenance?', 'Unknown. Keep it within the laboratory range and adjust to symptoms and tolerability.', '142–143'],
+  ['cbzlev', 'Why measure carbamazepine levels?', 'To avoid toxicity and check adherence. Levels do not track efficacy, so every 6 to 12 months may be enough.', '142'],
+  ['ind', 'A patient on carbamazepine responds poorly to other drugs. What do you check?', 'Serum levels of all psychotropics: enzyme induction may have lowered them.', '143'],
+  ['t24', 'Which drugs have a +++ long-term safety concern in Table 24?', 'Clozapine, olanzapine and haloperidol.', '143'],
+  ['t24sw', 'Which drugs have the highest manic switch risk in Table 24?', 'Tricyclics and amphetamines (+++).', '143'],
+  ['t24ltg', 'What is lamotrigine’s only safety or tolerability concern in Table 24?', 'Acute safety (++).', '143'],
+  ['wtless', 'Which options are linked to less weight gain?', 'Carbamazepine, lamotrigine, ziprasidone and lurasidone.', '144'],
+  ['met', 'Rank the atypicals by metabolic risk.', 'Clozapine and olanzapine; then quetiapine and risperidone; then aripiprazole, ziprasidone, asenapine and lurasidone.', '146'],
+  ['metdo', 'Glucose or lipids become abnormal on an atypical. What now?', 'Stop the atypical if possible, and treat the abnormality if needed.', '146'],
+  ['gi', 'How can you reduce nausea on lithium?', 'Titrate gradually, give it with food or at bedtime, or use a slow-release form.', '144'],
+  ['poly', 'Which kidney effect of lithium do patients rarely report?', 'Polyuria. More than 70% of long-term users have it.', '144'],
+  ['kidrisk', 'Which drug groups raise the kidney risk of lithium?', 'NSAIDs, ACE inhibitors, ARBs and diuretics.', '144'],
+  ['nice', 'When do the NICE criteria call for a nephrology consult?', 'eGFR falls by more than 5 in 1 year or more than 10 within 5 years, is below 45 twice in a row, or the clinician is concerned.', '144'],
+  ['thy', 'A patient doing well on lithium becomes hypothyroid. What do you do?', 'Keep lithium and give thyroid supplementation.', '145'],
+  ['ca', 'Calcium is high in a patient on lithium. What do you look for?', 'Hyperparathyroidism.', '145'],
+  ['prl', 'Which antipsychotics are most likely to raise prolactin?', 'Risperidone, paliperidone and amisulpride.', '145'],
+  ['heart', 'Which two antipsychotics are considered safe for the heart?', 'Lurasidone and aripiprazole, although aripiprazole may increase the risk of hypotension.', '144'],
+  ['clz', 'How is the blood count monitored on clozapine?', 'A baseline count and enrolment in the monitoring programme, then weekly at first and every 2 to 4 weeks later.', '144'],
+  ['eps', 'Which atypicals are more likely to cause EPS?', 'Risperidone, aripiprazole, cariprazine, ziprasidone and lurasidone, particularly at higher doses.', '145'],
+  ['ammon', 'New neurological symptoms on divalproex: what must you suspect?', 'Hyperammonaemic encephalopathy. Stop divalproex early, because it can be fatal.', '145'],
+  ['nms', 'Name situations that raise the risk of NMS.', 'Starting or changing dose, IM or IV use, high doses, polypharmacy, restraint, dehydration, heat, older age, comorbidity, past NMS, and personal or family catatonia.', '145'],
+  ['ltgr', 'How common is serious rash on lamotrigine?', '0.3 to 1%. With a 25 mg start and slow increases, perhaps 1 in 5,000.', '145'],
+  ['cbzr', 'When is carbamazepine rash most likely?', 'In the first 8 weeks.', '145'],
+  ['rash', 'What do you tell every patient who starts lamotrigine or carbamazepine?', 'Report any rash or mucosal ulcer immediately.', '142, 146'],
+  ['sed', 'Which atypicals are the most sedating?', 'Quetiapine, clozapine and olanzapine.', '145']
+ ],
+ quiz: [
+  { id: 'q1', q: 'A 45-year-old man with bipolar I disorder is about to start medication. He has no heart symptoms. Does he need an ECG?', c: ['No, only if he starts ziprasidone', 'No, only if he has symptoms', 'Yes, because he is over 40', 'Yes, every patient needs one'], a: 2, why: 'Table 23 lists an ECG for patients over 40, or if indicated.', w: ['The table does not tie the ECG to one drug.', 'Age over 40 is enough on its own.', '', 'Under 40, it is done only if indicated.'], p: '141' },
+  { id: 'q2', q: 'She takes lithium at 9 pm each night. When should her level be drawn?', c: ['About 9 am, before any morning dose', 'At 11 pm', 'At 3 am', 'Any time, because levels are stable'], a: 0, why: 'Serum levels are drawn at the trough, about 12 hours after the last dose.', w: ['', 'Two hours after a dose is not a trough.', 'Six hours after a dose is still too early.', 'Levels vary through the day, so timing matters.'], p: '142' },
+  { id: 'q3', q: 'What is the target lithium level for a 74-year-old with acute mania?', c: ['0.2 to 0.4 mEq/L', '0.4 to 0.8 mEq/L', '0.8 to 1.2 mEq/L', '1.2 to 1.5 mEq/L'], a: 1, why: 'Older adults have a lower acute target than other adults.', w: ['Below the range given for older adults.', '', 'This is the acute target for younger adults.', 'Above every range the guideline gives.'], p: '142' },
+  { id: 'q4', q: 'A Filipino patient with bipolar disorder is to start carbamazepine. Which test comes first, according to the guideline?', c: ['Serum ammonia', 'HLA-B*1502 genotype', 'Cytochrome P450 2D6 genotype', 'Prolactin only'], a: 1, why: 'Asian patients are named among the at-risk groups. The allele carries a high risk of SJS and TEN.', w: ['Hyperammonaemic encephalopathy is described with divalproex.', '', 'This is considered only in refractory illness, to look for rapid metabolism.', 'Prolactin is a baseline test, but it does not predict rash.'], p: '126, 141–142, 145' },
+  { id: 'q5', q: 'A woman started quetiapine today. How should her weight be followed?', c: ['Once a year', 'Every 6 months', 'Monthly for 3 months, then every 3 months', 'Only if she complains of weight gain'], a: 2, why: 'This is the schedule for every atypical antipsychotic.', w: ['Too rare to catch early gain.', 'Too rare. Glucose and lipids, not weight, are timed at 3 and 6 months.', '', 'All patients should be weighed regularly.'], p: '142, 144' },
+  { id: 'q6', q: 'A man has been well on lithium for 4 years. His TSH is now high and he feels tired. What does the guideline advise?', c: ['Stop lithium at once', 'Keep lithium and give thyroid supplements', 'Switch to divalproex', 'Repeat the TSH in 2 years'], a: 1, why: 'With a good response, hypothyroidism is not usually a reason to stop lithium.', w: ['He would lose a drug that works, and stopping fast raises the risk of recurrence.', '', 'A switch is not needed for a problem that can be treated.', 'Untreated hypothyroidism is linked to more episodes and rapid cycling.'], p: '121, 145' },
+  { id: 'q7', q: 'A patient on divalproex becomes confused and unsteady over 2 days. What must you suspect?', c: ['Hyperammonaemic encephalopathy', 'Hyperparathyroidism', 'Tardive dyskinesia', 'Hyperprolactinaemia'], a: 0, why: 'New neurological symptoms on divalproex should raise this suspicion. It can be fatal, so stop divalproex early.', w: ['', 'This is linked to lithium.', 'This follows antipsychotics, and it does not cause confusion.', 'It causes amenorrhoea, galactorrhoea and sexual dysfunction, not confusion.'], p: '145' },
+  { id: 'q8', q: 'Three weeks after starting lamotrigine, a patient sends a message: she has a rash and mouth sores. What do you do?', c: ['Ask her to come at the next scheduled visit', 'Raise the dose more slowly', 'Stop lamotrigine and arrange urgent assessment', 'Add an antihistamine and continue'], a: 2, why: 'Rash with mouth sores could be SJS. Stop the drug and have her seen urgently.', w: ['Mouth sores with rash may be SJS, which cannot wait.', 'Slow titration prevents rash; it does not treat one.', '', 'This could hide a serious rash while she keeps taking the drug.'], p: '142, 145–146' },
+  { id: 'q9', q: 'Which antipsychotics have the greatest metabolic risk?', c: ['Aripiprazole and lurasidone', 'Quetiapine and risperidone', 'Ziprasidone and asenapine', 'Clozapine and olanzapine'], a: 3, why: 'Quetiapine and risperidone come next.', w: ['Both have a small metabolic impact.', 'These come second.', 'Both have a small metabolic impact.', ''], p: '146' },
+  { id: 'q10', q: 'A patient on long-term lithium buys an over-the-counter painkiller for back pain. Which one worries you because of lithium?', c: ['Ibuprofen', 'Paracetamol', 'Either one, equally', 'Neither one'], a: 0, why: 'Ibuprofen is an NSAID. NSAIDs are listed among the drugs that raise the kidney risk with lithium.', w: ['', 'Paracetamol is not an NSAID, and the article does not list it.', 'Only NSAIDs are listed.', 'NSAIDs are on the article’s list, along with ACE inhibitors, ARBs and diuretics.'], p: '144' },
+  { id: 'q11', q: 'A 72-year-old woman does well on lithium. Her eGFR was 58 last year and is 56 now. What fits the guideline?', c: ['Stop lithium, because eGFR is below 60', 'Keep monitoring at least every 3 to 6 months', 'Start dialysis planning', 'Check again in 5 years'], a: 1, why: 'There is no strict cut-off: 37% of people over 70 are below 60. She lost 2 in a year and is above 45, so the referral criteria are not met.', w: ['Many people over 70 are below 60.', '', 'Progressive renal failure is uncommon, and she is stable.', 'Creatinine, ideally with eGFR, is due at least every 3 to 6 months.'], p: '144' },
+  { id: 'q12', q: 'How are carbamazepine levels different from lithium levels?', c: ['They guide the dose for efficacy', 'They must be drawn weekly', 'They mainly check toxicity and adherence', 'They are never useful'], a: 2, why: 'No level has been linked to efficacy, so every 6 to 12 months may be enough.', w: ['No relationship with efficacy has been established.', 'Every 6 to 12 months, or as indicated.', '', 'They can show toxicity or missed doses.'], p: '142' },
+  { id: 'q13', q: 'A woman on risperidone has no periods and a milky nipple discharge. A pregnancy test is negative. What does the guideline suggest?', c: ['Lower the dose or switch drug', 'Add paliperidone', 'Raise the dose', 'Nothing, because this is harmless'], a: 0, why: 'These are signs of high prolactin, which is common with risperidone.', w: ['', 'Paliperidone also raises prolactin.', 'A higher dose would not help.', 'Long-term high prolactin can lead to osteoporosis.'], p: '145' },
+  { id: 'q14', q: 'Which drug has only one concern in Table 24, for acute safety?', c: ['Lithium', 'Olanzapine', 'Lamotrigine', 'Haloperidol'], a: 2, why: 'Lamotrigine is ++ for acute safety and limited (−) everywhere else.', w: ['Minor to moderate concern in all four safety and tolerability columns.', 'Rated +++ for long-term safety, with concerns in all four columns.', '', 'Rated +++ for long-term safety, and ++ for switch to depression.'], p: '143' },
+  { id: 'q15', q: 'Which patient has the highest risk of neuroleptic malignant syndrome?', c: ['On a stable oral dose for 3 years', 'Restrained, dehydrated and given repeated IM haloperidol', 'On lithium alone', 'On lamotrigine alone'], a: 1, why: 'IM use, restraint and dehydration all add risk.', w: ['Risk is greatest at the start or when the dose changes.', '', 'NMS is linked to antipsychotics.', 'NMS is linked to antipsychotics.'], p: '145' },
+  { id: 'q16', q: 'Which baseline and follow-up plan fits clozapine?', c: ['White cell count once a year', 'Baseline count, weekly counts at first, then every 2 to 4 weeks', 'A count only if there is fever', 'Monthly counts for 3 months, then stop'], a: 1, why: 'All patients should also be enrolled in the clozapine monitoring programme.', w: ['Too rare for the drug with the greatest risk of white cell changes.', '', 'Waiting for symptoms misses early changes.', 'Monitoring starts weekly and does not stop at 3 months.'], p: '144' }
+ ],
+ glossary: [
+  ['Trough level', 'The lowest serum level between doses, drawn about 12 hours after the last dose.', '142'],
+  ['Nephrogenic diabetes insipidus', 'The kidney stops responding to antidiuretic hormone, so the patient passes large amounts of dilute urine and is thirsty. (The article names it without defining it.)', '144'],
+  ['EPS', 'Extrapyramidal symptoms: parkinsonism, akathisia, acute dystonia and tardive dyskinesia.', '145'],
+  ['NMS', 'Neuroleptic malignant syndrome: a rare, life-threatening reaction to antipsychotics.', '145'],
+  ['SJS and TEN', 'Stevens-Johnson syndrome and toxic epidermal necrolysis: severe skin reactions linked here to lamotrigine and carbamazepine.', '142, 145'],
+  ['HLA-B*1502', 'A gene variant that brings a high risk of SJS and TEN with carbamazepine.', '142'],
+  ['Hyperammonaemic encephalopathy', 'Brain dysfunction from high ammonia. Rare with divalproex, but potentially fatal.', '145'],
+  ['Tolerability', 'How well patients put up with a drug’s side effects. The guideline rates it apart from safety.', '99, 143–144']
+ ]
+});

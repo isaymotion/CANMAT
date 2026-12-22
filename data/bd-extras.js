@@ -65,13 +65,31 @@ CM.numbers = [
   ['Recurrence', 'Bipolar II: lower risk of depressive relapse on quetiapine than placebo', '72%', '129', ['10%', '35%', '95%']],
   ['Suicide', 'Share of bipolar suicide deaths and attempts that fall in the depressive phase', 'More than 70%', '115', ['About 20%', 'About 35%', 'About 50%']],
   ['Suicide', 'Bipolar II patients who attempt suicide in their lifetime', 'About 1 in 3', '128', ['About 1 in 25', 'About 1 in 100', 'About 9 in 10']],
-  ['Suicide', 'Bipolar II patients who die by suicide', '1 in 25', '128', ['1 in 3', '1 in 200', '1 in 1000']]
+  ['Suicide', 'Bipolar II patients who die by suicide', '1 in 25', '128', ['1 in 3', '1 in 200', '1 in 1000']],
+  ['Serum levels', 'When to draw a serum level after the last dose', 'About 12 hours', '142', ['About 2 hours', 'About 6 hours', 'About 24 hours']],
+  ['Serum levels', 'Acute lithium target in older adults', '0.4 to 0.8 mEq/L', '142', ['0.1 to 0.3 mEq/L', '0.8 to 1.2 mEq/L', '1.2 to 1.5 mEq/L']],
+  ['Serum levels', 'Lithium level that may be enough in maintenance', '0.6 to 1 mEq/L', '142', ['0.1 to 0.3 mEq/L', '1.2 to 1.5 mEq/L', '1.5 to 2 mEq/L']],
+  ['Serum levels', 'Wait after a lithium dose change before a level', 'About 5 days', '142', ['About 12 hours', 'About 2 days', 'About 14 days']],
+  ['Serum levels', 'Acute divalproex target', '50 to 100 µg/mL', '142', ['5 to 10 µg/mL', '20 to 40 µg/mL', '150 to 200 µg/mL']],
+  ['Monitoring', 'Age above which a baseline ECG is advised for everyone', 'Over 40', '141', ['Over 18', 'Over 30', 'Over 65']],
+  ['Monitoring', 'Weighing on an atypical antipsychotic', 'Monthly for 3 months, then every 3 months', '142', ['Once a year', 'Every 6 months', 'Weekly for a year']],
+  ['Monitoring', 'Glucose, lipids and blood pressure on an atypical antipsychotic', 'At 3 and 6 months, then yearly', '142', ['Weekly for 3 months', 'Every 2 years', 'Only at the start']],
+  ['Monitoring', 'Blood count and liver tests in the first year of divalproex', 'Every 3 to 6 months', '142', ['Every week', 'Only once', 'Every 9 to 12 months']],
+  ['Monitoring', 'Carbamazepine levels', 'Every 6 to 12 months', '142', ['Every week', 'Every month', 'Every 5 years']],
+  ['Side effects', 'Long-term lithium users with polyuria', 'More than 70%', '144', ['About 1%', 'About 10%', 'About 30%']],
+  ['Side effects', 'Nephrogenic diabetes insipidus on lithium', '20 to 40%', '144', ['Less than 1%', '3 to 5%', '60 to 80%']],
+  ['Side effects', 'eGFR threshold, on two readings in a row, for a nephrology consult', 'Below 45', '144', ['Below 90', 'Below 75', 'Below 15']],
+  ['Side effects', 'Serious rash on lamotrigine', '0.3 to 1%', '145', ['0.001%', '10 to 15%', '20 to 30%']],
+  ['Side effects', 'Serious rash on lamotrigine with a 25 mg start and slow titration', 'As low as 1 in 5,000', '145', ['As low as 1 in 10', 'As low as 1 in 100', 'As low as 1 in 500,000']],
+  ['Side effects', 'When carbamazepine rash is most likely', 'First 8 weeks', '145', ['First 24 hours', 'After 1 year', 'After 5 years']],
+  ['Side effects', 'White cell changes on clozapine, probably or definitely drug-induced', 'About 0.18%', '144', ['About 5%', 'About 18%', 'About 40%']],
+  ['Side effects', 'Sedation on atypical antipsychotics (placebo 8 to 13%)', '30 to 50%', '145', ['1 to 3%', '8 to 13%', '80 to 90%']]
 ];
 /* One-page summaries: watch-outs per phase (lines come from the tables). */
 CM.watch = {
-  mania: [['Stop antidepressants.', '110'], ['Exclude akathisia before you treat agitation.', '109'], ['Do not add paliperidone or ziprasidone to lithium or divalproex.', '112'], ['No response at 2 weeks: optimize, then change.', '112'], ['Mixed features: prefer an atypical antipsychotic or divalproex.', '114'], ['Caution with divalproex and carbamazepine in women of childbearing age.', '111, 113']],
+  mania: [['Stop antidepressants.', '110'], ['Send baseline tests as soon as the patient can cooperate.', '110, 141–142'], ['Exclude akathisia before you treat agitation.', '109'], ['Do not add paliperidone or ziprasidone to lithium or divalproex.', '112'], ['No response at 2 weeks: optimize, then change.', '112'], ['Mixed features: prefer an atypical antipsychotic or divalproex.', '114'], ['Caution with divalproex and carbamazepine in women of childbearing age.', '111, 113']],
   dep: [['Never an antidepressant alone.', '118–119'], ['Mixed features, recent rapid cycling or a past switch: ideally avoid antidepressants.', '118'], ['Lithium needs 0.8 to 1.2 mEq/L.', '117–118'], ['Do not judge lamotrigine at 2 weeks.', '118'], ['Need speed? Quetiapine or lurasidone, and consider ECT early.', '120']],
-  maint: [['Keep a first-line drug that worked in the acute phase.', '122'], ['Added antipsychotic: review at 6 months.', '122'], ['Long-term antidepressants are not recommended, but withdrawing one may destabilize a patient who is stable on a combination.', '122'], ['Caution with divalproex and carbamazepine in women of childbearing age.', '123'], ['Lamotrigine alone does not suit frequent mania. Aripiprazole is not shown to prevent depression.', '124–125'], ['If lithium has to stop, taper it. Rapid withdrawal is riskier.', '121'], ['Psychoeducation for everyone.', '121']],
+  maint: [['Keep a first-line drug that worked in the acute phase.', '122'], ['Added antipsychotic: review at 6 months.', '122'], ['Long-term antidepressants are not recommended, but withdrawing one may destabilize a patient who is stable on a combination.', '122'], ['Caution with divalproex and carbamazepine in women of childbearing age.', '123'], ['Lamotrigine alone does not suit frequent mania. Aripiprazole is not shown to prevent depression.', '124–125'], ['If lithium has to stop, taper it. Rapid withdrawal is riskier.', '121'], ['Lithium: check its level, thyroid, kidney function and calcium.', '142'], ['Atypicals: check weight, blood pressure, glucose and lipids.', '142'], ['Psychoeducation for everyone.', '121']],
   b2d: [['Antidepressants only for pure depression.', '127'], ['Avoid them with mixed symptoms or past antidepressant-induced hypomania.', '127'], ['Lithium needs 0.8 to 1.2 mEq/L.', '127, 129'], ['Ziprasidone only for depression with mixed hypomania.', '129'], ['Suicide risk is similar to bipolar I.', '127–128']],
   b2m: [['Let the acute response guide you.', '129'], ['Positive lithium trials used 0.8 to 1.2 mEq/L.', '129'], ['Quetiapine did not significantly delay hypomania.', '129'], ['Risperidone is mainly for preventing hypomania.', '128, 130']]
 };
@@ -92,13 +110,17 @@ CM.clash = [
   ['5', 'Psychoeducation in maintenance', 'Table 10 (p. 107): level 2', 'Text p. 121: level 1', 'First line either way. Uses the maintenance section.'],
   ['5', 'Lamotrigine in acute depression', 'Table 14: level 2', 'Table 17: level 1', 'Shows Table 14 for depression and names the difference.'],
   ['5', 'Lurasidone + Li/DVP in acute depression', 'Table 14: level 1', 'Table 17: level 2', 'Shows Table 14 for depression and names the difference.'],
-  ['5', 'Carbamazepine, acute tolerability', 'Table 12: +', 'Table 17: ++', 'Names the difference on the drug page.'],
-  ['5', 'Carbamazepine, maintenance safety', 'Table 12: ++', 'Table 17: +', 'Names the difference on the drug page.'],
+  ['5', 'Carbamazepine, acute tolerability', 'Tables 12 and 24: +', 'Table 17: ++', 'Shows Table 24 and names the difference on the drug page.'],
+  ['5', 'Carbamazepine, maintenance safety', 'Tables 12 and 24: ++', 'Table 17: +', 'Shows Table 24 and names the difference on the drug page.'],
   ['6', 'Bupropion in bipolar II depression', 'Table 19: second line (level 2) and also third line (level 4), both adjunctive', 'Text p. 129: third line, adjunctive. Figure 6: second line, as monotherapy', 'Shows both table rows. Left out of the drill.'],
   ['6', 'Fluoxetine in bipolar II maintenance', 'Table 20: third line', 'Text p. 130: second line', 'Shows the table. The drill accepts both.'],
   ['6', 'Divalproex in bipolar II maintenance', 'Table 20: level 3', 'Text p. 130: level 4', 'Shows the table. The drill accepts both.'],
   ['6', 'Ketamine in bipolar II depression', 'Table 19: IV or sublingual, with a footnote mark that has no footnote', 'Text p. 129: IV only', 'Names both routes.'],
-  ['6', 'Length of the lithium and lamotrigine trial', 'Figure 5 (p. 127): 6 weeks', 'Figure 7 (p. 128): 16 weeks', 'Uses 16 weeks and says so.']
+  ['6', 'Length of the lithium and lamotrigine trial', 'Figure 5 (p. 127): 6 weeks', 'Figure 7 (p. 128): 16 weeks', 'Uses 16 weeks and says so.'],
+  ['8', 'Kidney checks on lithium', 'Text p. 142: at 6 months, then at least yearly', 'Text p. 144: creatinine, ideally with eGFR, at least every 3 to 6 months', 'Shows both, and suggests the shorter interval.'],
+  ['8', 'Unit of the divalproex target', 'Text p. 142: 350–700 “mM/L”', 'Same line: 50–100 µg/mL, which matches 350–700 µmol/L, not mM/L', 'Uses 50 to 100 µg/mL.'],
+  ['8', 'Bupropion, safety and tolerability', 'Table 14, in one row with SSRIs: acute safety −, long-term tolerability +', 'Table 24, on its own: acute safety +, long-term tolerability −', 'Shows Table 24 on the bupropion page.'],
+  ['8', 'Where metabolic risk is described earlier', 'Text pp. 144 and 146: “Section 6”', 'It is in Section 7 (pp. 140–141)', 'Cites the pages directly.']
 ];
 /* Same drug, different answer: the contrasts worth learning, and the card that explains each */
 CM.contrast = {

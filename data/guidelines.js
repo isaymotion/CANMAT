@@ -12,7 +12,7 @@ window.CM.guidelines = [
       { id: '5', title: 'Maintenance', pages: '121–126', ready: true, blurb: 'Preventing recurrence, adherence, long-term choices' },
       { id: '6', title: 'Bipolar II disorder', pages: '126–130', ready: true, blurb: 'Hypomania, depression and maintenance' },
       { id: '7', title: 'Specific populations', pages: '130–142', blurb: 'Reproductive years, youth, older adults, comorbidity' },
-      { id: '8', title: 'Safety and monitoring', pages: '142–146', blurb: 'Baseline labs, serum levels, adverse effects' }
+      { id: '8', title: 'Safety and monitoring', pages: '142–146', ready: true, blurb: 'Baseline tests, follow-up, serum levels and side effects' }
     ] },
   { id: 'mdd', short: 'MDD 2023', name: 'Major depressive disorder', title: 'CANMAT 2023 update on clinical guidelines for management of major depressive disorder in adults',
     cite: 'Lam RW, Kennedy SH, Adams C, et al. Can J Psychiatry. 2024;69(9):641–687.', url: 'https://doi.org/10.1177/07067437241245384', soon: true, sections: [] }

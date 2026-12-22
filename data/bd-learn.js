@@ -1,4 +1,4 @@
-/* Learning layer for Bipolar 2018: why each wrong quiz choice is wrong (Section 6 keeps its reasons in bd-s6.js), and which flashcards check each reading block. */
+/* Learning layer for Bipolar 2018: why each wrong quiz choice is wrong (Sections 6 and 8 keep theirs in bd-s6.js and bd-s8.js), and which flashcards check each reading block. */
 CM.wrong = {
   'bd/1': {
     q1: ['Level 1 needs that result replicated, or a meta-analysis with a narrow confidence interval.', '', 'Level 3 covers smaller RCTs, with 10 to 29 patients per arm.', 'Level 4 is for uncontrolled trials, anecdotal reports or expert opinion.'],
@@ -127,9 +127,22 @@ CM.checks = {
     b2not: ['parox', 'olz'],
     b2m1: ['m1', 'mq', 'mltg'],
     b2m2: ['m2', 'm07', 'm3']
+  },
+  'bd/8': {
+    sbase: ['when', 'ecg', 'women'],
+    smon: ['limon', 'dvpmon', 'atwt', 'atlab'],
+    slev: ['trough', 'liac', 'cbzlev'],
+    srate: ['t24', 't24sw', 't24ltg'],
+    swt: ['met', 'metdo', 'wtless'],
+    skid: ['poly', 'kidrisk', 'nice'],
+    sgi: ['gi', 'sed'],
+    sendo: ['thy', 'ca', 'prl'],
+    sheart: ['heart', 'clz'],
+    sneuro: ['eps', 'ammon', 'nms'],
+    srash: ['ltgr', 'hla', 'rash']
   }
 };
 /* "If you only have 2 minutes": index of each section's high-yield facts to show at the top. */
-CM.two = { 'bd/1': [0, 4, 5, 6, 7], 'bd/3': [1, 2, 3, 7, 9], 'bd/4': [4, 6, 7, 11, 12], 'bd/5': [5, 6, 7, 8, 3], 'bd/6': [0, 5, 6, 10, 13] };
+CM.two = { 'bd/1': [0, 4, 5, 6, 7], 'bd/3': [1, 2, 3, 7, 9], 'bd/4': [4, 6, 7, 11, 12], 'bd/5': [5, 6, 7, 8, 3], 'bd/6': [0, 5, 6, 10, 13], 'bd/8': [3, 4, 7, 9, 14] };
 /* Reading blocks that are CANMAT's steps 1 to 5, for the step tracker. */
 CM.steps = { 'bd/3': ['step1', 'step2', 'step3', 'step4', 'step5'], 'bd/4': ['dstep1', 'dstep2', 'dstep3', 'dstep4', 'dstep5'], 'bd/5': ['mstep1', 'mstep2', 'mstep3', 'mstep4', 'mstep5'] };
