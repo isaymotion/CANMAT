@@ -4,7 +4,7 @@
    acute safety, acute tolerability, maintenance safety, maintenance tolerability | risk of depressive switch.
    n = footnote marks per column index. */
 CM.tables = {
-  mania: { id: 'mania', g: 'bd', s: '3', title: 'Acute mania', src: 'Table 12, p. 111',
+  mania: { id: 'mania', g: 'bd', s: '3', title: 'Acute mania', src: 'Table 12, p. 111', own: {},
     cols: [
       { k: 'am', t: 'Acute mania', kind: 'ev' }, { k: 'pa', t: 'Prevent any episode', kind: 'ev' }, { k: 'pm', t: 'Prevent mania', kind: 'ev' }, { k: 'pd', t: 'Prevent depression', kind: 'ev' }, { k: 'ad', t: 'Acute depression', kind: 'ev' },
       { k: 'as', t: 'Safety, acute', kind: 'con' }, { k: 'at', t: 'Tolerability, acute', kind: 'con' }, { k: 'ms', t: 'Safety, maintenance', kind: 'con' }, { k: 'mt', t: 'Tolerability, maintenance', kind: 'con' }, { k: 'sw', t: 'Depressive switch', kind: 'con' } ],
@@ -58,7 +58,7 @@ CM.tables = {
   /* Table 14, p. 116 (an image in the PDF, transcribed by eye). Cols: acute depression, prevent any episode, prevent depression, prevent mania, acute mania |
      acute safety, acute tolerability, maintenance safety, maintenance tolerability | risk of manic or hypomanic switch.
      One ranked list: monotherapies and add-ons together. tx = level printed in the text when it differs from the table. x = text to show in place of the rating. */
-  dep: { id: 'dep', g: 'bd', s: '4', title: 'Acute bipolar I depression', src: 'Table 14, p. 116',
+  dep: { id: 'dep', g: 'bd', s: '4', title: 'Acute bipolar I depression', src: 'Table 14, p. 116', own: {},
     cols: [
       { k: 'ad', t: 'Acute depression', kind: 'ev' }, { k: 'pa', t: 'Prevent any episode', kind: 'ev' }, { k: 'pd', t: 'Prevent depression', kind: 'ev' }, { k: 'pm', t: 'Prevent mania', kind: 'ev' }, { k: 'am', t: 'Acute mania', kind: 'ev' },
       { k: 'as', t: 'Safety, acute', kind: 'con' }, { k: 'at', t: 'Tolerability, acute', kind: 'con' }, { k: 'ms', t: 'Safety, maintenance', kind: 'con' }, { k: 'mt', t: 'Tolerability, maintenance', kind: 'con' }, { k: 'sm', t: 'Manic switch', kind: 'con' } ],
@@ -109,6 +109,47 @@ CM.tables = {
       { id: 'dril', name: 'Riluzole', line: -1, lv: -4, d: [], p: '120' },
       { id: 'drisa', name: 'Risperidone (adjunctive)', line: -1, lv: 3, adj: true, d: ['risperidone'], p: '120' },
       { id: 'dpreg', name: 'Pregnenolone (adjunctive)', line: -1, lv: 2, adj: true, d: [], p: '120' }
+    ] },
+  /* Table 17, p. 123 (an image in the PDF, transcribed by eye). Cols: prevent any episode, prevent depression, prevent mania, acute depression, acute mania |
+     acute safety, acute tolerability, maintenance safety, maintenance tolerability. This table has no switch column.
+     own = notes not repeated on drug pages. form = a row for one dose form, kept apart from the oral drug on the drug pages. */
+  maint: { id: 'maint', g: 'bd', s: '5', title: 'Maintenance', src: 'Table 17, p. 123', own: { g: 1 },
+    cols: [
+      { k: 'pa', t: 'Prevent any episode', kind: 'ev' }, { k: 'pd', t: 'Prevent depression', kind: 'ev' }, { k: 'pm', t: 'Prevent mania', kind: 'ev' }, { k: 'ad', t: 'Acute depression', kind: 'ev' }, { k: 'am', t: 'Acute mania', kind: 'ev' },
+      { k: 'as', t: 'Safety, acute', kind: 'con' }, { k: 'at', t: 'Tolerability, acute', kind: 'con' }, { k: 'ms', t: 'Safety, maintenance', kind: 'con' }, { k: 'mt', t: 'Tolerability, maintenance', kind: 'con' } ],
+    /* a to e are the article's own footnotes; f and g are this app's */
+    notes: { a: 'Did not beat placebo after an index manic episode; not studied after an index depressive episode.', b: 'Did not beat placebo on core symptoms of depression.', c: 'Use divalproex and carbamazepine with caution in women of childbearing age.', d: 'Rated lower because there was only a trend for superiority on the main outcome.', e: 'Effective when the index episode was depressive.',
+      f: 'Printed as ++/− in the article, without an explanation. Sorted here as ++.', g: 'Rated differently in Table 12 or Table 14. The drug page shows both.' },
+    rows: [
+      { id: 'mli', name: 'Lithium', line: 1, grp: 'mfirst', d: ['lithium'], v: [1,1,1,2,1, 1,1,2,2] },
+      { id: 'mqtp', name: 'Quetiapine', line: 1, grp: 'mfirst', d: ['quetiapine'], v: [1,1,1,1,1, 1,2,2,2] },
+      { id: 'mdvp', name: 'Divalproex', line: 1, grp: 'mfirst', d: ['divalproex'], v: [1,2,3,2,1, 0,1,2,1], n: { 7: 'c' } },
+      { id: 'mltg', name: 'Lamotrigine', line: 1, grp: 'mfirst', d: ['lamotrigine'], v: [1,1,2,1,-1, 2,0,0,0], n: { 3: 'g' } },
+      { id: 'masn', name: 'Asenapine', line: 1, grp: 'mfirst', d: ['asenapine'], v: [2,2,2,null,1, 0,1,0,1] },
+      { id: 'mqtpc', name: 'Quetiapine + Li/DVP', line: 1, grp: 'mfirst', d: ['quetiapine','lithium','divalproex'], v: [1,1,1,4,1, 1,2,3,2], n: { 7: 'c' } },
+      { id: 'maric', name: 'Aripiprazole + Li/DVP', line: 1, grp: 'mfirst', d: ['aripiprazole','lithium','divalproex'], v: [2,null,2,4,2, 1,1,2,2], n: { 1: 'a', 7: 'c' } },
+      { id: 'mari', name: 'Aripiprazole', line: 1, grp: 'mfirst', d: ['aripiprazole'], v: [2,null,2,-1,1, 0,1,0,1], n: { 1: 'a' } },
+      { id: 'mariom', name: 'Aripiprazole, once monthly', line: 1, grp: 'mfirst', form: 1, d: ['aripiprazole'], v: [2,null,2,null,null, 0,1,0,1], n: { 1: 'a' } },
+      { id: 'molz', name: 'Olanzapine', line: 2, grp: 'msecond', d: ['olanzapine'], v: [1,1,1,1,1, 1,2,3,2], n: { 3: 'b' } },
+      { id: 'mris', name: 'Risperidone LAI', line: 2, grp: 'msecond', form: 1, d: ['risperidone'], v: [1,null,1,null,null, 0,1,1,2], n: { 1: 'a' } },
+      { id: 'mrisa', name: 'Risperidone LAI (adjunctive)', line: 2, grp: 'msecond', form: 1, adj: true, d: ['risperidone'], v: [2,4,2,null,null, 1,2,3,2] },
+      { id: 'mcbz', name: 'Carbamazepine', line: 2, grp: 'msecond', d: ['carbamazepine'], v: [2,2,2,3,1, 2,2,1,2], n: { 6: 'g', 7: 'c' } },
+      { id: 'mpal', name: 'Paliperidone (>6 mg)', line: 2, grp: 'msecond', d: ['paliperidone'], v: [2,null,2,null,1, 0,1,1,2], n: { 1: 'a' } },
+      { id: 'mlurc', name: 'Lurasidone + Li/DVP', line: 2, grp: 'msecond', d: ['lurasidone','lithium','divalproex'], v: [3,3,4,2,null, 1,2,2,2], n: { 0: 'd', 1: 'e', 3: 'g', 7: 'c', 8: 'f' }, x: { 8: '++/−' } },
+      { id: 'mzipc', name: 'Ziprasidone + Li/DVP', line: 2, grp: 'msecond', d: ['ziprasidone','lithium','divalproex'], v: [2,null,2,-3,-2, 2,2,2,1], n: { 1: 'a', 7: 'c' } }
+    ],
+    /* Table 18, p. 124, and text p. 125 */
+    other: [
+      { id: 'mariltg', name: 'Aripiprazole + lamotrigine', line: 3, lv: 2, d: ['aripiprazole','lamotrigine'], p: '124–125' },
+      { id: 'mclz', name: 'Clozapine (adjunctive)', line: 3, lv: 4, adj: true, d: ['clozapine'], p: '124–125' },
+      { id: 'mgbp', name: 'Gabapentin (adjunctive)', line: 3, lv: 4, adj: true, d: ['gabapentin'], p: '124–125' },
+      { id: 'mofc', name: 'Olanzapine-fluoxetine', line: 3, lv: 2, d: ['olanzapine','fluoxetine'], p: '124–125' },
+      { id: 'mper', name: 'Perphenazine', line: 0, lv: -2, d: [], p: '124–125' },
+      { id: 'mtca', name: 'Tricyclic antidepressants, alone or adjunctive', line: 0, lv: -2, ph: 'n', d: ['antidepressants'], p: '124–125' },
+      { id: 'mcar', name: 'Cariprazine', line: -1, lv: 4, d: ['cariprazine'], p: '125' },
+      { id: 'mflu', name: 'Flupenthixol', line: -1, lv: -3, d: [], p: '125' },
+      { id: 'moxc', name: 'Oxcarbazepine (adjunctive)', line: -1, lv: 4, adj: true, d: ['oxcarbazepine'], p: '125' },
+      { id: 'mtpm', name: 'Topiramate', line: -1, lv: -4, d: ['topiramate'], p: '125' }
     ] },
   /* Table 11, p. 110. Doses are those used in the trials, not dosing advice. */
   agitation: { id: 'agitation', g: 'bd', s: '3', title: 'Agitation, short term', src: 'Table 11, p. 110', rows: [

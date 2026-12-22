@@ -3,6 +3,17 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018: maintenance',
+    items: [
+      { type: 'content', text: 'Section 5, maintenance: recurrence, adherence, the five steps, who responds to what, and treatment resistance. Includes 39 flashcards and 15 quiz questions.', href: '#/read/bd/5' },
+      { type: 'feature', text: 'Maintenance joins the evidence map, patient-fit view, Rank the line, and Line and level drill.', href: '#/map/maint' },
+      { type: 'content', text: 'Six new ladder cases, 21 new traps and nine new “Why this line?” cards.', href: '#/ladder' },
+      { type: 'update', text: 'Drug pages now show the maintenance line, and point out where the article’s ranking tables disagree.', href: '#/drug/lamotrigine' }
+    ]
+  },
+  {
     version: '1.1.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: acute bipolar I depression',

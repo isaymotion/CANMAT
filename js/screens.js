@@ -35,12 +35,14 @@ window.SCREENS = function (S) {
   var CON = ['Limited', 'Minor', 'Moderate', 'Significant'];
   function con(v, shown) { return '<span class="con con--' + v + '" title="' + CON[v] + ' impact on treatment selection">' + (shown || ['−', '+', '++', '+++'][v]) + '<span class="sr-only"> ' + CON[v] + '</span></span>'; }
 
-  /* ---------- Phases: one entry per ranking table. Add maintenance and bipolar II here with their sections. ---------- */
+  /* ---------- Phases: one entry per ranking table. Add bipolar II here with its section. ---------- */
   var PHASES = {
     mania: { k: 'mania', path: '', s: '3', tab: 'Acute mania', short: 'Mania', low: 'acute mania', pt: 'a manic patient', tb: CM.tables.mania, pg: '111', fit: CM.fit,
       groups: [['mono', 'First line, alone'], ['combo', 'First line, in combination', 'Ranked as its own list. CANMAT doesn’t require trying monotherapy first.'], ['second', 'Second line']], intro: 'Monotherapies and combinations are ranked as separate lists.' },
     dep: { k: 'dep', path: '/dep', s: '4', tab: 'Bipolar I depression', short: 'Depression', low: 'acute bipolar I depression', pt: 'a patient with acute bipolar I depression', tb: CM.tables.dep, pg: '116', fit: CM.fitDep,
-      groups: [['dfirst', 'First line', 'One ranked list: monotherapies and add-ons together.'], ['dsecond', 'Second line']], intro: 'Monotherapies and add-ons share one ranked list.' }
+      groups: [['dfirst', 'First line', 'One ranked list: monotherapies and add-ons together.'], ['dsecond', 'Second line']], intro: 'Monotherapies and add-ons share one ranked list.' },
+    maint: { k: 'maint', path: '/maint', s: '5', tab: 'Maintenance', short: 'Maintenance', low: 'maintenance treatment', pt: 'a patient who needs maintenance treatment', tb: CM.tables.maint, pg: '123', fit: CM.fitMaint,
+      groups: [['mfirst', 'First line', 'One ranked list: monotherapies and combinations together. A first-line drug that worked in the acute phase is kept, whatever its rank.'], ['msecond', 'Second line']], intro: 'Monotherapies and combinations share one ranked list.' }
   }, PKEYS = Object.keys(PHASES);
   function phaseOf(k) { return PHASES[k] || PHASES.mania; }
   function phaseTabs(base, cur, more) { return '<div class="filters" role="group" aria-label="Phase of illness">' + PKEYS.map(function (k) { return [PHASES[k].path, PHASES[k].tab, k]; }).concat(more || []).map(function (t) { return '<a class="filter" href="#/' + base + t[0] + '"' + (t[2] === cur ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</div>'; }
@@ -49,7 +51,7 @@ window.SCREENS = function (S) {
   function phOn() { return store.get('ph', true); }
   function phState(row) {   // y listed, p partly, n not found
     var ds = row.d || []; if (!ds.length || ds[0] === 'ect' || ds[0] === 'rtms' || ds[0] === 'light' || CM.ph.unchecked.indexOf(ds[0]) >= 0) return '';
-    if (/^SNRI/.test(row.name)) return 'n';
+    if (/^(SNRI|Tricyclic)/.test(row.name)) return 'n';
     var im = / IM/.test(row.name);
     for (var i = 0; i < ds.length; i++) { var x = CM.ph.drugs[ds[i]]; if (!x || x.no) return 'n'; if (im && (ds[i] === 'aripiprazole' || ds[i] === 'olanzapine')) return 'n'; }
     return 'y';
@@ -92,8 +94,8 @@ window.SCREENS = function (S) {
     { label: 'Quiz', href: '#/quiz', icon: 'check', d: 'Board-style questions with explanations', meta: function () { return bestText('quiz-all', 'Mixed, all sections'); } }
   ];
   var TOOLS = [
-    { label: 'Evidence map', href: '#/map', icon: 'grid', d: 'The ranking table as a grid you can sort and filter', meta: 'Mania, depression, agitation' },
-    { label: 'Patient-fit view', href: '#/fit', icon: 'user', d: 'Tick features to see what CANMAT favours or cautions against', meta: CM.fit.length + CM.fitDep.length + ' features' },
+    { label: 'Evidence map', href: '#/map', icon: 'grid', d: 'The ranking table as a grid you can sort and filter', meta: 'Every phase, plus agitation' },
+    { label: 'Patient-fit view', href: '#/fit', icon: 'user', d: 'Tick features to see what CANMAT favours or cautions against', meta: CM.fit.length + CM.fitDep.length + CM.fitMaint.length + ' features' },
     { label: 'One drug, every phase', href: '#/drug', icon: 'pill', d: 'One page per treatment: line, evidence, cautions', meta: Object.keys(CM.drugNames).length + ' treatments' },
     { label: 'Why this line?', href: '#/why', icon: 'help', d: 'The surprising rankings, explained', meta: CM.why.length + ' questions' },
     { label: 'High yield', href: '#/hy', icon: 'star', d: 'Must-know facts, with a hide-and-recall switch', meta: 'All sections' },
@@ -275,7 +277,7 @@ window.SCREENS = function (S) {
   TITLES.ladder = 'Climb the ladder';
   VIEWS.ladder = function (id) {
     var c = CM.ladder.filter(function (y) { return y.id === id; })[0], d = store.get('ladder', {}) || {};
-    if (!c) return page(head('Climb the ladder', 'Each case moves through CANMAT’s five steps, which are the same for mania and depression. Some choices are defensible without being the best fit.') + '<ol class="ladder">' + [['1', 'Review and assess'], ['2', 'Start first line'], ['3', 'Another first-line option'], ['4', 'Second line'], ['5', 'Third line']].reverse().map(function (x) { return '<li><b>Step ' + x[0] + '</b> ' + x[1] + '</li>'; }).join('') + '</ol>' + PKEYS.map(function (k) { return '<h2>' + PHASES[k].tab + '</h2><div class="lst">' + CM.ladder.map(function (y, i) {
+    if (!c) return page(head('Climb the ladder', 'Each case moves through CANMAT’s five steps, which are the same for mania, depression and maintenance. Some choices are defensible without being the best fit.') + '<ol class="ladder">' + [['1', 'Review and assess'], ['2', 'Start first line'], ['3', 'Another first-line option'], ['4', 'Second line'], ['5', 'Third line']].reverse().map(function (x) { return '<li><b>Step ' + x[0] + '</b> ' + x[1] + '</li>'; }).join('') + '</ol>' + PKEYS.map(function (k) { return '<h2>' + PHASES[k].tab + '</h2><div class="lst">' + CM.ladder.map(function (y, i) {
       return y.s !== PHASES[k].s ? '' : '<a class="li" href="#/ladder/' + y.id + '"><span class="li__n">' + (i + 1) + '</span><span class="li__b"><strong>' + esc(y.title) + '</strong><span>' + esc(y.stem.split('. ')[0]) + '.</span></span><span class="li__m">' + (d[y.id] != null ? d[y.id] + '/' + y.steps.length : y.steps.length + ' steps') + '</span></a>'; }).join('') + '</div>'; }).join('') + '<p class="srcnote">All cases are invented for practice.</p>', 'narrow');
     return page(crumb('#/ladder', 'All cases') + head(esc(c.title)) + '<div id="pl"></div>', 'narrow');
   };
@@ -306,7 +308,7 @@ window.SCREENS = function (S) {
 
   /* ---------- Rank the line ---------- */
   TITLES.rank = 'Rank the line';
-  var RANKS = { mono: ['First-line monotherapies', 'Acute mania', 'mania'], combo: ['First-line combinations', 'Acute mania', 'mania'], second: ['Second-line treatments', 'Acute mania', 'mania'], dfirst: ['First-line treatments', 'Bipolar I depression', 'dep'], dsecond: ['Second-line treatments', 'Bipolar I depression', 'dep'] };
+  var RANKS = { mono: ['First-line monotherapies', 'Acute mania', 'mania'], combo: ['First-line combinations', 'Acute mania', 'mania'], second: ['Second-line treatments', 'Acute mania', 'mania'], dfirst: ['First-line treatments', 'Bipolar I depression', 'dep'], dsecond: ['Second-line treatments', 'Bipolar I depression', 'dep'], mfirst: ['First-line treatments', 'Maintenance', 'maint'], msecond: ['Second-line treatments', 'Maintenance', 'maint'] };
   function rankRows(k) { return PHASES[RANKS[k][2]].tb.rows.filter(function (x) { return x.grp === k; }); }
   VIEWS.rank = function (k) {
     if (!RANKS[k]) return page(head('Rank the line', 'Tap treatments in the order CANMAT says to try them.') + '<div class="lst">' + Object.keys(RANKS).map(function (r) { var n = rankRows(r).length; return '<a class="li" href="#/rank/' + r + '">' + icon('list', 'hub__ico') + '<span class="li__b"><strong>' + RANKS[r][0] + '</strong><span>' + RANKS[r][1] + ', ' + n + ' to rank</span></span><span class="li__m">' + bestText('rank-' + r, 'Not tried') + '</span></a>'; }).join('') + '</div>', 'narrow');
@@ -346,7 +348,7 @@ window.SCREENS = function (S) {
     var marks = {};
     var body = rs.map(function (x) { var r = x.r; return '<tr><th scope="row"><a href="#/drug/' + r.d[0] + '">' + esc(r.name) + '</a><span class="em__m">' + (r.line === 1 ? '1st' : '2nd') + ' line ' + phTag(r) + '</span></th>' + r.v.map(function (v, i) { var n = r.n && r.n[i]; if (n) marks[n] = 1; return '<td>' + (t.cols[i].kind === 'ev' ? ev(v) : con(v, r.x && r.x[i])) + (n ? '<sup>' + n + '</sup>' : '') + '</td>'; }).join('') + '</tr>'; }).join('');
     return page(head('Evidence map', t.title + '. ' + t.src + '. ' + P.intro + ' Tap a column heading to sort by it.') + tabs +
-      '<div class="filters" role="group" aria-label="Line">' + [[0, 'Both lines'], [1, 'First line'], [2, 'Second line']].map(function (l) { return '<button type="button" class="filter" data-line="' + l[0] + '" aria-pressed="' + (lineF === l[0]) + '">' + l[1] + '</button>'; }).join('') + (sortK ? '<button type="button" class="filter" data-sort="">Back to CANMAT’s order</button>' : '') + '</div>' +
+      '<div class="filters" role="group" aria-label="Line">' + [[0, 'Both lines'], [1, 'First line'], [2, 'Second line']].map(function (l) { return '<button type="button" class="filter" data-line="' + l[0] + '" aria-pressed="' + (lineF === l[0]) + '">' + l[1] + '</button>'; }).join('') + (ci >= 0 ? '<button type="button" class="filter" data-sort="">Back to CANMAT’s order</button>' : '') + '</div>' +
       '<div class="table-wrap emw" tabindex="0" role="region" aria-label="Evidence map, scroll sideways for more columns"><table class="em"><thead><tr><th scope="col">Treatment</th>' + t.cols.map(function (c) { return '<th scope="col" aria-sort="' + (sortK === c.k ? 'ascending' : 'none') + '"><button type="button" data-sort="' + c.k + '">' + c.t + (sortK === c.k ? ' ▲' : '') + '</button></th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="key"><p><b>Evidence</b> ' + ev(1) + ' strongest to ' + ev(4) + ' weakest, ' + ev(-1) + ' negative (does not work), ' + ev(null) + ' no data</p><p><b>Concern</b> ' + con(0) + ' limited, ' + con(1) + ' minor, ' + con(2) + ' moderate, ' + con(3) + ' significant</p>' + Object.keys(marks).sort().map(function (m) { return '<p><sup>' + m + '</sup> ' + esc(t.notes[m]) + '</p>'; }).join('') + (P.k === 'mania' && marks.a ? '<p class="srcnote">Source note: the article marks aripiprazole and paliperidone with its footnote “a”, which is about combination therapy. Its footnote “b” has the wording that fits, so this app uses that.</p>' : '') + '</div>' + phNote());
   };
@@ -378,24 +380,30 @@ window.SCREENS = function (S) {
     var o = { ag: CM.tables.agitation.rows.filter(has(id)) };
     PKEYS.forEach(function (k) { o[k] = allRows(PHASES[k]).filter(has(id)); }); return o;
   }
-  /* The row that stands for the drug itself: used alone if there is one, otherwise as an add-on. */
-  function solo(rows, id) { var own = rows.filter(function (r) { return r.d.length === 1 || r.d[0] === 'antidepressants' && id === 'antidepressants'; }); return own.filter(function (r) { return !r.adj; })[0] || own[0]; }
-  function tableRow(k, id) { var r = solo(PHASES[k].tb.rows.filter(has(id)), id); return r; }
+  /* The row that stands for the drug itself: used alone if there is one, otherwise as an add-on. Dose-form rows (LAI) come last. */
+  function solo(rows, id) { var own = rows.filter(function (r) { return r.d.length === 1 || r.d[0] === 'antidepressants' && id === 'antidepressants'; }), o = own.filter(function (r) { return !r.form; }); if (!o.length) o = own; return o.filter(function (r) { return !r.adj; })[0] || o[0]; }
+  /* One cell per column, merged from every ranking table that lists the drug. The table made for that phase wins; other tables are named when they differ. */
+  var CELL = [['am', 'mania'], ['ad', 'dep'], ['pa', 'maint'], ['pm', 'maint'], ['pd', 'maint'], ['as', 'mania'], ['at', 'mania'], ['ms', 'maint'], ['mt', 'maint'], ['sw', 'mania'], ['sm', 'dep']];
+  function evidence(id) {
+    var src = PKEYS.map(function (k) { var P = PHASES[k]; return { P: P, r: solo(P.tb.rows.filter(has(id)), id) }; }).filter(function (x) { return x.r && !x.r.form; });
+    var alone = src.filter(function (x) { return !x.r.adj; }), use = alone.length ? alone : src; if (!use.length) return null;
+    var html = CELL.map(function (c) {
+      var hits = use.map(function (x) { for (var i = 0; i < x.P.tb.cols.length; i++) if (x.P.tb.cols[i].k === c[0]) return { P: x.P, c: x.P.tb.cols[i], v: x.r.v[i], n: x.r.n && x.r.n[i], x: x.r.x && x.r.x[i] }; return null; }).filter(Boolean); if (!hits.length) return '';
+      var h = hits.filter(function (y) { return y.P.k === c[1]; })[0] || hits[0], ev1 = h.c.kind === 'ev', nt = h.n && !h.P.tb.own[h.n] ? h.P.tb.notes[h.n] : '';
+      var diff = hits.filter(function (y) { return y.v !== h.v; }).map(function (y) { return y.P.tb.src + ' says ' + (ev1 ? lvText(y.v).toLowerCase() : CON[y.v].toLowerCase()) + '.'; });
+      return '<div><dt>' + h.c.t + '</dt><dd>' + (ev1 ? ev(h.v) + ' ' + lvText(h.v) : con(h.v, h.x) + ' ' + CON[h.v] + ' concern') + (nt ? '<small>' + esc(nt) + '</small>' : '') + (diff.length ? '<small>' + esc(diff.join(' ')) + '</small>' : '') + '</dd></div>'; }).join('');
+    return { html: html, adj: !alone.length, pg: use.map(function (x) { return x.P.pg; }).join(', ') };
+  }
   VIEWS.drug = function (id) {
     var nm = CM.drugNames[id];
-    if (!nm) return page(head('One drug, every phase', 'Lines so far come from acute mania and acute bipolar I depression. Maintenance and bipolar II fill in as those sections are added.') + '<div class="lst">' + Object.keys(CM.drugNames).map(function (d) {
-      var x = drugRows(d), tags = PKEYS.map(function (k) { var r = solo(x[k], d); return r ? '<span class="dl"><span>' + PHASES[k].short + (r.adj ? ', add-on' : '') + '</span> ' + lineTag(r.line) + '</span>' : ''; }).join('');
-      return '<a class="li" href="#/drug/' + d + '"><span class="li__b"><strong>' + CM.drugNames[d] + '</strong></span><span class="li__m">' + (tags || (x.ag.length && !x.mania.length && !x.dep.length ? 'Agitation only' : 'In combination only')) + '</span></a>'; }).join('') + '</div>', 'narrow');
-    var x = drugRows(id), ph = CM.ph.drugs[id], M = tableRow('mania', id), D = tableRow('dep', id), B = D || M, bt = D ? PHASES.dep : PHASES.mania, cells = '';
-    if (B) {
-      cells = B.v.map(function (v, i) { return [v, bt.tb.cols[i], B.n && B.n[i] ? bt.tb.notes[B.n[i]] : '', B.x && B.x[i]]; });
-      if (D && M) cells.push([M.v[9], PHASES.mania.tb.cols[9], '']);   // the two tables share every column except the switch column
-      cells = cells.map(function (c) { return '<div><dt>' + c[1].t + '</dt><dd>' + (c[1].kind === 'ev' ? ev(c[0]) + ' ' + lvText(c[0]) : con(c[0], c[3]) + ' ' + CON[c[0]] + ' concern') + (c[2] ? '<small>' + esc(c[2]) + '</small>' : '') + '</dd></div>'; }).join('');
-    }
+    if (!nm) return page(head('One drug, every phase', 'Lines so far come from acute mania, acute bipolar I depression and maintenance. Bipolar II fills in when its section is added.') + '<div class="lst">' + Object.keys(CM.drugNames).map(function (d) {
+      var x = drugRows(d), tags = PKEYS.map(function (k) { var r = solo(x[k], d); return r ? '<span class="dl"><span>' + PHASES[k].short + (r.form ? ', injection' : r.adj ? ', add-on' : '') + '</span> ' + lineTag(r.line) + '</span>' : ''; }).join('');
+      return '<a class="li" href="#/drug/' + d + '"><span class="li__b"><strong>' + CM.drugNames[d] + '</strong></span><span class="li__m">' + (tags || (x.ag.length && !PKEYS.some(function (k) { return x[k].length; }) ? 'Agitation only' : 'In combination only')) + '</span></a>'; }).join('') + '</div>', 'narrow');
+    var x = drugRows(id), ph = CM.ph.drugs[id], E = evidence(id);
     return page(crumb('#/drug', 'All treatments') + head(nm, 'What the 2018 bipolar guideline says so far') +
       PKEYS.map(function (k) { var P = PHASES[k]; return x[k].length ? '<h2>' + P.tb.title + '</h2><div class="table-wrap"><table><thead><tr><th scope="col">Used as</th><th scope="col">Line</th><th scope="col">Level</th></tr></thead><tbody>' + x[k].map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + ' ' + pg(r.p) + (r.tx ? '<br><small>Text says level ' + r.tx + '</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''; }).join('') +
       (x.ag.length ? '<h2>Agitation</h2><div class="table-wrap"><table><tbody>' + x.ag.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + ' ' + pg('110') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
-      (B ? '<h2>Evidence in every phase, ' + (B.adj ? 'as an add-on' : 'used alone') + ' ' + pg(D && M ? '111, 116' : bt.pg) + '</h2><dl class="ph5">' + cells + '</dl><p class="srcnote">These are evidence levels from the ranking tables. The lines for maintenance and bipolar II come with Sections 5 and 6.</p>' : '') +
+      (E ? '<h2>Evidence in every phase, ' + (E.adj ? 'as an add-on' : 'used alone') + ' ' + pg(E.pg) + '</h2><dl class="ph5">' + E.html + '</dl><p class="srcnote">These are evidence levels from the ranking tables. Where the tables disagree, the one made for that phase is shown first.</p>' : '') +
       (CM.drugPearls[id] ? '<h2>Key points</h2><ul class="says">' + CM.drugPearls[id].map(function (k) { return '<li>' + esc(k[0]) + ' ' + pg(k[1]) + '</li>'; }).join('') + '</ul>' : '') +
       (id === 'ect' || id === 'rtms' || id === 'light' ? '' : '<h2>In the Philippines</h2><div class="phbar"><p>' + (ph ? '<b>In the PNF:</b> ' + esc(ph.f) + '.' + (ph.map ? ' Also on the DOH Medicine Access Program for Mental Health list.' : '') + (ph.part ? ' <b>' + esc(ph.part) + '</b>' : '') : CM.ph.unchecked.indexOf(id) >= 0 ? '<b>Not checked.</b> PsychDrugs’ list covers psychiatric medicines only.' : '<b>Not found</b> in the PNF psychiatric medicines list.') + '</p><p>Not from CANMAT. ' + esc(CM.ph.asOf) + ', from the PsychDrugs app.</p></div>'), 'narrow');
   };

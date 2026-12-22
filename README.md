@@ -14,7 +14,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 2. Foundations of management | To do |
 | | 3. Acute mania | Ready (1.0.0) |
 | | 4. Acute bipolar I depression | Ready (1.1.0) |
-| | 5. Maintenance | To do |
+| | 5. Maintenance | Ready (1.2.0) |
 | | 6. Bipolar II disorder | To do |
 | | 7. Specific populations | To do |
 | | 8. Safety and monitoring | To do |
@@ -37,7 +37,7 @@ js/app.js                        shared shell (menu, search, theme, backup, rout
 js/screens.js                    every study and tool screen
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js, -s3.js, -s4.js    reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js, -s3 to -s5.js     reading, high yield, cards, quiz, glossary for a section
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/ph.js                       Philippine formulary tags (not from CANMAT)

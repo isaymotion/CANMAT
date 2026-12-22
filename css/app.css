@@ -491,3 +491,4 @@ tr.is-g td:last-child{color:var(--l1);font-weight:700}tr.is-b td:last-child{colo
 
 .dl{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:3px 7px;margin:3px 0}
 .table-wrap td small{color:var(--ink-3)}
+.li__m:has(.dl){max-width:74%}
