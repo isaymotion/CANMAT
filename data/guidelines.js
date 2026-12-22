@@ -1,8 +1,11 @@
 /* Registry of CANMAT documents and their sections. A section with ready:true has a data file that calls CM.section({...}).
    To add one: create data/bd-sN.js, load it in index.html and sw.js CORE, and set ready:true here. */
-window.CM = { sections: {}, section: function (s) { this.sections[s.g + '/' + s.id] = s; } };
+window.CM = { sections: {}, section: function (s) { this.sections[s.g + '/' + s.id] = s; },
+  /* Marks each entry of a shared list with its guideline id (entry.g). Every number, key point and disagreement needs one:
+     page numbers alone do not say which article they come from. A page string can also name its guidelines itself: 'bd:116|mdd:656'. */
+  from: function (g, list) { list.forEach(function (x) { x.g = g; }); return list; } };
 window.CM.guidelines = [
-  { id: 'bd', short: 'Bipolar 2018', name: 'Bipolar disorder', title: 'CANMAT and ISBD 2018 guidelines for the management of patients with bipolar disorder',
+  { id: 'bd', tag: 'Bipolar', short: 'Bipolar 2018', ref: 'Yatham et al., Bipolar Disorders 2018;20:97-170', name: 'Bipolar disorder', title: 'CANMAT and ISBD 2018 guidelines for the management of patients with bipolar disorder',
     cite: 'Yatham LN, Kennedy SH, Parikh SV, et al. Bipolar Disorders. 2018;20:97–170.', url: 'https://doi.org/10.1111/bdi.12609', word: 'Section', kicker: 'CANMAT/ISBD BIPOLAR 2018',
     sections: [
       { id: '1', title: 'How to read the guideline', pages: '98–100', ready: true, blurb: 'Levels of evidence, lines of treatment and the ranking' },
@@ -14,7 +17,7 @@ window.CM.guidelines = [
       { id: '7', title: 'Specific populations', pages: '130–142', ready: true, blurb: 'Reproductive years, youth, older adults, comorbidity' },
       { id: '8', title: 'Safety and monitoring', pages: '142–146', ready: true, blurb: 'Baseline tests, follow-up, serum levels and side effects' }
     ] },
-  { id: 'mdd', short: 'MDD 2023', name: 'Major depressive disorder', title: 'CANMAT 2023 update on clinical guidelines for management of major depressive disorder in adults',
+  { id: 'mdd', tag: 'MDD', short: 'MDD 2023', ref: 'Lam et al., Can J Psychiatry 2024;69:641-687', name: 'Major depressive disorder', title: 'CANMAT 2023 update on clinical guidelines for management of major depressive disorder in adults',
     cite: 'Lam RW, Kennedy SH, Adams C, et al. Can J Psychiatry. 2024;69(9):641–687.', url: 'https://doi.org/10.1177/07067437241245384', word: 'Question', kicker: 'CANMAT MDD 2023', sections: [
       { id: 'm1', title: 'Assessment and diagnosis', pages: '641–649', ready: true, blurb: 'Levels of evidence, screening, work-up, specifiers' },
       { id: 'm2', title: 'Principles of care', pages: '649–653', ready: true, blurb: 'Phases, suicide risk, shared decisions, lifestyle' },
@@ -24,5 +27,18 @@ window.CM.guidelines = [
       { id: 'm6', title: 'Maintenance and stopping', pages: '670–673', ready: true, blurb: 'How long to treat, tapering, discontinuation symptoms' },
       { id: 'm7', title: 'When treatment fails', pages: '673–678', ready: true, blurb: 'Switch or add, adjuncts, ketamine, difficult-to-treat depression' },
       { id: 'm8', title: 'Neuromodulation', pages: '678–681', ready: true, blurb: 'ECT, rTMS, tDCS and others' }
+    ] },
+  { id: 'per', tag: 'Perinatal', short: 'Perinatal 2024', ref: 'Vigod et al., Can J Psychiatry 2025 (online first), 1-61', name: 'Perinatal mood, anxiety and related disorders', title: 'CANMAT 2024 clinical practice guideline for the management of perinatal mood, anxiety, and related disorders',
+    cite: 'Vigod SN, Frey BN, Clark CT, et al. Can J Psychiatry. 2025 (online first):1–61.', url: 'https://doi.org/10.1177/07067437241303031', word: 'Question', kicker: 'CANMAT PERINATAL 2024', sections: [
+      { id: 'p1', title: 'Assessment and finding cases', pages: '3–12', ready: true, blurb: 'Risk, blues or disorder, severity, screening tools' },
+      { id: 'p2', title: 'Organizing care', pages: '12–14', ready: true, blurb: 'Barriers, collaborative care, mother–baby units' },
+      { id: 'p3', title: 'Lifestyle', pages: '14–15', ready: true, blurb: 'Exercise, sleep protection, bright light' },
+      { id: 'p4', title: 'Psychosocial support', pages: '15–16', ready: true, blurb: 'Peer support, co-parenting, listening visits' },
+      { id: 'p5', title: 'Psychotherapy', pages: '16–18', ready: true, blurb: 'Prevention and treatment, by condition' },
+      { id: 'p6', title: 'Medication in pregnancy and breastfeeding', pages: '19–34', ready: true, blurb: 'Safety, monitoring, and lines for seven conditions' },
+      { id: 'p7', title: 'Neuromodulation', pages: '34–37', ready: true, blurb: 'ECT, rTMS and tDCS' },
+      { id: 'p8', title: 'Complementary treatments', pages: '37–38', ready: true, blurb: 'Yoga, acupuncture, supplements, what to avoid' },
+      { id: 'p9', title: 'High-risk situations', pages: '37–41', ready: true, blurb: 'Postpartum psychosis, agitation, suicide, thoughts of harming the baby' },
+      { id: 'p10', title: 'Fathers and co-parents', pages: '41–42', ready: true, blurb: 'How common, who is at risk, how to detect it' }
     ] }
 ];

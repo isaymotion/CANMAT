@@ -3,6 +3,20 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.1.0',
+    date: '2026-12-22',
+    title: 'Perinatal 2024 is here',
+    items: [
+      { type: 'content', text: 'The full perinatal guideline in ten questions, from baby blues to postpartum psychosis: 55 short sections, 114 flashcards, 43 quiz questions, 6 ladder cases, 33 traps and 10 “Why this line?” cards.', href: '#/read/per/p1' },
+      { type: 'feature', text: 'Medication in pregnancy and breastfeeding for seven conditions, in the evidence map, patient-fit view, summaries and drills.', href: '#/map/pgmdd' },
+      { type: 'feature', text: 'Every drug page now shows its line in pregnancy beside its line in breastfeeding.', href: '#/drug/lithium' },
+      { type: 'feature', text: 'Same drug, different answer now compares adults with pregnancy and breastfeeding.', href: '#/same/pman' },
+      { type: 'feature', text: 'Next steps for thoughts of harming the baby, and for psychosis after birth.', href: '#/next/pther' },
+      { type: 'correction', text: 'Bipolar Section 7: the page on treating during pregnancy now shows what the 2024 guideline changed, including folic acid and breastfeeding.', href: '#/read/bd/7/pmed' },
+      { type: 'update', text: 'Page numbers now name their guideline wherever guidelines are mixed.', href: '#/numbers' }
+    ]
+  },
+  {
     version: '2.0.0',
     date: '2026-12-22',
     title: 'MDD 2023 is here',

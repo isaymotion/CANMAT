@@ -1,6 +1,6 @@
 # CANMAT Study Companion
 
-CANMAT mood disorder guidelines (bipolar 2018 and MDD 2023) for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
+CANMAT guidelines (bipolar 2018, MDD 2023 and perinatal 2024) for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
 
 **Live site:** https://isaymotion.github.io/CANMAT/ (after GitHub Pages is switched on; see below)
 
@@ -26,7 +26,16 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 6. Maintenance and stopping | Ready (2.0.0) |
 | | 7. When treatment fails | Ready (2.0.0) |
 | | 8. Neuromodulation | Ready (2.0.0) |
-| Perinatal 2024 guideline | | To do |
+| Perinatal 2024 (Vigod et al., *Can J Psychiatry* 2025, online first, 1-61) | 1. Assessment and finding cases | Ready (2.1.0) |
+| | 2. Organizing care | Ready (2.1.0) |
+| | 3. Lifestyle | Ready (2.1.0) |
+| | 4. Psychosocial support | Ready (2.1.0) |
+| | 5. Psychotherapy | Ready (2.1.0) |
+| | 6. Medication in pregnancy and breastfeeding | Ready (2.1.0) |
+| | 7. Neuromodulation | Ready (2.1.0) |
+| | 8. Complementary treatments | Ready (2.1.0) |
+| | 9. High-risk situations | Ready (2.1.0) |
+| | 10. Fathers and co-parents | Ready (2.1.0) |
 | OCD 2025 guideline (with ICOCS) | | To do |
 
 Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
@@ -60,6 +69,8 @@ data/bd-learn.js                 wrong-answer reasons, check-yourself cards, 2-m
 data/bd-extras.js                next-step finder, numbers, watch-outs, disagreements, contrasts
 data/mdd-1.js, mdd-2.js          MDD reading, high yield, cards, quiz, glossary (Questions 1-4 and 5-8). Section ids are m1 to m8
 data/mdd-tools.js                MDD tables (mad, madj, mth, mlife, mneu), Table 3.5 (CM.compare), cases, traps, fit, why, next steps, numbers
+data/per-1.js, per-2.js          Perinatal reading, high yield, cards, quiz, glossary (Questions 1-5 and 6-10). Section ids are p1 to p10
+data/per-tools.js                Perinatal tables: pairs pg... (pregnancy) and la... (breastfeeding) for each condition in CM.peri, plus pther, psoc, plife, pcam, pneu; cases, traps, fit, why, next steps, numbers
 data/ph.js                       Philippine formulary tags (not from CANMAT)
 data/app-meta.js, changelog.js, strings.js, hospital.js
 sw.js, offline-files.json, manifest.webmanifest, icons/
@@ -78,7 +89,8 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 
 1. Register it in `data/guidelines.js` with an `id`, `word` ('Section' or 'Question') and sections. Section ids must be unique across guidelines: one letter and a number (`m3`). `data/bd-*` keeps plain numbers.
 2. Put reading data in `data/<id>-1.js` and so on, and tables and tools in one `data/<id>-tools.js` that adds to the shared `CM` lists, as `data/mdd-tools.js` does.
-3. Add its treatment tables with `flatPhase()` and a new entry in `SETS` in `js/screens.js`. The numbers page tells guidelines apart by journal page (`gn` in `js/extras.js`), so check for overlap.
+3. Add its treatment tables with `flatPhase()` and a new entry in `SETS` in `js/screens.js`. 
+4. Page numbers overlap between guidelines, so name the guideline: wrap numbers and drug key points in `CM.from('<id>', [...])`, set `g` on each table, and in strings that mix guidelines write `bd:116|mdd:656`.
 
 ## Publish on GitHub Pages
 

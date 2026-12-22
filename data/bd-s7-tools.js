@@ -170,7 +170,7 @@
   CM.watch.om = [['Late or abrupt onset: look for a physical or neurological cause.', '136'], ['Start lithium low, for example 150 mg nightly.', '136'], ['Lithium level 5 to 7 days after a change in lithium, NSAID, ACE inhibitor, ARB or thiazide.', '136'], ['Level and kidney function at least every 3 to 6 months.', '136'], ['Antipsychotics raise mortality concerns in dementia.', '136']];
   CM.watch.od = [['No trial has been done in older adults alone.', '137'], ['Lithium or lamotrigine may come first if antipsychotic side effects are a worry.', '137'], ['Consider ECT if the patient is suicidal or not eating or drinking.', '137'], ['Limit anticholinergic load.', '136']];
 
-  add(CM.numbers, [
+  add(CM.numbers, CM.from('bd', [
     ['Pregnancy', 'Counselling before a planned pregnancy', 'At least 3 months', '130–131', ['At least 1 week', 'At least 2 weeks', 'At least 2 years']],
     ['Pregnancy', 'Stability needed before tapering medication for a pregnancy', 'At least 4 to 6 months', '131', ['At least 2 weeks', 'At least 1 month', 'At least 5 years']],
     ['Pregnancy', 'Mood episode in pregnancy after stopping a mood stabilizer', '85%', '131', ['10%', '37%', '50%']],
@@ -193,7 +193,7 @@
     ['Comorbidity', 'OCD in bipolar disorder', '10 to 20%', '139', ['1 to 2%', '40 to 50%', '70 to 80%']],
     ['Comorbidity', 'Metabolic syndrome', '20 to 65%', '141', ['1 to 5%', '5 to 10%', '80 to 95%']],
     ['Comorbidity', 'BMI for bariatric surgery without weight-related illness', 'At least 30', '141', ['At least 25', 'At least 27', 'At least 40']]
-  ]);
+  ]));
   add(CM.clash, [
     ['7', 'Folic acid with anticonvulsants', 'Text p. 131: not enough evidence that it prevents spina bifida from anticonvulsants, even at high doses', 'Text p. 132: high-dose folic acid (5 mg/day) is recommended', 'Shows both. The recommendation is for pregnancy in general, not proof of protection.'],
     ['7', 'Olanzapine-fluoxetine in youth depression', 'Text p. 135: level 1, from one trial', 'Table 1 (p. 99): level 1 needs replicated trials or a meta-analysis', 'Keeps the published level 1.'],
@@ -242,4 +242,5 @@
   pearl('risperidone', [['Raises prolactin, which can reduce fertility. It may need to be stopped before conception.', '131']]);
   pearl('lorazepam', [['Does not cause mood instability. For comorbid anxiety, only short-term use may be appropriate.', '139']]);
   pearl('clonazepam', [['Does not provoke mood instability. It eases anxiety fast and may help with early warning signs of mania by bringing on sleep.', '139']]);
+  Object.keys(P).forEach(function (k) { CM.from('bd', P[k]); });   // all key points so far are from the bipolar guideline
 })();

@@ -39,7 +39,7 @@ CM.next = {
     { id: 'many', t: 'First- and second-line treatments have failed', step: 'Third line, not ranked', say: ['Risperidone is mainly for preventing hypomania.'], l: 3, p: '128, 130' } ] }
 };
 /* Numbers: [group, question, answer, page, wrong choices] */
-CM.numbers = [
+CM.numbers = CM.from('bd', [
   ['Time to act', 'Mania: how long at a therapeutic dose before you switch or add?', '2 weeks', '112', ['5 days', '6 weeks', '3 months']],
   ['Time to act', 'Bipolar I depression: when does lack of early improvement predict non-response?', '2 weeks', '118', ['3 days', '6 weeks', '12 weeks']],
   ['Time to act', 'Maintenance: how long is the added antipsychotic clearly useful after mania?', 'First 6 months', '122', ['First 2 weeks', 'First 5 years', 'Lifelong']],
@@ -101,7 +101,7 @@ CM.numbers = [
   ['Side effects', 'When carbamazepine rash is most likely', 'First 8 weeks', '145', ['First 24 hours', 'After 1 year', 'After 5 years']],
   ['Side effects', 'White cell changes on clozapine, probably or definitely drug-induced', 'About 0.18%', '144', ['About 5%', 'About 18%', 'About 40%']],
   ['Side effects', 'Sedation on atypical antipsychotics (placebo 8 to 13%)', '30 to 50%', '145', ['1 to 3%', '8 to 13%', '80 to 90%']]
-];
+]);
 /* One-page summaries: watch-outs per phase (lines come from the tables). */
 CM.watch = {
   mania: [['Stop antidepressants.', '110'], ['Send baseline tests as soon as the patient can cooperate.', '110, 141–142'], ['Exclude akathisia before you treat agitation.', '109'], ['Do not add paliperidone or ziprasidone to lithium or divalproex.', '112'], ['No response at 2 weeks: optimize, then change.', '112'], ['Mixed features: prefer an atypical antipsychotic or divalproex.', '114'], ['Caution with divalproex and carbamazepine in women of childbearing age.', '111, 113']],
