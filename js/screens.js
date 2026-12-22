@@ -44,7 +44,7 @@ window.SCREENS = function (S) {
   function con(v, shown) { return v == null ? '<span class="con con--nk" title="Not known">nk<span class="sr-only"> Not known</span></span>' : '<span class="con con--' + v + '" title="' + CON[v] + ' impact on treatment selection">' + (shown || ['−', '+', '++', '+++'][v]) + '<span class="sr-only"> ' + CON[v] + '</span></span>'; }
 
   /* ---------- Phases: one entry per treatment table. A table with flat:1 is unranked (line and level only). ---------- */
-  var FLAT = [['l1', 'First line'], ['l2', 'Second line'], ['l3', 'Third line'], ['l9', 'Option, no line given'], ['l8', 'Investigational']], FLAT2 = FLAT.concat([['l0', 'Not recommended'], ['l7', 'Insufficient data on safety']]);
+  var FLAT = [['l1', 'First line'], ['l2', 'Second line'], ['l3', 'Third line'], ['l9', 'Option, no line given'], ['l8', 'Investigational']], FLAT2 = FLAT.concat([['l0', 'Not recommended'], ['l7', 'Insufficient data on safety'], ['l-1', 'No specific recommendation']]);
   function flatPhase(k, s, set, tab, short, low, pt, fit, pg) { return { k: k, path: '/' + k, s: s, set: set, tab: tab, short: short, low: low, pt: pt, tb: CM.tables[k], pg: pg, fit: fit, groups: (CM.tables[k].full ? FLAT2 : FLAT).filter(function (g) { return CM.tables[k].other.some(function (r) { return 'l' + r.line === g[0]; }); }) }; }
   var PHASES = {
     mania: { k: 'mania', path: '', s: '3', tab: 'Acute mania', short: 'Mania', low: 'acute mania', pt: 'a manic patient', tb: CM.tables.mania, pg: '111', fit: CM.fit,
@@ -69,7 +69,15 @@ window.SCREENS = function (S) {
     psoc: flatPhase('psoc', 'p4', 'peri', 'Support', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPsoc, '16'),
     plife: flatPhase('plife', 'p3', 'peri', 'Exercise, sleep, light', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPlife, '15'),
     pcam: flatPhase('pcam', 'p8', 'peri', 'Complementary', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPcam, '38'),
-    pneu: flatPhase('pneu', 'p7', 'peri', 'Neuromodulation', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient who may need neuromodulation', CM.fitPneu, '34–37')
+    pneu: flatPhase('pneu', 'p7', 'peri', 'Neuromodulation', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient who may need neuromodulation', CM.fitPneu, '34–37'),
+    oad: flatPhase('oad', 'o3', 'ocd', 'Medications', 'OCD', 'OCD', 'an adult with OCD', CM.fitOad, '15'),
+    oth: flatPhase('oth', 'o3', 'ocd', 'Psychotherapy', 'OCD', 'OCD', 'an adult with OCD', CM.fitOth, '16'),
+    otr: flatPhase('otr', 'o4', 'ocd', 'Resistant OCD', 'Resistant OCD', 'treatment-resistant OCD', 'an adult with treatment-resistant OCD', CM.fitOtr, '19–20'),
+    oneu: flatPhase('oneu', 'o5', 'ocd', 'Neuromodulation', 'OCD', 'OCD', 'an adult with OCD who may need neuromodulation', CM.fitOneu, '21, 41–42'),
+    ocam: flatPhase('ocam', 'o3', 'ocd', 'Complementary', 'OCD', 'OCD', 'an adult with OCD', CM.fitOcam, '17'),
+    okid: flatPhase('okid', 'o6', 'ocd', 'Children', 'OCD, children', 'OCD in children and adolescents', 'a child or adolescent with OCD', CM.fitOkid, '47, 51, 55'),
+    oold: flatPhase('oold', 'o7', 'ocd', 'Older adults', 'OCD, older adults', 'OCD in older adults', 'an older adult with OCD', CM.fitOold, '54–57'),
+    oasd: flatPhase('oasd', 'o7', 'ocd', 'With autism', 'OCD with autism', 'OCD with autism', 'a patient with OCD and autism', CM.fitOasd, '49')
   };
   /* Perinatal medication tables come in pairs, pregnancy (pg...) and breastfeeding (la...), one pair for each condition in CM.peri. */
   CM.peri.forEach(function (c) { [['pg', 'preg', 'in pregnancy', 'a pregnant patient'], ['la', 'lact', 'while breastfeeding', 'a breastfeeding patient']].forEach(function (w) { var k = w[0] + c.id; PHASES[k] = flatPhase(k, 'p6', w[1], c.tab, 'Perinatal', c.name + ' ' + w[2], w[3] + ' with ' + c.name, CM.fitPeri(k), c[w[0]]); }); });
@@ -92,7 +100,7 @@ window.SCREENS = function (S) {
   function gOf(s) { return READY.filter(function (x) { return x.id === s; }).map(function (x) { return x.g; })[0] || 'bd'; }   // section ids are unique across guidelines (7 = bipolar, m3 = MDD)
   function phaseOf(k) { return PHASES[k] || PHASES.mania; }
   /* Phases come in sets, so the tabs stay short: pick the set, then the phase. */
-  var SETS = [['bd', 'Bipolar'], ['age', 'Bipolar by age'], ['mdd', 'MDD'], ['preg', 'Pregnancy'], ['lact', 'Breastfeeding'], ['peri', 'Perinatal care']];
+  var SETS = [['bd', 'Bipolar'], ['age', 'Bipolar by age'], ['mdd', 'MDD'], ['preg', 'Pregnancy'], ['lact', 'Breastfeeding'], ['peri', 'Perinatal care'], ['ocd', 'OCD']];
   PKEYS.forEach(function (k) { PHASES[k].set = PHASES[k].set || 'bd'; });
   function setTabs(base, cur, at) {   // from pregnancy to breastfeeding, stay on the same condition
     return '<div class="filters filters--set" role="group" aria-label="Group of patients">' + SETS.map(function (s) { var k = PKEYS.filter(function (y) { return PHASES[y].set === s[0]; })[0], tw = at && at.replace(/^(pg|la)/, s[0] === 'preg' ? 'pg' : 'la'); if (/^(pg|la)/.test(at || '') && (s[0] === 'preg' || s[0] === 'lact') && PHASES[tw]) k = tw; return '<a class="filter" href="#/' + base + '/' + k + '"' + (s[0] === cur ? ' aria-current="page"' : '') + '>' + s[1] + '</a>'; }).join('') + '</div>'; }
@@ -381,7 +389,7 @@ window.SCREENS = function (S) {
     if (pick.length < 10) pick = pick.concat(S.shuffle(pool.filter(function (r) { return pick.indexOf(r) < 0; })).slice(0, 10 - pick.length));
     S.shuffle(pick).forEach(function (r) {
       var top = ['s' + P.s].concat(r.d.slice(0, 1));
-      items.push({ top: top, q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, g: P.g, c: [1, 2, 3, 0, P.tb.full ? 7 : -1].map(function (l) { return { t: LINE[l], ok: l === r.line || l === r.tl }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + (r.lv == null ? (r.line === 0 && r.nt ? '. ' + esc(r.nt) + '.' : '. The data were too thin for a recommendation.') : ', ' + lvText(r.lv).toLowerCase() + '.') + (r.tl ? ' The article’s text says ' + LINE[r.tl].toLowerCase() + ', so either is accepted.' : ''), p: r.p });
+      items.push({ top: top, q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, g: P.g, c: [1, 2, 3, 0, P.tb.other.some(function (r) { return r.line === 7; }) ? 7 : -1].map(function (l) { return { t: LINE[l], ok: l === r.line || l === r.tl }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + (r.lv == null ? (r.line === 0 && r.nt ? '. ' + esc(r.nt) + '.' : '. The data were too thin for a recommendation.') : ', ' + lvText(r.lv).toLowerCase() + '.') + (r.tl ? ' The article’s text says ' + LINE[r.tl].toLowerCase() + ', so either is accepted.' : ''), p: r.p });
       if (r.lv == null) return;
       var ls = r.lv < 0 ? [-1, -2, -3, -4] : [1, 2, 3, 4];
       items.push({ top: top, q: '<b>' + esc(r.name) + '</b>: what level of ' + (r.lv < 0 ? 'negative ' : '') + 'evidence ' + (P.tb.two ? 'outside the perinatal period, for ' + P.tb.cond : 'in ' + P.low) + '?', grid: true, g: P.g, c: ls.map(function (l) { return { t: lvText(l), ok: l === r.lv || l === r.tx }; }), why: r.tx ? 'The article gives two ratings: level ' + r.lv + ' in its table and level ' + r.tx + ' in its text. Either is accepted here.' : '', p: r.p });

@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.2.0',
+    date: '2026-12-22',
+    title: 'OCD 2025 is here',
+    items: [
+      { type: 'content', text: 'The full CANMAT and ICOCS guideline for OCD in eight sections: 46 short sections, 95 flashcards, 33 quiz questions, 5 ladder cases, 34 traps and 10 “Why this line?” cards.', href: '#/read/ocd/o1' },
+      { type: 'feature', text: 'Eight OCD tables in the evidence map: medications, psychotherapy, resistant OCD, neuromodulation, complementary, children, older adults, and OCD with autism.', href: '#/map/oad' },
+      { type: 'feature', text: 'Next steps for adults, resistant OCD, and children and adolescents.', href: '#/next/otr' },
+      { type: 'feature', text: 'Compare the same drug in depression and in OCD, by age, and in pregnancy and breastfeeding.', href: '#/same/mocd' },
+      { type: 'content', text: 'Notes on 12 places where the OCD article disagrees with itself.', href: '#/clash/ocd' },
+      { type: 'update', text: 'All four guidelines are now in the app, so its tagline is now “Mood, perinatal and OCD guidelines, step by step”.' }
+    ]
+  },
+  {
     version: '2.1.0',
     date: '2026-12-22',
     title: 'Perinatal 2024 is here',

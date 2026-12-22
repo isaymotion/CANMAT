@@ -40,5 +40,16 @@ window.CM.guidelines = [
       { id: 'p8', title: 'Complementary treatments', pages: '37–38', ready: true, blurb: 'Yoga, acupuncture, supplements, what to avoid' },
       { id: 'p9', title: 'High-risk situations', pages: '37–41', ready: true, blurb: 'Postpartum psychosis, agitation, suicide, thoughts of harming the baby' },
       { id: 'p10', title: 'Fathers and co-parents', pages: '41–42', ready: true, blurb: 'How common, who is at risk, how to detect it' }
+    ] },
+  { id: 'ocd', tag: 'OCD', short: 'OCD 2025', ref: 'Van Ameringen et al., J Psychiatr Res 2026 (in press), 1-61', name: 'Obsessive-compulsive disorder', title: 'CANMAT and ICOCS 2025 clinical guidelines for obsessive-compulsive disorder',
+    cite: 'Van Ameringen M, Fineberg NA, et al. CANMAT and ICOCS 2025. J Psychiatr Res. 2026 (in press):1–61.', url: 'https://doi.org/10.1016/j.jpsychires.2025.12.039', word: 'Section', kicker: 'CANMAT/ICOCS OCD 2025', sections: [
+      { id: 'o1', title: 'Reading the guideline', pages: '3–5', ready: true, blurb: 'Levels, lines, and new names for old drugs' },
+      { id: 'o2', title: 'Foundations of management', pages: '5–12', ready: true, blurb: 'Diagnosis, look-alikes, first choice, Y-BOCS, how long to treat' },
+      { id: 'o3', title: 'Treatments', pages: '12–30', ready: true, blurb: 'SSRIs, comorbidity, ERP, digital and complementary care' },
+      { id: 'o4', title: 'Treatment-resistant OCD', pages: '30–36', ready: true, blurb: 'What counts as resistant, add-ons, the adult path' },
+      { id: 'o5', title: 'Neuromodulation', pages: '36–42', ready: true, blurb: 'TMS, tDCS, ECT, deep brain stimulation, surgery' },
+      { id: 'o6', title: 'Children and adolescents', pages: '42–53', ready: true, blurb: 'Family CBT, doses, next steps, PANDAS and PANS' },
+      { id: 'o7', title: 'Other populations', pages: '53–58', ready: true, blurb: 'Pregnancy, older adults, autism' },
+      { id: 'o8', title: 'What we do not know yet', pages: '59–61', ready: true, blurb: 'The main gaps in the evidence' }
     ] }
 ];

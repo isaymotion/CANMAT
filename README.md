@@ -1,6 +1,6 @@
 # CANMAT Study Companion
 
-CANMAT guidelines (bipolar 2018, MDD 2023 and perinatal 2024) for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
+CANMAT guidelines (bipolar 2018, MDD 2023, perinatal 2024 and OCD 2025) for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
 
 **Live site:** https://isaymotion.github.io/CANMAT/ (after GitHub Pages is switched on; see below)
 
@@ -36,7 +36,14 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 8. Complementary treatments | Ready (2.1.0) |
 | | 9. High-risk situations | Ready (2.1.0) |
 | | 10. Fathers and co-parents | Ready (2.1.0) |
-| OCD 2025 guideline (with ICOCS) | | To do |
+| OCD 2025, with ICOCS (Van Ameringen et al., *J Psychiatr Res*, article in press, 1-85) | 1. Reading the guideline | Ready (2.2.0) |
+| | 2. Foundations of management | Ready (2.2.0) |
+| | 3. Treatments | Ready (2.2.0) |
+| | 4. Treatment-resistant OCD | Ready (2.2.0) |
+| | 5. Neuromodulation | Ready (2.2.0) |
+| | 6. Children and adolescents | Ready (2.2.0) |
+| | 7. Other populations | Ready (2.2.0) |
+| | 8. What we do not know yet | Ready (2.2.0) |
 
 Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
 
@@ -71,6 +78,8 @@ data/mdd-1.js, mdd-2.js          MDD reading, high yield, cards, quiz, glossary 
 data/mdd-tools.js                MDD tables (mad, madj, mth, mlife, mneu), Table 3.5 (CM.compare), cases, traps, fit, why, next steps, numbers
 data/per-1.js, per-2.js          Perinatal reading, high yield, cards, quiz, glossary (Questions 1-5 and 6-10). Section ids are p1 to p10
 data/per-tools.js                Perinatal tables: pairs pg... (pregnancy) and la... (breastfeeding) for each condition in CM.peri, plus pther, psoc, plife, pcam, pneu; cases, traps, fit, why, next steps, numbers
+data/ocd-1.js, ocd-2.js          OCD reading, high yield, cards, quiz, glossary (Sections 1-3 and 4-8). Section ids are o1 to o8
+data/ocd-tools.js                OCD tables (oad, oth, otr, oneu, ocam, okid, oold, oasd), cases, traps, fit, why, next steps, numbers. Line -1 here means "unable to make a recommendation"
 data/ph.js                       Philippine formulary tags (not from CANMAT)
 data/app-meta.js, changelog.js, strings.js, hospital.js
 sw.js, offline-files.json, manifest.webmanifest, icons/
