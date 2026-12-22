@@ -1,8 +1,8 @@
 /* Offline support: network first, cached copy when offline. Bump VERSION on every publish.
    Cache names MUST start with this app's PREFIX: all isaymotion apps share one origin and one cache storage. */
 const PREFIX = 'canmat-';
-const VERSION = PREFIX + '1.3.0';
-const CORE = ['./', './index.html', './js/offline.js', './offline-files.json', './css/app.css', './js/app.js', './data/app-meta.js', './data/changelog.js', './data/hospital.js', './data/strings.js', './data/guidelines.js', './data/bd-s1.js', './data/bd-s3.js', './data/bd-s4.js', './data/bd-s5.js', './data/bd-s6.js', './data/bd-tables.js', './data/bd-tools.js', './data/ph.js', './js/screens.js', './js/skins.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+const VERSION = PREFIX + '1.4.0';
+const CORE = ['./', './index.html', './js/offline.js', './offline-files.json', './css/app.css', './js/app.js', './data/app-meta.js', './data/changelog.js', './data/hospital.js', './data/strings.js', './data/guidelines.js', './data/bd-s1.js', './data/bd-s3.js', './data/bd-s4.js', './data/bd-s5.js', './data/bd-s6.js', './data/bd-learn.js', './data/bd-tables.js', './data/bd-tools.js', './data/ph.js', './js/screens.js', './js/learn.js', './js/skins.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', (event) => {
   // add() one by one so a not-yet-uploaded icon cannot make the whole install fail
   event.waitUntil(caches.open(VERSION).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -4,6 +4,7 @@ window.SCREENS = function (S) {
   'use strict';
   var CM = window.CM, esc = S.esc, store = S.store, VIEWS = S.VIEWS, AFTER = S.AFTER, TITLES = S.TITLES, crumb = S.crumb, icon = S.icon;
   var main = document.getElementById('main');
+  var HOOK = {};   // filled by js/learn.js (window.LEARN): bookmarks, checks, confidence, topic log
   function $(q, r) { return (r || main).querySelector(q); }
   function $$(q, r) { return Array.prototype.slice.call((r || main).querySelectorAll(q)); }
 
@@ -73,7 +74,7 @@ window.SCREENS = function (S) {
 
   /* ---------- Spaced repetition (SM-2, as in Stahl and DSM) ---------- */
   function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
-  var SRS = store.get('srs', {}) || {}, NEW_PER_DAY = 20;
+  var SRS = store.get('srs', {}) || {}, NEW_PER_DAY = store.get('newPerDay', 20);
   function srsNext(s, g) {
     s = s || { i: 0, e: 2.5, r: 0, l: 0 }; var e = s.e, i, r = s.r, l = s.l || 0;
     if (g === 1) { e = Math.max(1.3, e - 0.2); i = 0; r = 0; l++; }
@@ -100,7 +101,9 @@ window.SCREENS = function (S) {
     { label: 'Trap deck', href: '#/traps', icon: 'alert', d: 'True or false: the statements people get wrong', meta: function () { return bestText('traps', CM.traps.length + ' statements'); } },
     { label: 'Line and level drill', href: '#/levels', icon: 'target', d: 'Name the line, then the level of evidence', meta: function () { return bestText('levels', 'Not tried yet'); } },
     { label: 'Flashcards', href: '#/cards', icon: 'cards', d: 'Spaced repetition across every section', meta: function () { return dueCount() + ' due, ' + Math.min(newLeft(), fresh(CARDS).length) + ' new today'; } },
-    { label: 'Quiz', href: '#/quiz', icon: 'check', d: 'Board-style questions with explanations', meta: function () { return bestText('quiz-all', 'Mixed, all sections'); } }
+    { label: 'Quiz', href: '#/quiz', icon: 'check', d: 'Board-style questions with explanations', meta: function () { return bestText('quiz-all', 'Mixed, all sections'); } },
+    { label: 'Timed exam', href: '#/exam', icon: 'clock', d: 'Mixed questions, answers only at the end', meta: function () { return bestText('exam', 'Not tried yet'); } },
+    { label: 'Weak topics', href: '#/weak', icon: 'flag', d: 'What you miss most, with a drill for each', meta: 'From your answers' }
   ];
   var TOOLS = [
     { label: 'Evidence map', href: '#/map', icon: 'grid', d: 'The ranking table as a grid you can sort and filter', meta: 'Every phase, plus agitation' },
@@ -108,13 +111,15 @@ window.SCREENS = function (S) {
     { label: 'One drug, every phase', href: '#/drug', icon: 'pill', d: 'One page per treatment: line, evidence, cautions', meta: Object.keys(CM.drugNames).length + ' treatments' },
     { label: 'Why this line?', href: '#/why', icon: 'help', d: 'The surprising rankings, explained', meta: CM.why.length + ' questions' },
     { label: 'High yield', href: '#/hy', icon: 'star', d: 'Must-know facts, with a hide-and-recall switch', meta: 'All sections' },
-    { label: 'Glossary', href: '#/glossary', icon: 'book', d: 'Terms as this guideline uses them', meta: Object.keys(GLOSS).length + ' terms' }
+    { label: 'Glossary', href: '#/glossary', icon: 'book', d: 'Terms as this guideline uses them', meta: Object.keys(GLOSS).length + ' terms' },
+    { label: 'Bookmarks', href: '#/bookmarks', icon: 'ribbon', d: 'Parts of the guideline you saved', meta: function () { return Object.keys(store.get('marks', {}) || {}).length + ' saved'; } }
   ];
   var nav = [{ label: 'Read the guideline', href: '#/read', icon: 'book', group: 'Study', tile: false, meta: READY.length + ' sections ready' }];
   PRACTICE.forEach(function (x) { nav.push({ label: x.label, href: x.href, icon: x.icon, group: 'Practice', tile: false }); });
   TOOLS.forEach(function (x) { nav.push({ label: x.label, href: x.href, icon: x.icon, group: 'Reference', tile: false }); });
   S.addNav(nav);
   S.icons({
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', flag: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>', ribbon: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
     steps: '<path d="M4 20h4v-5h4v-5h4V5h4"/>', alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     cards: '<rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3"/>', check: '<path d="M9 12l2.5 2.5L16 9.5"/><circle cx="12" cy="12" r="9"/>',
     grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.8h16M9.5 4v16M14.8 4v16"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -132,7 +137,7 @@ window.SCREENS = function (S) {
   S.homeExtra = function () {
     var d = dueCount(), n = Math.min(newLeft(), fresh(CARDS).length);
     return '<a class="resume resume--plain" href="#/cards"><span class="resume__ico">' + icon('cards', '') + '</span><span class="resume__body"><span class="resume__k">Today’s review</span><span class="resume__t">' + (d + n ? d + ' due, ' + n + ' new' : 'All done for today') + '</span></span>' + icon('chevron', 'resume__go') + '</a>' +
-      '<h2 class="home2__sub">Practice</h2><div class="hubs hubs--3">' + PRACTICE.slice(0, 4).map(hub).join('') + '</div>' +
+      '<h2 class="home2__sub">Practice</h2><div class="hubs hubs--3">' + PRACTICE.slice(0, 4).concat(PRACTICE.slice(6)).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 4).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Guidelines</h2>' + CM.guidelines.map(function (g) { var n = g.sections.filter(function (s) { return s.ready; }).length;
         return g.soon ? '<div class="hub hub--soon hub--row"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">Coming after the bipolar guideline</span></div>' : '<a class="hub hub--row" href="#/read"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">' + n + ' of ' + g.sections.length + ' sections ready</span></a>'; }).join('');
@@ -165,8 +170,8 @@ window.SCREENS = function (S) {
         return z.ready ? '<a class="li" href="#/read/' + y.id + '/' + z.id + '">' + b + '</a>' : '<div class="li li--soon">' + b + '</div>'; }).join('') + '</div>') + '</section>'; }).join(''), 'narrow');
     var m = meta(g, s), links = x.read.map(function (b, i) { return '<a href="#/read/' + g + '/' + s + '/' + b.id + '" data-jump="' + b.id + '">' + esc(b.t) + '</a>'; }).join('');
     return modes(x, 'read') + '<details class="jump"><summary><span>Jump to a section</span><span class="jump__n">1 of ' + x.read.length + '</span></summary><div class="jump__l">' + links + '</div></details>' +
-      '<div class="wrap page readgrid"><nav class="jumpnav" aria-label="In this section"><p>In this section</p>' + links + '</nav><article class="reading">' + crumb('#/read', G(g).short) + head(esc(m.title), 'Section ' + s + ', pp. ' + m.pages) +
-      x.read.map(function (b) { var tl = b.link || TOOL_LINKS[b.id]; return '<section class="rs" id="s-' + b.id + '" data-sec="' + b.id + '"><h2>' + esc(b.t) + ' ' + pg(b.p) + '</h2>' + b.b.map(block).join('') + (tl ? '<p><a class="btn" href="' + tl[0] + '">' + tl[1] + '</a></p>' : '') + '</section>'; }).join('') +
+      '<div class="wrap page readgrid"><nav class="jumpnav" aria-label="In this section"><p>In this section</p>' + links + '</nav><article class="reading">' + crumb('#/read', G(g).short) + head(esc(m.title), 'Section ' + s + ', pp. ' + m.pages) + HOOK.secTop(x) +
+      x.read.map(function (b) { var tl = b.link || TOOL_LINKS[b.id]; return '<section class="rs" id="s-' + b.id + '" data-sec="' + b.id + '"><div class="rsh"><h2>' + esc(b.t) + ' ' + pg(b.p) + '</h2>' + HOOK.blockHead(x, b) + '</div>' + HOOK.blockTop(x, b) + b.b.map(block).join('') + (tl ? '<p><a class="btn" href="' + tl[0] + '">' + tl[1] + '</a></p>' : '') + HOOK.blockEnd(x, b) + '</section>'; }).join('') +
       '<p class="endnav"><a class="btn btn--solid" href="#/quiz/' + g + '/' + s + '">Quiz this section</a> <a class="btn" href="#/cards/' + g + '/' + s + '">Flashcards</a></p><p class="cite">Paraphrased from ' + esc(G(g).cite) + ' <a href="' + G(g).url + '" target="_blank" rel="noopener">Open the original</a></p></article></div>';
   };
   var spy = null;
@@ -180,13 +185,14 @@ window.SCREENS = function (S) {
       t = 0; var line = S.headerH() + 150, on = secs[0];
       secs.forEach(function (e) { if (e.getBoundingClientRect().top < line) on = e; });
       var id = on.getAttribute('data-sec'); if (id === cur) return; cur = id;
-      $$('[data-jump]').forEach(function (a) { var y = a.getAttribute('data-jump') === id; a.classList.toggle('is-current', y); if (y) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      $$('[data-jump]:not([data-fixed])').forEach(function (a) { var y = a.getAttribute('data-jump') === id; a.classList.toggle('is-current', y); if (y) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       var i = secs.indexOf(on); $('.jump__n').textContent = (i + 1) + ' of ' + secs.length; $('.jump summary span').textContent = i ? x.read[i].t : 'Jump to a section';
       if (window.scrollY > 40) store.set('last', { g: g, s: s, b: id });
     }
     spy = function () { if (!t) t = window.requestAnimationFrame(paint); };
     window.addEventListener('scroll', spy, { passive: true });
     $$('[data-jump]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); jump.open = false; var id = a.getAttribute('data-jump'); window.requestAnimationFrame(function () { go(id); paint(); }); }); });
+    HOOK.readAfter();
     store.set('last', { g: g, s: s, b: at || x.read[0].id });
     if (at) window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { go(at); paint(); }); }); else paint();
   };
@@ -207,8 +213,9 @@ window.SCREENS = function (S) {
 
   /* ---------- Flashcards ---------- */
   TITLES.cards = 'Flashcards';
-  VIEWS.cards = function (g, s) { var x = g && sec(g, s); return (x ? modes(x, 'cards') : '') + page(head('Flashcards', x ? esc(secName(x)) : 'All sections') + '<div id="deck"></div>', 'narrow'); };
+  VIEWS.cards = function (g, s) { var x = g && sec(g, s); return (x ? modes(x, 'cards') : '') + page(head('Flashcards', x ? esc(secName(x)) : 'All sections') + '<div id="deck"></div><p class="exset"><label>New cards a day <select id="npd">' + [10, 20, 40, 80].map(function (n) { return '<option' + (n === NEW_PER_DAY ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></p>', 'narrow'); };
   AFTER.cards = function (g, s) {
+    $('#npd').addEventListener('change', function () { NEW_PER_DAY = +this.value; store.set('newPerDay', NEW_PER_DAY); S.rerender(); });
     var x = g && sec(g, s), all = inSec(x), box = $('#deck'), q = S.shuffle(due(all)).concat(fresh(all).slice(0, newLeft())), done = 0, total = q.length, extra = false, flipped = false;
     function draw(focus) {
       flipped = false;
@@ -228,7 +235,7 @@ window.SCREENS = function (S) {
     }
     function rate(n) {
       var c = q.shift(); done++;
-      if (n) { if (!SRS[c.k]) { var t = store.get('newToday', null); store.set('newToday', { day: today(), n: (t && t.day === today() ? t.n : 0) + 1 }); } SRS[c.k] = srsNext(SRS[c.k], n); store.set('srs', SRS); if (n === 1) { q.splice(Math.min(3, q.length), 0, c); done--; } }
+      if (n) { if (!SRS[c.k]) { var t = store.get('newToday', null); store.set('newToday', { day: today(), n: (t && t.day === today() ? t.n : 0) + 1 }); } SRS[c.k] = srsNext(SRS[c.k], n); store.set('srs', SRS); HOOK.card(c, n); if (n === 1) { q.splice(Math.min(3, q.length), 0, c); done--; } }
       draw(true);
     }
     keys = function (e) { if (!flipped && (e.key === ' ' || e.key === 'Enter') && q.length && e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') { e.preventDefault(); flip(); } else if (flipped && !extra && /^[1-4]$/.test(e.key)) rate(+e.key); };
@@ -240,7 +247,7 @@ window.SCREENS = function (S) {
 
   /* ---------- Shared question player: items = [{q, sub, c:[{t, ok, why}], why, p}] ---------- */
   function player(box, items, o) {
-    var i = 0, score = 0, max = 0, wrong = [];
+    var i = 0, score = 0, max = 0, wrong = [], sure = [];
     function draw(focus) {
       if (i >= items.length) return finish();
       var it = items[i];
@@ -250,10 +257,19 @@ window.SCREENS = function (S) {
       keys = function (e) { if (/^[1-9]$/.test(e.key) && !box.querySelector('.opt[disabled]') && it.c[+e.key - 1]) pick(+e.key - 1); };
     }
     function pick(n) {
-      var it = items[i], c = it.c[n]; if ($('.opt[disabled]', box)) return;
+      if ($('.opt[disabled]', box)) return;
+      if (!(o.conf && HOOK.confOn())) return reveal(n, null);
+      $$('.opt', box).forEach(function (b, k) { b.disabled = true; if (k === n) b.classList.add('is-picked'); });
+      $('.fb', box).innerHTML = '<div class="sure" role="group" aria-label="How sure are you?"><span>How sure?</span>' + HOOK.SURE.map(function (t, v) { return '<button type="button" class="filter" data-conf="' + v + '">' + t + '</button>'; }).join('') + '</div>';
+      $$('[data-conf]', box).forEach(function (b) { b.addEventListener('click', function () { reveal(n, +b.getAttribute('data-conf')); }); });
+      keys = function (e) { if (/^[1-3]$/.test(e.key)) reveal(n, +e.key - 1); }; $('[data-conf]', box).focus({ preventScroll: true });
+      var y = $('.sure', box).getBoundingClientRect(); if (y.bottom > window.innerHeight - 80) window.scrollBy({ top: y.bottom - window.innerHeight + 100, behavior: 'auto' });
+    }
+    function reveal(n, cf) {
+      keys = null; var it = items[i], c = it.c[n], hit = c.ok === true || c.ok === 2; if (cf != null) sure.push([cf, hit]); HOOK.pick(it, hit, cf);
       score += c.ok === true || c.ok === 2 ? 1 : c.ok === 1 ? 0.5 : 0; max++;
       if (!(c.ok === true || c.ok === 2)) { wrong.push(it); if (it.miss) miss(it.miss, true); } else if (it.miss) miss(it.miss, false);
-      $$('.opt', box).forEach(function (b, k) { var y = it.c[k]; b.disabled = true; var good = y.ok === true || y.ok === 2; if (good) b.classList.add('is-right'); else if (k === n) b.classList.add(y.ok === 1 ? 'is-ok' : 'is-wrong'); if (y.why && (k === n || good || o.explainAll)) b.insertAdjacentHTML('beforeend', '<span class="opt__w">' + esc(y.why) + '</span>'); });
+      $$('.opt', box).forEach(function (b, k) { var y = it.c[k]; b.disabled = true; b.classList.remove('is-picked'); var good = y.ok === true || y.ok === 2; if (good) b.classList.add('is-right'); else if (k === n) b.classList.add(y.ok === 1 ? 'is-ok' : 'is-wrong'); if (y.why && (k === n || good || o.explainAll)) b.insertAdjacentHTML('beforeend', '<span class="opt__w">' + esc(y.why) + '</span>'); });
       var good = c.ok === true || c.ok === 2;
       $('.fb', box).innerHTML = '<p class="fb__h fb__h--' + (good ? 'g' : c.ok === 1 ? 'o' : 'b') + '">' + (good ? 'Correct' : c.ok === 1 ? 'Defensible, but not the best fit' : 'Not quite') + '</p>' + (it.why ? '<p>' + it.why + '</p>' : '') + (it.p ? pg(it.p) : '') + '<p><button type="button" class="btn btn--solid" id="nx">' + (i + 1 < items.length ? 'Next' : 'See result') + '</button></p>';
       $('#nx', box).addEventListener('click', function () { i++; draw(true); }); $('#nx', box).focus({ preventScroll: true });
@@ -261,8 +277,8 @@ window.SCREENS = function (S) {
     }
     function finish() {
       keys = null; if (o.done) o.done(score, max);
-      box.innerHTML = '<div class="empty"><h2 tabindex="-1">' + (Math.round(score * 10) / 10) + ' of ' + max + '</h2><p>' + (score === max ? 'All correct.' : wrong.length + ' to look at again.') + '</p><p><button type="button" class="btn btn--solid" id="re">Try again</button> ' + (wrong.length && wrong.length < items.length ? '<button type="button" class="btn" id="rw">Retry the misses</button> ' : '') + (o.exit || '') + '</p></div>' + (o.after || '');
-      $('#re', box).addEventListener('click', function () { o.again(); }); if ($('#rw', box)) $('#rw', box).addEventListener('click', function () { player(box, wrong.slice(), { unit: o.unit, explainAll: o.explainAll, again: o.again, exit: o.exit }); });
+      box.innerHTML = '<div class="empty"><h2 tabindex="-1">' + (Math.round(score * 10) / 10) + ' of ' + max + '</h2><p>' + (score === max ? 'All correct.' : wrong.length + ' to look at again.') + '</p><p><button type="button" class="btn btn--solid" id="re">Try again</button> ' + (wrong.length && wrong.length < items.length ? '<button type="button" class="btn" id="rw">Retry the misses</button> ' : '') + (o.exit || '') + '</p></div>' + HOOK.confTable(sure) + (o.after || '');
+      $('#re', box).addEventListener('click', function () { o.again(); }); if ($('#rw', box)) $('#rw', box).addEventListener('click', function () { player(box, wrong.slice(), { unit: o.unit, conf: o.conf, explainAll: o.explainAll, again: o.again, exit: o.exit }); });
       $('.empty h2', box).focus({ preventScroll: true }); window.scrollTo(0, 0);
     }
     draw();
@@ -272,14 +288,14 @@ window.SCREENS = function (S) {
   /* ---------- Quiz ---------- */
   TITLES.quiz = 'Quiz';
   function quizItems(list) {
-    var out = []; list.forEach(function (x) { x.quiz.forEach(function (q) { out.push({ q: esc(q.q), c: S.shuffle(q.c.map(function (c, i) { return { t: esc(c), ok: i === q.a, why: q.w && q.w[i] }; })), why: esc(q.why), p: q.p, miss: x.g + x.id + '/' + q.id }); }); }); return out;
+    var out = []; list.forEach(function (x) { var wr = CM.wrong[x.g + '/' + x.id] || {}; x.quiz.forEach(function (q) { var w = q.w || wr[q.id]; out.push({ sec: x.id, top: HOOK.topics(x.id, q.q + ' ' + q.c[q.a]), q: esc(q.q), c: S.shuffle(q.c.map(function (c, i) { return { t: esc(c), ok: i === q.a, why: w && w[i] }; })), why: esc(q.why), p: q.p, miss: x.g + x.id + '/' + q.id }); }); }); return out;
   }
-  VIEWS.quiz = function (g, s) { var x = g && sec(g, s), m = Object.keys(store.get('missed', {}) || {}).length; return (x ? modes(x, 'quiz') : '') + page(head('Quiz', x ? esc(secName(x)) : g === 'missed' ? 'Questions you missed' : 'All sections, mixed') + (!g && m ? '<p><a class="btn" href="#/quiz/missed">Only the ' + m + ' I missed</a></p>' : '') + '<div id="pl"></div>', 'narrow'); };
+  VIEWS.quiz = function (g, s) { var x = g && sec(g, s), m = Object.keys(store.get('missed', {}) || {}).length; return (x ? modes(x, 'quiz') : '') + page(head('Quiz', x ? esc(secName(x)) : g === 'missed' ? 'Questions you missed' : 'All sections, mixed') + (!g && m ? '<p><a class="btn" href="#/quiz/missed">Only the ' + m + ' I missed</a></p>' : '') + HOOK.quizTop() + '<div id="pl"></div>', 'narrow'); };
   AFTER.quiz = function (g, s) {
-    var x = g && sec(g, s); (function go() {
+    HOOK.quizAfter(); var x = g && sec(g, s); (function go() {
       var it = S.shuffle(quizItems(x ? [x] : READY)), m = store.get('missed', {}) || {}; if (g === 'missed') it = it.filter(function (q) { return m[q.miss]; });
       if (!it.length) { $('#pl').innerHTML = '<div class="empty"><h2>No missed questions</h2><p><a class="btn btn--solid" href="#/quiz">Take the mixed quiz</a></p></div>'; return; }
-      player($('#pl'), it, { explainAll: true, again: go, done: function (a, n) { if (g !== 'missed') setBest('quiz-' + (x ? x.g + x.id : 'all'), a, n); } }); })();
+      player($('#pl'), it, { conf: true, explainAll: true, again: go, done: function (a, n) { if (g !== 'missed') setBest('quiz-' + (x ? x.g + x.id : 'all'), a, n); } }); })();
   };
 
   /* ---------- Climb the ladder ---------- */
@@ -293,15 +309,16 @@ window.SCREENS = function (S) {
   AFTER.ladder = function (id) {
     var n = -1; CM.ladder.forEach(function (y, i) { if (y.id === id) n = i; }); if (n < 0) return; var c = CM.ladder[n], nx = CM.ladder[n + 1];
     (function go() {
-      player($('#pl'), c.steps.map(function (s) { return { sub: esc(c.stem), q: esc(s.q), c: S.shuffle(s.o.map(function (o) { return { t: esc(o[0]), ok: o[1], why: o[2] }; })), p: s.p }; }),
+      player($('#pl'), c.steps.map(function (s) { return { top: ['s' + c.s], sub: esc(c.stem), q: esc(s.q), c: S.shuffle(s.o.map(function (o) { return { t: esc(o[0]), ok: o[1], why: o[2] }; })), p: s.p }; }),
         { unit: 'Decision', explainAll: true, again: go, exit: nx ? '<a class="btn" href="#/ladder/' + nx.id + '">Next case</a>' : '<a class="btn" href="#/ladder">All cases</a>', done: function (a) { var d = store.get('ladder', {}) || {}; if (d[id] == null || a > d[id]) { d[id] = a; store.set('ladder', d); } } }); })();
   };
 
   /* ---------- Trap deck, line and level drill ---------- */
   TITLES.traps = 'Trap deck';
   function trapS(t) { return t[5] || '3'; }
+  function trapItem(t) { return { sec: trapS(t), top: HOOK.topics(trapS(t), t[1]), tag: sectOf(trapS(t)).tab, q: esc(t[1]), grid: true, c: [{ t: 'True', ok: t[2] }, { t: 'False', ok: !t[2] }], why: esc(t[3]), p: t[4] }; }
   VIEWS.traps = function (s) { return page(head('Trap deck', 'Is the statement true? Each one targets a common mix-up.') + '<div class="filters" role="group" aria-label="Section">' + [['', 'All']].concat(SECTS.map(function (k) { return ['/' + k.s, k.tab, k.s]; })).map(function (t) { return '<a class="filter" href="#/traps' + t[0] + '"' + ((s || undefined) === t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</div><div id="pl"></div>', 'narrow'); };
-  AFTER.traps = function (s) { var list = CM.traps.filter(function (t) { return !s || trapS(t) === s; }); (function go() { player($('#pl'), S.shuffle(list).map(function (t) { return { tag: sectOf(trapS(t)).tab, q: esc(t[1]), grid: true, c: [{ t: 'True', ok: t[2] }, { t: 'False', ok: !t[2] }], why: esc(t[3]), p: t[4] }; }), { unit: 'Statement', again: go, done: function (a, n) { setBest('traps' + (s ? '-' + s : ''), a, n); } }); })(); };
+  AFTER.traps = function (s) { var list = CM.traps.filter(function (t) { return !s || trapS(t) === s; }); (function go() { player($('#pl'), S.shuffle(list).map(trapItem), { unit: 'Statement', again: go, done: function (a, n) { setBest('traps' + (s ? '-' + s : ''), a, n); } }); })(); };
   TITLES.levels = 'Line and level drill';
   VIEWS.levels = function (k) { var P = phaseOf(k); return page(head('Line and level drill', 'For ' + P.low + '. Up to ten treatments, two questions each.') + phaseTabs('levels', P.k) + '<div id="pl"></div>', 'narrow'); };
   function allRows(P) { return P.tb.rows.map(function (r) { return { id: r.id, name: r.name, line: r.line, lv: r.v[0], tx: r.tx, p: P.pg, d: r.d }; }).concat(P.tb.other); }
@@ -309,10 +326,11 @@ window.SCREENS = function (S) {
     var pool = allRows(P).filter(function (r) { return !r.nd; }), pick = S.shuffle(pool.filter(function (r) { return r.line === 1; })).slice(0, 3).concat(S.shuffle(pool.filter(function (r) { return r.line === 2; })).slice(0, 3), S.shuffle(pool.filter(function (r) { return r.line === 3; })).slice(0, 2), S.shuffle(pool.filter(function (r) { return r.line < 1; })).slice(0, 2)), items = [];
     if (pick.length < 10) pick = pick.concat(S.shuffle(pool.filter(function (r) { return pick.indexOf(r) < 0; })).slice(0, 10 - pick.length));
     S.shuffle(pick).forEach(function (r) {
-      items.push({ q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, c: [1, 2, 3, 0, -1].map(function (l) { return { t: LINE[l], ok: l === r.line || l === r.tl }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + (r.lv == null ? '. The data were too thin for a recommendation.' : ', ' + lvText(r.lv).toLowerCase() + '.') + (r.tl ? ' The article’s text says ' + LINE[r.tl].toLowerCase() + ', so either is accepted.' : ''), p: r.p });
+      var top = ['s' + P.s].concat(r.d.slice(0, 1));
+      items.push({ top: top, q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, c: [1, 2, 3, 0, -1].map(function (l) { return { t: LINE[l], ok: l === r.line || l === r.tl }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + (r.lv == null ? '. The data were too thin for a recommendation.' : ', ' + lvText(r.lv).toLowerCase() + '.') + (r.tl ? ' The article’s text says ' + LINE[r.tl].toLowerCase() + ', so either is accepted.' : ''), p: r.p });
       if (r.lv == null) return;
       var ls = r.lv < 0 ? [-1, -2, -3, -4] : [1, 2, 3, 4];
-      items.push({ q: '<b>' + esc(r.name) + '</b>: what level of ' + (r.lv < 0 ? 'negative ' : '') + 'evidence in ' + P.low + '?', grid: true, c: ls.map(function (l) { return { t: lvText(l), ok: l === r.lv || l === r.tx }; }), why: r.tx ? 'The article gives two ratings: level ' + r.lv + ' in its table and level ' + r.tx + ' in its text. Either is accepted here.' : '', p: r.p });
+      items.push({ top: top, q: '<b>' + esc(r.name) + '</b>: what level of ' + (r.lv < 0 ? 'negative ' : '') + 'evidence in ' + P.low + '?', grid: true, c: ls.map(function (l) { return { t: lvText(l), ok: l === r.lv || l === r.tx }; }), why: r.tx ? 'The article gives two ratings: level ' + r.lv + ' in its table and level ' + r.tx + ' in its text. Either is accepted here.' : '', p: r.p });
     });
     player($('#pl'), items, { again: go, done: function (a, n) { setBest('levels' + (P.k === 'mania' ? '' : '-' + P.k), a, n); } });
   })(); };
@@ -446,5 +464,6 @@ window.SCREENS = function (S) {
   });
   Object.keys(CM.drugNames).forEach(function (d) { var x = drugRows(d); S.search({ title: CM.drugNames[d], kind: 'Treatment', href: '#/drug/' + d, text: PKEYS.map(function (k) { return x[k].map(function (r) { return r.name + ', ' + PHASES[k].low + ': ' + LINE[r.line]; }).join('. '); }).filter(Boolean).join('. ') + '. ' + (CM.drugPearls[d] || []).map(function (k) { return k[0]; }).join(' ') }); });
   CM.why.forEach(function (w) { S.search({ title: w.t, kind: 'Why this line?', href: '#/why/' + w.id, text: plain(w.a.join(' ')) }); });
+  if (window.LEARN) window.LEARN(S, { $: $, $$: $$, md: md, plain: plain, pg: pg, head: head, page: page, READY: READY, meta: meta, sec: sec, player: player, quizItems: quizItems, trapItem: trapItem, miss: miss, setBest: setBest, hook: HOOK, PHASES: PHASES, PKEYS: PKEYS, LINE: LINE, lineTag: lineTag, lvText: lvText, lvCell: lvCell, solo: solo, drugRows: drugRows });
   PRACTICE.concat(TOOLS).forEach(function (p) { S.search({ title: p.label, kind: 'Tool', href: p.href, text: p.d }); });
 };

@@ -3,6 +3,21 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.4.0',
+    date: '2026-12-22',
+    title: 'Study tools from Kaplan Study',
+    items: [
+      { type: 'feature', text: 'Every section opens with “If you only have 2 minutes”, and most parts end with Check yourself questions. The five steps now have a tracker you can tap.', href: '#/read' },
+      { type: 'feature', text: 'Quiz questions in every section explain why each wrong answer is wrong.', href: '#/quiz' },
+      { type: 'feature', text: 'Say how sure you are before you see the answer. Results show what you were sure about but got wrong. You can switch this off on the quiz page.', href: '#/quiz' },
+      { type: 'feature', text: 'Weak topics: your weakest sections and treatments, each with its own drill.', href: '#/weak' },
+      { type: 'feature', text: 'Timed exam across sections, and a group quiz link that gives everyone the same questions.', href: '#/exam' },
+      { type: 'feature', text: 'Pre-test and post-test for each section, to see what your reading added.', href: '#/read/bd/3' },
+      { type: 'feature', text: 'Bookmark any part of the guideline, and report an error from the page you are on.', href: '#/bookmarks' },
+      { type: 'update', text: 'Choose how many new flashcards you see each day: 10, 20, 40 or 80.', href: '#/cards' }
+    ]
+  },
+  {
     version: '1.3.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: bipolar II disorder',

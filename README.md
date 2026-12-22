@@ -25,7 +25,8 @@ Study content comes only from the guidelines, in the app's own words, with journ
 ## Features
 
 - **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
-- **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with missed-question retry.
+- **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with a reason for every wrong answer, Timed exam, Group quiz link, Weak topics with drills.
+- **While reading**: 2-minute summary, step tracker, Check yourself, bookmarks, pre-test and post-test, Report an error. Confidence ratings (Guessed, Unsure, Sure) are optional.
 - **Look it up**: Evidence map, Patient-fit view, One drug every phase, Why this line?, High yield, Glossary.
 - Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
 
@@ -34,12 +35,14 @@ Study content comes only from the guidelines, in the app's own words, with journ
 ```
 index.html, css/app.css          shell and styles
 js/app.js                        shared shell (menu, search, theme, backup, router)
-js/screens.js                    every study and tool screen
+js/screens.js                    main study and tool screens
+js/learn.js                      learning layer: bookmarks, checks, confidence, weak topics, exam, pre/post-test, group quiz
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
 data/bd-s1.js, -s3 to -s6.js     reading, high yield, cards, quiz, glossary for a section
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
+data/bd-learn.js                 wrong-answer reasons, check-yourself cards, 2-minute facts, step ids
 data/ph.js                       Philippine formulary tags (not from CANMAT)
 data/app-meta.js, changelog.js, strings.js, hospital.js
 sw.js, offline-files.json, manifest.webmanifest, icons/
@@ -50,7 +53,8 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 1. Create `data/bd-sN.js` like `data/bd-s3.js`. Keep card and quiz ids stable once published.
 2. Add it to `index.html` and to `CORE` in `sw.js`; set `ready: true` in `data/guidelines.js`.
 3. Add its table to `data/bd-tables.js` and its cases, traps, features and why cards to `data/bd-tools.js`. A section with a ranking table also needs one entry in `PHASES` at the top of `js/screens.js`; the map, patient-fit, drill, traps and drug pages build themselves from it. Rank lists go in `RANKS`. An unranked table (bipolar II) has `flat: 1`, empty `rows`, and everything in `other`; a section with two phases (6) is one entry in `SECTS`.
-4. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
+4. In `data/bd-learn.js`, add the section to `CM.checks`, `CM.two` and, if it has CANMAT’s steps, `CM.steps`. Give each quiz item a `w` array with a reason for each wrong choice.
+5. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
 
 ## Publish on GitHub Pages
 
