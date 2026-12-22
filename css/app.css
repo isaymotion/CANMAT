@@ -137,6 +137,9 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 
 /* ---------- 5. Pills / segmented controls ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.exset select{max-width:100%}
+.rt3{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-weight:700;border:1px solid var(--rule);color:var(--ink-3)}.rt3--1{background:var(--l1);border-color:var(--l1);color:var(--surface)}.rt3--n{border:2px dashed var(--l0);color:var(--l0)}
+h2 small{font:600 .8rem/1 var(--sans);color:var(--ink-3)}
 .filters--set{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .filter{border:1px solid var(--rule);background:var(--surface);border-radius:18px;padding:7px 14px;cursor:pointer;font:600 .88rem/1 var(--sans);color:var(--ink-2)}
 .filter[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}

@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.0.0',
+    date: '2026-12-22',
+    title: 'MDD 2023 is here',
+    items: [
+      { type: 'content', text: 'The full MDD 2023 update in eight questions, from assessment to neuromodulation: 54 short sections, 126 flashcards, 50 quiz questions, 5 ladder cases, 40 traps and 10 “Why this line?” cards.', href: '#/read/mdd/m1' },
+      { type: 'feature', text: 'Compare the 17 first-line antidepressants side by side: efficacy, interactions, stopping, sedation, weight and sexual side effects.', href: '#/map/compare' },
+      { type: 'feature', text: 'MDD joins the evidence map, patient-fit view, next-step finder, one-page summaries, line drill and PDF handouts.', href: '#/fit/mad' },
+      { type: 'feature', text: 'Same drug, different answer now shows bipolar I, bipolar II and MDD together.', href: '#/same/dep' },
+      { type: 'feature', text: 'Choose one guideline or mix them in flashcards, quiz, traps, exam, numbers and high yield.', href: '#/quiz' },
+      { type: 'content', text: '30 more treatment pages, 31 new numbers, and seven notes on where the MDD article disagrees with itself.', href: '#/drug' }
+    ]
+  },
+  {
     version: '1.8.0',
     date: '2026-12-22',
     title: 'Bipolar 2018 is complete: specific populations',

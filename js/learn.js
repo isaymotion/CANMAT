@@ -10,7 +10,7 @@ window.LEARN = function (S, X) {
 
   /* ---------- Topics: a section ('s3') or a treatment ('lithium') ---------- */
   var WORDS = Object.keys(CM.drugNames).map(function (id) {
-    var n = CM.drugNames[id], src = id === 'antidepressants' ? 'antidepressants?|SSRIs?|SNRIs?' : id === 'levothyroxine' ? 'thyroid hormones?|levothyroxine' : id === 'fluoxetine' ? '(?:^|[^-])fluoxetine' : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var n = CM.drugNames[id].split(',')[0], src = id === 'antidepressants' ? 'antidepressants?|SSRIs?|SNRIs?' : id === 'levothyroxine' ? 'thyroid hormones?|levothyroxine' : id === 'fluoxetine' ? '(?:^|[^-])fluoxetine' : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return [id, new RegExp((id === 'fluoxetine' ? '' : '\\b') + '(?:' + src + ')\\b', 'i')];
   });
   function topicsOf(sec, text) { return ['s' + sec].concat(WORDS.filter(function (w) { return w[1].test(text); }).map(function (w) { return w[0]; })); }
@@ -53,7 +53,7 @@ window.LEARN = function (S, X) {
   };
   H.blockEnd = function (x, b) {
     var c = ((CM.checks[sid(x)] || {})[b.id] || []).map(function (id) { return x.cards.filter(function (y) { return y[0] === id; })[0]; }).filter(Boolean);
-    var sub = 'CANMAT app error: Section ' + x.id + ', ' + b.t, body = 'What is wrong:\n\n\nWhere: ' + title(x) + ' > ' + b.t + ' (p. ' + b.p + ')\nApp version: ' + window.APP_META.version;
+    var sub = 'CANMAT app error: ' + X.G(x.g).short + ', ' + X.num(x) + ', ' + b.t, body = 'What is wrong:\n\n\nWhere: ' + title(x) + ' > ' + b.t + ' (p. ' + b.p + ')\nApp version: ' + window.APP_META.version;
     return (c.length ? '<div class="chk"><h3>Check yourself</h3>' + c.map(function (y) { return '<details><summary>' + esc(y[1]) + '</summary><p>' + esc(y[2]) + ' ' + pg(y[3]) + '</p></details>'; }).join('') + '</div>' : '') +
       '<p class="rep"><a href="mailto:' + MAIL + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) + '">Report an error</a></p>';
   };
@@ -64,7 +64,7 @@ window.LEARN = function (S, X) {
   VIEWS.bookmarks = function () {
     var m = marks(), html = READY.map(function (x) {
       var l = x.read.filter(function (b) { return m[sid(x) + '/' + b.id]; }); if (!l.length) return '';
-      return '<h2>' + esc(title(x)) + '</h2><div class="lst">' + l.map(function (b) { var f = b.b.filter(function (k) { return k.p; })[0], t = f ? plain(f.p) : ''; return '<a class="li" href="#/read/' + sid(x) + '/' + b.id + '"><span class="li__b"><strong>' + esc(b.t) + '</strong><span>' + esc(t.length > 110 ? t.slice(0, 107).replace(/\s\S*$/, '') + '…' : t) + '</span></span><span class="li__m">p. ' + b.p + '</span></a>'; }).join('') + '</div>'; }).join('');
+      return '<h2>' + esc(title(x)) + ' <small>' + esc(X.G(x.g).short) + '</small></h2><div class="lst">' + l.map(function (b) { var f = b.b.filter(function (k) { return k.p; })[0], t = f ? plain(f.p) : ''; return '<a class="li" href="#/read/' + sid(x) + '/' + b.id + '"><span class="li__b"><strong>' + esc(b.t) + '</strong><span>' + esc(t.length > 110 ? t.slice(0, 107).replace(/\s\S*$/, '') + '…' : t) + '</span></span><span class="li__m">p. ' + b.p + '</span></a>'; }).join('') + '</div>'; }).join('');
     return page(head('Bookmarks', 'Parts of the guideline you saved.') + (html || '<div class="empty"><h2>No bookmarks yet</h2><p>Tap the ribbon beside any heading while you read.</p><p><a class="btn btn--solid" href="#/read">Read the guideline</a></p></div>'), 'narrow');
   };
 
@@ -129,7 +129,7 @@ window.LEARN = function (S, X) {
   VIEWS.exam = function () {
     if (EX && EX.key === 'exam') return page(head('Timed exam') + '<div id="ex"></div>', 'narrow');
     var h = store.get('exams', []) || [], tot = quizPool().length; pickSec = pickSec || READY.map(function (x) { return x.id; });
-    return page(head('Timed exam', 'Quiz questions from the sections you pick, mixed. Answers are shown at the end.') + '<div id="ex"><fieldset class="fit__q"><legend>Sections</legend>' + READY.map(function (x) { return '<label><input type="checkbox" data-xs="' + x.id + '"' + (pickSec.indexOf(x.id) >= 0 ? ' checked' : '') + '><span>' + esc(title(x)) + ' (' + x.quiz.length + ')</span></label>'; }).join('') + '</fieldset>' +
+    return page(head('Timed exam', 'Quiz questions from the sections you pick, mixed. Answers are shown at the end.') + '<div id="ex"><fieldset class="fit__q"><legend>Sections</legend>' + READY.map(function (x, i) { return (!i || READY[i - 1].g !== x.g ? '<p class="fit__h">' + esc(X.G(x.g).short) + '</p>' : '') + '<label><input type="checkbox" data-xs="' + x.id + '"' + (pickSec.indexOf(x.id) >= 0 ? ' checked' : '') + '><span>' + esc(title(x)) + ' (' + x.quiz.length + ')</span></label>'; }).join('') + '</fieldset>' +
       '<p class="exset"><label>Questions <select id="xn">' + [10, 20, 40, tot].map(function (n) { return '<option value="' + n + '"' + (n === 20 ? ' selected' : '') + '>' + (n === tot ? 'All (' + tot + ')' : n) + '</option>'; }).join('') + '</select></label></p><label class="sw"><input type="checkbox" id="xt" checked><span>Timed, 90 seconds per question</span></label>' + H.confSwitch() + '<p><button type="button" class="btn btn--solid" id="xgo">Start</button> <a class="btn" href="#/group">Group quiz link</a></p>' +
       (h.length ? '<h2>Past exams</h2><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Weakest section</th></tr></thead><tbody>' + h.map(function (e) { return '<tr><td>' + esc(e.d) + '</td><td>' + e.a + ' of ' + e.n + '</td><td>' + (e.w ? esc(topicName('s' + e.w)) : 'None') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + '</div>', 'narrow');
   };
@@ -164,7 +164,7 @@ window.LEARN = function (S, X) {
   AFTER.group = function (code) {
     var box = $('#ex'), items = groupItems(code);
     if (!items.length) {
-      box.innerHTML = (code ? '<p>This link has no questions this version recognizes.</p>' : '') + '<p class="exset"><label>From <select id="gs"><option value="">All sections</option>' + READY.map(function (x) { return '<option value="' + x.id + '">' + esc(title(x)) + '</option>'; }).join('') + '</select></label></p><p><button type="button" class="btn btn--solid" id="gm">Make a link</button></p><div id="gl" aria-live="polite"></div>';
+      box.innerHTML = (code ? '<p>This link has no questions this version recognizes.</p>' : '') + '<p class="exset"><label>From <select id="gs"><option value="">All sections</option>' + READY.map(function (x) { return '<option value="' + x.id + '">' + esc(X.G(x.g).short + ': ' + title(x)) + '</option>'; }).join('') + '</select></label></p><p><button type="button" class="btn btn--solid" id="gm">Make a link</button></p><div id="gl" aria-live="polite"></div>';
       $('#gm').addEventListener('click', function () {
         var v = $('#gs').value, l = S.shuffle(X.quizItems(READY.filter(function (x) { return !v || x.id === v; }))).slice(0, 10), h = '#/group/' + l.map(function (i) { return i.sec + '.' + i.miss.split('/')[1]; }).join('-'), url = location.href.split('#')[0] + h;
         $('#gl').innerHTML = '<p class="glink">' + esc(url) + '</p><p><button type="button" class="btn btn--solid" id="gc">' + (navigator.share ? 'Share' : 'Copy link') + '</button> <a class="btn" href="' + h + '">Open it</a></p>';

@@ -1,6 +1,6 @@
 # CANMAT Study Companion
 
-CANMAT mood disorder guidelines for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
+CANMAT mood disorder guidelines (bipolar 2018 and MDD 2023) for psychiatry residents: which treatment comes first, what comes next, and why. It runs entirely in the browser, works offline after the first visit, and can be installed on phones and computers.
 
 **Live site:** https://isaymotion.github.io/CANMAT/ (after GitHub Pages is switched on; see below)
 
@@ -18,7 +18,16 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 6. Bipolar II disorder | Ready (1.3.0) |
 | | 7. Specific populations | Ready (1.8.0) |
 | | 8. Safety and monitoring | Ready (1.6.0) |
-| MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | | After bipolar |
+| MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | 1. Assessment and diagnosis | Ready (2.0.0) |
+| | 2. Principles of care | Ready (2.0.0) |
+| | 3. Choosing treatment | Ready (2.0.0) |
+| | 4. Digital health | Ready (2.0.0) |
+| | 5. Monitoring | Ready (2.0.0) |
+| | 6. Maintenance and stopping | Ready (2.0.0) |
+| | 7. When treatment fails | Ready (2.0.0) |
+| | 8. Neuromodulation | Ready (2.0.0) |
+| Perinatal 2024 guideline | | To do |
+| OCD 2025 guideline (with ICOCS) | | To do |
 
 Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
 
@@ -49,6 +58,8 @@ data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/bd-learn.js                 wrong-answer reasons, check-yourself cards, 2-minute facts, step ids
 data/bd-extras.js                next-step finder, numbers, watch-outs, disagreements, contrasts
+data/mdd-1.js, mdd-2.js          MDD reading, high yield, cards, quiz, glossary (Questions 1-4 and 5-8). Section ids are m1 to m8
+data/mdd-tools.js                MDD tables (mad, madj, mth, mlife, mneu), Table 3.5 (CM.compare), cases, traps, fit, why, next steps, numbers
 data/ph.js                       Philippine formulary tags (not from CANMAT)
 data/app-meta.js, changelog.js, strings.js, hospital.js
 sw.js, offline-files.json, manifest.webmanifest, icons/
@@ -62,6 +73,12 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 4. In `data/bd-learn.js`, add the section to `CM.checks`, `CM.two` and, if it has CANMAT’s steps, `CM.steps`. Give each quiz item a `w` array with a reason for each wrong choice.
 5. In `data/bd-extras.js`, add numbers, disagreements and, for a new treatment phase, `CM.next` and `CM.watch`.
 6. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
+
+## Adding a guideline
+
+1. Register it in `data/guidelines.js` with an `id`, `word` ('Section' or 'Question') and sections. Section ids must be unique across guidelines: one letter and a number (`m3`). `data/bd-*` keeps plain numbers.
+2. Put reading data in `data/<id>-1.js` and so on, and tables and tools in one `data/<id>-tools.js` that adds to the shared `CM` lists, as `data/mdd-tools.js` does.
+3. Add its treatment tables with `flatPhase()` and a new entry in `SETS` in `js/screens.js`. The numbers page tells guidelines apart by journal page (`gn` in `js/extras.js`), so check for overlap.
 
 ## Publish on GitHub Pages
 
