@@ -113,7 +113,7 @@ CM.tables = {
   /* Table 17, p. 123 (an image in the PDF, transcribed by eye). Cols: prevent any episode, prevent depression, prevent mania, acute depression, acute mania |
      acute safety, acute tolerability, maintenance safety, maintenance tolerability. This table has no switch column.
      own = notes not repeated on drug pages. form = a row for one dose form, kept apart from the oral drug on the drug pages. */
-  maint: { id: 'maint', g: 'bd', s: '5', title: 'Maintenance', src: 'Table 17, p. 123', own: { g: 1 },
+  maint: { id: 'maint', g: 'bd', s: '5', title: 'Bipolar I maintenance', src: 'Table 17, p. 123', own: { g: 1 },
     cols: [
       { k: 'pa', t: 'Prevent any episode', kind: 'ev' }, { k: 'pd', t: 'Prevent depression', kind: 'ev' }, { k: 'pm', t: 'Prevent mania', kind: 'ev' }, { k: 'ad', t: 'Acute depression', kind: 'ev' }, { k: 'am', t: 'Acute mania', kind: 'ev' },
       { k: 'as', t: 'Safety, acute', kind: 'con' }, { k: 'at', t: 'Tolerability, acute', kind: 'con' }, { k: 'ms', t: 'Safety, maintenance', kind: 'con' }, { k: 'mt', t: 'Tolerability, maintenance', kind: 'con' } ],

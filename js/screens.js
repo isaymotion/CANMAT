@@ -106,19 +106,26 @@ window.SCREENS = function (S) {
     { label: 'Weak topics', href: '#/weak', icon: 'flag', d: 'What you miss most, with a drill for each', meta: 'From your answers' }
   ];
   var TOOLS = [
+    { label: 'Next-step finder', href: '#/next', icon: 'compass', d: 'Phase and what has been tried, to the step CANMAT gives', meta: 'Six phases' },
+    { label: 'Same drug, different answer', href: '#/same', icon: 'split', d: 'Bipolar I beside bipolar II', meta: 'Depression, maintenance' },
+    { label: 'One-page summaries', href: '#/one', icon: 'page', d: 'The line-up and watch-outs, for duty', meta: 'Five phases' },
+    { label: 'Numbers to know', href: '#/numbers', icon: 'hash', d: 'Targets, time limits and rates, with a drill', meta: CM.numbers.length + ' numbers' },
     { label: 'Evidence map', href: '#/map', icon: 'grid', d: 'The ranking table as a grid you can sort and filter', meta: 'Every phase, plus agitation' },
     { label: 'Patient-fit view', href: '#/fit', icon: 'user', d: 'Tick features to see what CANMAT favours or cautions against', meta: PKEYS.reduce(function (n, k) { return n + PHASES[k].fit.length; }, 0) + ' features' },
     { label: 'One drug, every phase', href: '#/drug', icon: 'pill', d: 'One page per treatment: line, evidence, cautions', meta: Object.keys(CM.drugNames).length + ' treatments' },
     { label: 'Why this line?', href: '#/why', icon: 'help', d: 'The surprising rankings, explained', meta: CM.why.length + ' questions' },
     { label: 'High yield', href: '#/hy', icon: 'star', d: 'Must-know facts, with a hide-and-recall switch', meta: 'All sections' },
     { label: 'Glossary', href: '#/glossary', icon: 'book', d: 'Terms as this guideline uses them', meta: Object.keys(GLOSS).length + ' terms' },
-    { label: 'Bookmarks', href: '#/bookmarks', icon: 'ribbon', d: 'Parts of the guideline you saved', meta: function () { return Object.keys(store.get('marks', {}) || {}).length + ' saved'; } }
+    { label: 'Bookmarks', href: '#/bookmarks', icon: 'ribbon', d: 'Parts of the guideline you saved', meta: function () { return Object.keys(store.get('marks', {}) || {}).length + ' saved'; } },
+    { label: 'Where the article disagrees', href: '#/clash', icon: 'alert', d: 'Lines and levels that differ within the article', meta: CM.clash.length + ' notes' },
+    { label: 'PDF handouts', href: '#/handouts', icon: 'print', d: 'Tables as an answer key or a blank worksheet', meta: 'A4 or Letter' }
   ];
   var nav = [{ label: 'Read the guideline', href: '#/read', icon: 'book', group: 'Study', tile: false, meta: READY.length + ' sections ready' }];
   PRACTICE.forEach(function (x) { nav.push({ label: x.label, href: x.href, icon: x.icon, group: 'Practice', tile: false }); });
   TOOLS.forEach(function (x) { nav.push({ label: x.label, href: x.href, icon: x.icon, group: 'Reference', tile: false }); });
   S.addNav(nav);
   S.icons({
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', split: '<path d="M12 4v16M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5"/>', page: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/>', hash: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M4 15h16"/>', print: '<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', flag: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>', ribbon: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
     steps: '<path d="M4 20h4v-5h4v-5h4V5h4"/>', alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     cards: '<rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3"/>', check: '<path d="M9 12l2.5 2.5L16 9.5"/><circle cx="12" cy="12" r="9"/>',
@@ -138,7 +145,7 @@ window.SCREENS = function (S) {
     var d = dueCount(), n = Math.min(newLeft(), fresh(CARDS).length);
     return '<a class="resume resume--plain" href="#/cards"><span class="resume__ico">' + icon('cards', '') + '</span><span class="resume__body"><span class="resume__k">Today’s review</span><span class="resume__t">' + (d + n ? d + ' due, ' + n + ' new' : 'All done for today') + '</span></span>' + icon('chevron', 'resume__go') + '</a>' +
       '<h2 class="home2__sub">Practice</h2><div class="hubs hubs--3">' + PRACTICE.slice(0, 4).concat(PRACTICE.slice(6)).map(hub).join('') + '</div>' +
-      '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 4).map(hub).join('') + '</div>' +
+      '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 8).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Guidelines</h2>' + CM.guidelines.map(function (g) { var n = g.sections.filter(function (s) { return s.ready; }).length;
         return g.soon ? '<div class="hub hub--soon hub--row"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">Coming after the bipolar guideline</span></div>' : '<a class="hub hub--row" href="#/read"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">' + n + ' of ' + g.sections.length + ' sections ready</span></a>'; }).join('');
   };
@@ -464,6 +471,8 @@ window.SCREENS = function (S) {
   });
   Object.keys(CM.drugNames).forEach(function (d) { var x = drugRows(d); S.search({ title: CM.drugNames[d], kind: 'Treatment', href: '#/drug/' + d, text: PKEYS.map(function (k) { return x[k].map(function (r) { return r.name + ', ' + PHASES[k].low + ': ' + LINE[r.line]; }).join('. '); }).filter(Boolean).join('. ') + '. ' + (CM.drugPearls[d] || []).map(function (k) { return k[0]; }).join(' ') }); });
   CM.why.forEach(function (w) { S.search({ title: w.t, kind: 'Why this line?', href: '#/why/' + w.id, text: plain(w.a.join(' ')) }); });
-  if (window.LEARN) window.LEARN(S, { $: $, $$: $$, md: md, plain: plain, pg: pg, head: head, page: page, READY: READY, meta: meta, sec: sec, player: player, quizItems: quizItems, trapItem: trapItem, miss: miss, setBest: setBest, hook: HOOK, PHASES: PHASES, PKEYS: PKEYS, LINE: LINE, lineTag: lineTag, lvText: lvText, lvCell: lvCell, solo: solo, drugRows: drugRows });
+  var API = { $: $, $$: $$, md: md, plain: plain, pg: pg, head: head, page: page, READY: READY, meta: meta, sec: sec, player: player, quizItems: quizItems, trapItem: trapItem, miss: miss, setBest: setBest, hook: HOOK, PHASES: PHASES, PKEYS: PKEYS, LINE: LINE, lineTag: lineTag, lvText: lvText, lvCell: lvCell, solo: solo, drugRows: drugRows };
+  if (window.LEARN) window.LEARN(S, API);
+  if (window.EXTRAS) window.EXTRAS(S, API);
   PRACTICE.concat(TOOLS).forEach(function (p) { S.search({ title: p.label, kind: 'Tool', href: p.href, text: p.d }); });
 };

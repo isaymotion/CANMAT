@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.5.0',
+    date: '2026-12-22',
+    title: 'Look-up tools and PDF handouts',
+    items: [
+      { type: 'feature', text: 'Next-step finder: pick the phase and what has been tried, and see the step CANMAT points to, with its page.', href: '#/next' },
+      { type: 'feature', text: 'Same drug, different answer: bipolar I beside bipolar II for depression and maintenance.', href: '#/same' },
+      { type: 'feature', text: 'One-page summaries for a quick look on duty.', href: '#/one' },
+      { type: 'feature', text: 'Numbers to know: 26 targets, time limits and rates, with a drill.', href: '#/numbers' },
+      { type: 'feature', text: 'Where the article disagrees with itself: every conflicting line or level, on one page.', href: '#/clash' },
+      { type: 'feature', text: 'PDF handouts of the tables, as an answer key or a blank worksheet.', href: '#/handouts' }
+    ]
+  },
+  {
     version: '1.4.0',
     date: '2026-12-22',
     title: 'Study tools from Kaplan Study',

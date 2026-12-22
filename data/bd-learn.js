@@ -37,7 +37,7 @@ CM.wrong = {
     q10: ['Adding lamotrigine to lithium beat placebo.', '', 'The guideline gives no warning against this pairing.', 'Psychoeducation is encouraged alongside medication.'],
     q11: ['Switching would lose a drug that still prevents mania.', '', 'An adequate trial at a good level has failed, so waiting adds little.', 'An SSRI alone is not recommended and would remove protection against mania.'],
     q12: ['The guideline does not ask for imaging before diagnosing MDD.', 'Starting an antidepressant alone is risky when bipolar disorder is likely.', '', 'A lithium level monitors treatment; it does not help with diagnosis.'],
-    q13: ['', 'Third line (level 3) for acute bipolar depression.', 'Still experimental in bipolar depression.', 'Two therapies are second line; it is the first line that is empty.'],
+    q13: ['', 'Third line for acute bipolar depression (level 3 in the text, level 2 in Table 10).', 'Still experimental in bipolar depression.', 'Two therapies are second line; it is the first line that is empty.'],
     q14: ['Antidepressants are avoided with mixed features, and SNRIs switch patients more often.', '', 'Not recommended for bipolar depression (level 2 negative).', 'Bupropion is an antidepressant, so mixed features argue against it.'],
     q15: ['Second line, but ranked fourth of five.', 'Second line, but ranked third of five.', 'Second line, but ranked last of five.', '']
   },

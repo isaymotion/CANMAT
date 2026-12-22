@@ -1,0 +1,111 @@
+/* CANMAT Study Companion: look-up tools added in 1.5.0. Same drug, different answer; next-step finder; numbers; one-page summaries; disagreements; PDF handouts.
+   Data: data/bd-extras.js and the treatment tables. js/screens.js calls window.EXTRAS(S, X) once. */
+window.EXTRAS = function (S, X) {
+  'use strict';
+  var CM = window.CM, esc = S.esc, store = S.store, VIEWS = S.VIEWS, AFTER = S.AFTER, TITLES = S.TITLES;
+  var $ = X.$, $$ = X.$$, pg = X.pg, head = X.head, page = X.page, PH = X.PHASES, PK = X.PKEYS, H = X.hook;
+  function rowsOf(k, line) { var t = PH[k].tb; return (t.flat ? t.other : t.rows.concat(t.other)).filter(function (r) { return r.line === line; }); }
+  function tabs(base, list, cur) { return '<div class="filters" role="group" aria-label="Choose">' + list.map(function (t) { return '<a class="filter" href="#/' + base + (t[0] ? '/' + t[0] : '') + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '>' + esc(t[1]) + '</a>'; }).join('') + '</div>'; }
+
+  /* ---------- Same drug, different answer ---------- */
+  TITLES.same = 'Same drug, different answer';
+  var PAIR = { dep: ['dep', 'b2d', 'Depression'], maint: ['maint', 'b2m', 'Maintenance'] };
+  function cell(k, id) {
+    var all = X.drugRows(id)[k], r = X.solo(all, id), out = r ? [r] : []; if (r && r.line === 0) out = out.concat(all.filter(function (y) { return y.adj && y !== r; }).slice(0, 1));
+    if (!r) { var c = all.filter(function (y) { return y.line > 0; })[0]; return c ? '<small>Only as ' + esc(c.name) + '</small><br>' + X.lineTag(c.line) : '<span class="muted">Not listed</span>'; }
+    return out.map(function (y) { return (y.adj ? '<small>Added on</small><br>' : y.form ? '<small>Injection</small><br>' : out.length > 1 ? '<small>Alone</small><br>' : '') + X.lineTag(y.line); }).join('<br>');
+  }
+  VIEWS.same = function (k) {
+    k = PAIR[k] ? k : 'dep'; var P = PAIR[k];
+    var ids = Object.keys(CM.drugNames).filter(function (id) { var r = X.drugRows(id); return r[P[0]].concat(r[P[1]]).some(function (y) { return y.line > 0; }); });
+    return page(head('Same drug, different answer', 'Bipolar I beside bipolar II. MDD joins when its guideline is added.') + tabs('same', [['dep', 'Depression'], ['maint', 'Maintenance']], k) +
+      '<h2>Learn these first</h2><ul class="cmp">' + CM.contrast[k].map(function (c) { return '<li><h3>' + esc(c[0]) + '</h3><dl><div><dt>Bipolar I</dt><dd>' + esc(c[1]) + '</dd></div><div><dt>Bipolar II</dt><dd>' + esc(c[2]) + '</dd></div></dl><p>' + pg(c[3]) + (c[4] ? ' <a href="#/why/' + c[4] + '">Why?</a>' : '') + '</p></li>'; }).join('') + '</ul>' +
+      '<h2>Every recommended treatment</h2><div class="table-wrap"><table class="ag"><thead><tr><th scope="col">Treatment</th><th scope="col">Bipolar I</th><th scope="col">Bipolar II</th></tr></thead><tbody>' + ids.map(function (id) { return '<tr><th scope="row"><a href="#/drug/' + id + '">' + esc(CM.drugNames[id]) + '</a></th><td>' + cell(P[0], id) + '</td><td>' + cell(P[1], id) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="srcnote">“Not listed” means the article does not give the treatment a line for that phase. ' + pg(PH[P[0]].pg + ', ' + PH[P[1]].pg) + '</p>', 'narrow');
+  };
+
+  /* ---------- Next-step finder ---------- */
+  TITLES.next = 'Next-step finder';
+  var NEXT = [['mania', 'Acute mania'], ['dep', 'Bipolar I depression'], ['maint', 'Bipolar I maintenance'], ['hypo', 'Hypomania'], ['b2d', 'Bipolar II depression'], ['b2m', 'Bipolar II maintenance']], tried = {};
+  VIEWS.next = function (k, o) {
+    k = CM.next[k] ? k : 'mania'; var N = CM.next[k], x = N.opts.filter(function (y) { return y.id === o; })[0], T = tried[k] = tried[k] || {}, out = '';
+    if (x) {
+      var rs = x.l ? rowsOf(k, x.l) : [], flat = k !== 'hypo' && (PH[k].tb.flat || x.l === 3), grp = {};
+      if (rs.length && !flat && k === 'mania' && x.l === 1) rs.forEach(function (r) { (grp[r.grp] = grp[r.grp] || []).push(r); }); else if (rs.length) grp.all = rs;
+      out = '<div class="card nx" id="nxr" tabindex="-1"><p class="nx__k">Where CANMAT points</p><h2>' + esc(x.step) + '</h2>' + (x.first ? '<p><b>First:</b> ' + esc(x.first) + '</p>' : '') + '<ul>' + x.say.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' + (x.ol ? '<ol>' + x.ol.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '') + pg(x.p) + '</div>' +
+        Object.keys(grp).map(function (g) { return '<h2>' + (g === 'mono' ? 'First line, alone' : g === 'combo' ? 'First line, in combination' : { 1: 'First line', 2: 'Second line', 3: 'Third line' }[x.l]) + '</h2>' + (g === 'combo' ? '' : '<p class="muted">Tick what the patient has already tried.' + (flat ? ' These are not ranked.' : ' These are in CANMAT’s order.') + '</p>') + '<ol class="tr' + (flat ? ' tr--flat' : '') + '">' + grp[g].map(function (r) { return '<li' + (T[r.id] ? ' class="is-tried"' : '') + '><label><input type="checkbox" data-tr="' + r.id + '"' + (T[r.id] ? ' checked' : '') + '><span>' + esc(r.name) + '</span></label>' + (r.d.length ? '<a href="#/drug/' + r.d[0] + '" aria-label="Open ' + esc(CM.drugNames[r.d[0]]) + '">Open</a>' : '') + '</li>'; }).join('') + '</ol>'; }).join('') +
+        '<p class="srcnote">For study and discussion with your senior, not a treatment order. It does not check doses, interactions, pregnancy or medical conditions.</p>' + (k === 'hypo' ? '' : '<p><a class="btn" href="#/fit' + PH[k].path + '">Match to the patient</a> <a class="btn" href="#/map' + PH[k].path + '">Evidence map</a></p>');
+    }
+    return page(head('Next-step finder', 'Pick the phase and what has happened so far. You get the step the guideline points to, with its page.') + tabs('next', NEXT, k) + '<h2>What has happened so far?</h2><div class="lst nxq">' + N.opts.map(function (y) { return '<a class="li" href="#/next/' + k + '/' + y.id + '"' + (x === y ? ' aria-current="true"' : '') + '><span class="li__b"><strong>' + esc(y.t) + '</strong></span></a>'; }).join('') + '</div>' + out, 'narrow');
+  };
+  AFTER.next = function (k, o) {
+    k = CM.next[k] ? k : 'mania';
+    $$('[data-tr]').forEach(function (c) { c.addEventListener('change', function () { if (c.checked) tried[k][c.getAttribute('data-tr')] = 1; else delete tried[k][c.getAttribute('data-tr')]; c.closest('li').classList.toggle('is-tried', c.checked); }); });
+    var r = $('#nxr'); if (r && o) window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { window.scrollTo({ top: r.getBoundingClientRect().top + window.scrollY - S.headerH() - 16 }); }); });
+  };
+
+  /* ---------- Numbers ---------- */
+  TITLES.numbers = 'Numbers to know';
+  VIEWS.numbers = function (m) {
+    if (m === 'drill') return page(S.crumb('#/numbers', 'Numbers to know') + head('Numbers drill', CM.numbers.length + ' numbers, mixed.') + '<div id="pl"></div>', 'narrow');
+    var g = []; CM.numbers.forEach(function (n) { if (g.indexOf(n[0]) < 0) g.push(n[0]); });
+    return page(head('Numbers to know', 'Targets, time limits and rates from the bipolar guideline.') + '<p><a class="btn btn--solid" href="#/numbers/drill">Drill them</a></p><label class="sw"><input type="checkbox" id="nh"><span>Hide the numbers, then tap to check</span></label><div id="nl">' + g.map(function (k) { return '<h2>' + esc(k) + '</h2><dl class="nums">' + CM.numbers.filter(function (n) { return n[0] === k; }).map(function (n) { return '<div><dt>' + esc(n[1]) + ' ' + pg(n[3]) + '</dt><dd><button type="button" class="num" tabindex="-1">' + esc(n[2]) + '</button></dd></div>'; }).join('') + '</dl>'; }).join('') + '</div>', 'narrow');
+  };
+  AFTER.numbers = function (m) {
+    if (m === 'drill') { (function go() { X.player($('#pl'), S.shuffle(CM.numbers).map(function (n) { return { q: esc(n[1]), p: n[3], c: S.shuffle([{ t: esc(n[2]), ok: true }].concat(n[4].map(function (w) { return { t: esc(w), ok: false }; }))) }; }), { again: go, exit: '<a class="btn" href="#/numbers">See the list</a>', done: function (a, n) { X.setBest('numbers', a, n); } }); })(); return; }
+    $('#nh').addEventListener('change', function () { var on = this.checked; $('#nl').classList.toggle('is-hidden', on); $$('.num').forEach(function (b) { b.classList.remove('is-shown'); b.tabIndex = on ? 0 : -1; if (on) b.setAttribute('aria-label', 'Hidden number, tap to show'); else b.removeAttribute('aria-label'); }); });
+    $('#nl').addEventListener('click', function (e) { var b = e.target.closest('.num'); if (b) { b.classList.add('is-shown'); b.removeAttribute('aria-label'); } });
+  };
+
+  /* ---------- One-page summaries ---------- */
+  TITLES.one = 'One-page summaries';
+  VIEWS.one = function (k) {
+    k = PH[k] ? k : 'mania'; var t = PH[k].tb;
+    function list(rs, ranked) { return '<' + (ranked ? 'ol' : 'ul') + '>' + rs.map(function (r) { return '<li>' + esc(r.name) + '</li>'; }).join('') + '</' + (ranked ? 'ol' : 'ul') + '>'; }
+    var one = rowsOf(k, 1), no = rowsOf(k, 0);
+    return page(head('One-page summaries', 'The line-up and the watch-outs, for a quick look on duty.') + tabs('one', PK.map(function (y) { return [y, PH[y].tab]; }), k) + '<div class="one card"><h2>' + esc(t.title) + '</h2>' +
+      (k === 'mania' ? '<div class="one__c"><div><h3>First line, alone</h3>' + list(one.filter(function (r) { return r.grp === 'mono'; }), 1) + '</div><div><h3>First line, combined</h3>' + list(one.filter(function (r) { return r.grp === 'combo'; }), 1) + '</div></div>' : '<h3>First line</h3>' + list(one, !t.flat)) +
+      '<h3>Second line</h3>' + list(rowsOf(k, 2).filter(function (r) { return !r.nd || r.line === 2; }), !t.flat) + (no.length ? '<h3>Not recommended</h3><p>' + no.map(function (r) { return esc(r.name); }).join(', ') + '.</p>' : '') +
+      '<h3>Watch out</h3><ul class="one__w">' + CM.watch[k].map(function (w) { return '<li>' + esc(w[0]) + ' ' + pg(w[1]) + '</li>'; }).join('') + '</ul>' +
+      (k === 'mania' ? '<h3>Agitation, first line</h3><p>' + CM.tables.agitation.rows.filter(function (r) { return r.line === 1; }).map(function (r) { return esc(r.name); }).join(', ') + '. ' + pg('109–110') + '</p>' : '') + '<p class="srcnote">' + (t.flat ? 'Not ranked within a line.' : 'Numbered lists are in CANMAT’s order.') + ' ' + esc(t.src) + '. Li/DVP: lithium or divalproex.</p></div><p><a class="btn" href="#/next/' + k + '">Next-step finder</a> <a class="btn" href="#/handouts">PDF handouts</a></p>', 'narrow');
+  };
+
+  /* ---------- Where the article disagrees with itself ---------- */
+  TITLES.clash = 'Where the article disagrees';
+  VIEWS.clash = function () {
+    var ss = []; CM.clash.forEach(function (c) { if (ss.indexOf(c[0]) < 0) ss.push(c[0]); });
+    return page(head('Where the article disagrees with itself', 'If an exam or a consultant quotes a different line or level, check here first.') + ss.map(function (s) { return '<h2>' + esc(X.meta('bd', s).title) + '</h2>' + CM.clash.filter(function (c) { return c[0] === s; }).map(function (c) { return '<div class="cl"><h3>' + esc(c[1]) + '</h3><ul><li>' + esc(c[2]) + '</li><li>' + esc(c[3]) + '</li></ul><p><b>This app:</b> ' + esc(c[4]) + '</p></div>'; }).join(''); }).join(''), 'narrow');
+  };
+
+  /* ---------- PDF handouts ---------- */
+  var CONW = ['-', '+', '++', '+++'];
+  function lv(v) { return v == null ? 'n.d.' : v < 0 ? 'Level ' + (-v) + ' neg.' : 'Level ' + v; }
+  function mapSheet(k) {
+    var t = PH[k].tb, base = { title: t.title + (t.flat ? '' : ': ranked treatments'), summary: t.src + '. Yatham et al., Bipolar Disorders 2018;20:97-170.', first: 'Treatment', keys: CM.watch[k].map(function (w) { return w[0] + ' (p. ' + w[1] + ')'; }) };
+    if (t.flat) { base.items = ['Line', 'Level of evidence', 'Note']; base.rows = t.other.filter(function (r) { return r.line >= 0; }).map(function (r) { return [r.name, X.LINE[r.line], lv(r.lv), r.nt || '']; }); base.readMore = 'Treatments are not ranked within a line.'; }
+    else { base.items = ['Line'].concat(t.cols.map(function (c) { return c.t.replace('maintenance', 'long term'); })); var n = {}; base.rows = t.rows.map(function (r) { n[r.grp] = (n[r.grp] || 0) + 1; return [n[r.grp] + '. ' + r.name, (r.line === 1 ? '1st' : '2nd') + (r.grp === 'mono' ? ', alone' : r.grp === 'combo' ? ', combined' : '')].concat(r.v.map(function (v, i) { return t.cols[i].kind === 'ev' ? lv(v) : CONW[v]; })); });
+      base.readMore = 'n.d. = no data; neg. = negative evidence. Safety, tolerability and switch: - limited, + minor, ++ moderate, +++ significant impact. Li/DVP = lithium or divalproex. The numbers restart for each list.'; }
+    return base;
+  }
+  var SHEETS = PK.map(function (k) { return { id: k, t: PH[k].tb.title, make: function () { return mapSheet(k); } }; }).concat([
+    { id: 'same', t: 'Bipolar I beside bipolar II', make: function () { return { title: 'Same drug, different answer', summary: 'Bipolar I beside bipolar II.', first: 'Treatment', items: ['Phase', 'Bipolar I', 'Bipolar II', 'Pages'], rows: ['dep', 'maint'].reduce(function (a, k) { return a.concat(CM.contrast[k].map(function (c) { return [c[0], PAIR[k][2], c[1], c[2], c[3]]; })); }, []) }; } },
+    { id: 'numbers', t: 'Numbers to know', make: function () { return { title: 'Numbers to know', summary: 'Targets, time limits and rates.', first: 'Question', items: ['Topic', 'Answer', 'Page'], rows: CM.numbers.map(function (n) { return [n[1], n[0], n[2], n[3]]; }) }; } }
+  ]);
+  TITLES.handouts = 'PDF handouts';
+  VIEWS.handouts = function () {
+    return page(head('PDF handouts', 'For teaching and review. The worksheet keeps the first column and headings and leaves the rest blank.') + '<p class="exset"><label>Paper <select id="hp"><option value="a4"' + (store.get('paper', 'a4') === 'a4' ? ' selected' : '') + '>A4</option><option value="letter"' + (store.get('paper', 'a4') === 'letter' ? ' selected' : '') + '>Letter</option></select></label></p><div class="lst">' + SHEETS.concat([{ id: 'all', t: 'All of them in one file' }]).map(function (s) { return '<div class="li hd"><span class="li__b"><strong>' + esc(s.t) + '</strong></span><span class="hd__b"><button type="button" class="btn" data-pdf="' + s.id + '">Answer key</button> <button type="button" class="btn" data-pdf="' + s.id + '" data-blank>Worksheet</button></span></div>'; }).join('') + '</div><p id="hs" role="status"></p><p class="srcnote">Paraphrased from the 2018 guideline for study. The article’s licence (CC BY-NC-ND) restricts sharing adapted versions, so check with the publisher before you distribute these.</p>', 'narrow');
+  };
+  AFTER.handouts = function () {
+    $('#hp').addEventListener('change', function () { store.set('paper', this.value); });
+    $$('[data-pdf]').forEach(function (b) { b.addEventListener('click', function () {
+      var id = b.getAttribute('data-pdf'), blank = b.hasAttribute('data-blank'), list = SHEETS.filter(function (s) { return id === 'all' || s.id === id; }), name = 'CANMAT_bipolar_' + id + (blank ? '_worksheet' : '_answer_key') + '.pdf';
+      var blob = window.KS.lookalikePdf({ paper: $('#hp').value, blank: blank, kicker: 'CANMAT/ISBD BIPOLAR 2018', keysTitle: 'Watch out', moreLabel: 'Key: ', intro: blank ? 'Worksheet: fill in each table from memory, then check against the answer key.' : 'Answer key: treatment tables, contrasts and numbers from the bipolar guideline.', title: id === 'all' ? 'CANMAT bipolar handouts' : 'CANMAT: ' + list[0].t, items: list.map(function (s) { return s.make(); }), attribution: window.APP_META.attribution });
+      if (!blob) return; H.lastPdf = blob; var f = null; try { f = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
+      if (f && navigator.canShare && navigator.canShare({ files: [f] }) && window.matchMedia('(pointer:coarse)').matches) navigator.share({ files: [f] }).catch(function () {});
+      else { var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 4000); }
+      $('#hs').textContent = name + ' is ready.'; }); });
+  };
+
+  /* ---------- Search ---------- */
+  CM.numbers.forEach(function (n) { S.search({ title: n[1], kind: 'Number', href: '#/numbers', text: n[2] }); });
+  CM.clash.forEach(function (c) { S.search({ title: c[1], kind: 'Source note', href: '#/clash', text: c[2] + ' ' + c[3] }); });
+};
