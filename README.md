@@ -45,9 +45,11 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 7. Other populations | Ready (2.2.0) |
 | | 8. What we do not know yet | Ready (2.2.0) |
 
-Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) comes from the Philippine National Formulary list of 2 Nov 2022, partly through the PsychDrugs app. The DOH's live list (pnf.doh.gov.ph) has not been checked.
+Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) comes from the Philippine National Formulary list of 2 Nov 2022, partly through the PsychDrugs app. All forms and strengths were checked again on 22 Dec 2026 against the same 2022 list. The DOH's live list (pnf.doh.gov.ph) has not been checked.
 
-The perinatal and OCD content was built from the early PDFs. On 22 Dec 2026 the final articles (repository copies at UVic and Hertfordshire) were compared with them: lines of treatment and doses in the tables, recommendation boxes, and a sample of 145 phrases, most with figures. No difference was found. It was not a word-by-word comparison, and evidence symbols were not compared.
+The perinatal and OCD content was built from the early PDFs. On 22 Dec 2026 the final articles (repository copies at UVic and Hertfordshire) were compared with them: lines of treatment and doses in the tables, recommendation boxes, and a sample of 145 phrases, most with figures. No difference was found. It was not a word-by-word comparison.
+
+For 2.5.0 (22 Dec 2026) the evidence symbols were decoded from the early PDFs and compared with the app: every level in the perinatal and OCD tables matched, and all 232 app statements that mention a level were checked against the text. Table 7a was checked again separately. The symbols in the final, paginated articles have still not been compared.
 
 ## Features
 

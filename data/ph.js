@@ -37,7 +37,9 @@ CM.ph = {
     dcs: { f: 'Cycloserine 250 mg capsule', part: 'This is the tuberculosis medicine, the same compound as D-cycloserine.' },
     levothyroxine: { f: '50, 100 and 150 mcg tablet' },
     nac: { f: 'Acetylcysteine 600 mg effervescent tablet; 100 and 200 mg sachet; granules for suspension' },
-    hydroxyzine: { f: '25 mg tablet; 2 mg/mL syrup' }
+    hydroxyzine: { f: '25 mg tablet; 2 mg/mL syrup' },
+    tamoxifen: { f: '10 and 20 mg tablet', part: 'Listed as a cancer medicine, not for mania.' },
+    selegiline: { f: 'Oral only: 5 mg tablet', part: 'The skin patch, the form rated for depression, is not listed.', no: true }
   },
   /* No tag is shown for these: not medicines. */
   unchecked: ['tdcs', 'vns']

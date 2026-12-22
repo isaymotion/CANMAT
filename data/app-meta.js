@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'CANMAT Study Companion',
   short: 'CANMAT',
   tagline: 'Mood, perinatal and OCD guidelines, step by step',
-  version: '2.4.0',
+  version: '2.5.0',
   repo: 'canmat',
   attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };

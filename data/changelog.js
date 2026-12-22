@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.5.0',
+    date: '2026-12-22',
+    title: 'Evidence levels checked, and corrections',
+    items: [
+      { type: 'correction', text: 'tDCS in OCD that is not resistant: “not recommended” applies only to tDCS added to other treatment. For tDCS alone, the article makes no recommendation.', href: '#/read/ocd/o5/e5tdcs' },
+      { type: 'correction', text: 'Thoughts of harming the baby in OCD: the app now says to rule out psychosis, intent and impulsive risk first, as the article does.', href: '#/read/ocd/o7/e7preg' },
+      { type: 'correction', text: 'Tamoxifen is in the Philippine National Formulary (10 and 20 mg tablets, as a cancer medicine). The app said it was not found.', href: '#/drug/tamoxifen' },
+      { type: 'content', text: 'OCD in pregnancy: a table of safety points to discuss, for SSRIs, citalopram, lamotrigine, antipsychotics and breastfeeding.', href: '#/read/ocd/o7/e7preg' },
+      { type: 'content', text: 'Four more places where the OCD article disagrees with itself: glycine, inositol, paliperidone, and a note under Table 7a.', href: '#/clash/ocd' },
+      { type: 'update', text: 'Every evidence symbol in the perinatal and OCD tables was compared with the app. All levels matched.', href: '#/map/operi' }
+    ]
+  },
+  {
     version: '2.4.0',
     date: '2026-12-22',
     title: 'OCD in pregnancy: the full table',

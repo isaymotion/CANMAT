@@ -77,7 +77,7 @@ CM.section({ g: 'ocd', id: 'o5',
     { ul: ['**Deep TMS:** high frequency over the anterior cingulate and medial prefrontal cortex.', '**No recommendation:** left DLPFC, orbitofrontal cortex, and rTMS without other treatment.', '**Theta burst:** three protocols are third line. None is clearly best.'] },
     { p: 'Side effects are mostly headache and scalp pain. Seizures occur in under 1%. Risk factors include epilepsy, brain injury, alcohol, sleep loss and bupropion.' } ] },
   { id: 'e5tdcs', t: 'tDCS and ECT', p: '442, 444–445', b: [
-    { p: '**tDCS** is third line as an add-on in resistant OCD. Without resistance it is **not recommended** (level 2 negative).' },
+    { p: '**tDCS** is third line as an add-on in resistant OCD. Without resistance, adding it is **not recommended** (level 2, negative), and there is **no recommendation** for tDCS alone (level 3, negative).' },
     { p: '**ECT** is not a routine treatment for OCD. Consider it for what comes with OCD: psychotic mood disorder, suicidality or catatonia.' } ] },
   { id: 'e5dbs', t: 'Deep brain stimulation and neurosurgery', p: '442–445', b: [
     { p: 'These are last resorts: refractory, extremely severe OCD for **more than 5 years**, after adequate medication, an add-on trial and CBT.' },
@@ -97,7 +97,7 @@ CM.section({ g: 'ocd', id: 'o5',
   ['wh', 'When should TMS be considered in OCD?', 'After an SSRI and CBT have failed, before OCD becomes very resistant.', '442'],
   ['dt', 'Deep TMS in OCD: line and target?', 'Second line. High frequency at the anterior cingulate and medial prefrontal cortex.', '424, 442'],
   ['sz', 'Seizure risk with TMS?', 'Under 1%.', '440'],
-  ['td', 'tDCS in OCD?', 'Third line as an add-on in resistant OCD. Not recommended otherwise.', '442, 444'],
+  ['td', 'tDCS in OCD?', 'Third line as an add-on in resistant OCD. Without resistance: not recommended as an add-on, and no recommendation for tDCS alone.', '442, 444'],
   ['ec', 'When do you consider ECT in someone with OCD?', 'For comorbid psychotic mood disorder, suicidality or catatonia.', '445'],
   ['cr', 'Who can be considered for DBS or neurosurgery?', 'Refractory, extremely severe OCD for more than 5 years, after adequate medication, add-ons and CBT.', '442–443'],
   ['dv', 'Main advantage of DBS over ablative surgery?', 'It can be adjusted, switched off and tested against sham.', '444'],
@@ -183,8 +183,10 @@ CM.section({ g: 'ocd', id: 'o6',
 CM.section({ g: 'ocd', id: 'o7',
  read: [
   { id: 'e7preg', t: 'Pregnancy and breastfeeding', p: '451, 456–457', link: ['#/map/operi', 'Open the table'], b: [
-    { p: 'OCD is more common in the **third trimester and after birth**. Typical fears are contamination, and harming the baby by accident or on purpose. Do not mistake these unwanted thoughts for psychosis or intent: that mistake can lead to a child being taken away for no reason.' },
-    { ul: ['**First line:** CBT/ERP, or **sertraline, escitalopram, citalopram or fluvoxamine**.', '**Second line:** fluoxetine, clomipramine. **Third line:** paroxetine, venlafaxine.', '**Before a second drug:** raise the dose, or add psychotherapy (level 4).', '**Add-ons to an SSRI:** risperidone is second line. Aripiprazole, haloperidol, lamotrigine and pregabalin are third line. No recommendation for quetiapine or olanzapine. Paliperidone is not recommended.', '**After birth:** time-intensive CBT helps (level 3), because weekly visits are hard with a newborn.'] },
+    { p: 'OCD is more common in the **third trimester and after birth**. Typical fears are contamination, and harming the baby by accident or on purpose.' },
+    { warn: '**Assess before you reassure.** Rule out psychosis, a real intent to harm, a reason she gives for harming the baby, and a high risk of impulsive harm. Unwanted thoughts also occur in depression and anxiety. Mistaking OCD for psychosis has a cost too: a child may be taken away for no reason.' },
+    { ul: ['**First line:** CBT/ERP, or **sertraline, escitalopram, citalopram or fluvoxamine**.', '**Second line:** fluoxetine, clomipramine. **Third line:** paroxetine, venlafaxine.', '**Before a second drug:** raise the dose, or add psychotherapy (level 4).', '**Add-ons to an SSRI:** risperidone is second line. Aripiprazole, haloperidol, lamotrigine and pregabalin are third line. No recommendation for quetiapine or olanzapine. Paliperidone is not recommended.', '**After birth:** time-intensive CBT helps (level 3), because weekly visits are hard with a newborn. An SSRI may come first if she is too unwell to do ERP.', '**Evidence is thin:** no medication trial in postpartum OCD alone, only case series and open studies (level 4). Otherwise follow the general adult advice.'] },
+    { table: { stack: 1, cap: 'Safety points to discuss (pp. 451, 456–457)', head: ['Medication', 'What the article says'], rows: [ ['**SSRIs and SNRIs**', 'Perhaps slightly more heart malformations after first-trimester use. PPHN: about 2 in 1000 babies, perhaps 3 in 1000 after third-trimester use. Poor neonatal adaptation: up to 30%, usually gone in 2 to 3 days'], ['**Citalopram**', 'QT: above 20 mg, regular ECGs. Take care in pregnancy and breastfeeding'], ['**Lamotrigine**', 'Clearance can rise from week 5, by more than 200%, so levels fall'], ['**Any antiepileptic**', 'Folic acid, at least 0.4 mg a day'], ['**Antipsychotics**', 'Gestational diabetes and large babies, more with olanzapine than quetiapine. Risperidone: slightly more heart defects in some analyses'], ['**Breastfeeding**', 'SSRIs are generally low risk. Least in milk: sertraline, fluvoxamine, paroxetine. The lines are the same as in pregnancy'] ] } },
     { note: 'The antidepressant lines agree with the 2024 perinatal guideline, which does not rank add-ons for OCD. The add-on lines rest mostly on studies of resistant OCD outside this period.' } ] },
   { id: 'e7old', t: 'Older adults', p: '457–460', link: ['#/map/oold', 'Open the table'], b: [
     { warn: 'New OCD around **50 or later** is unusual. Look for a brain cause: examination and **imaging**.' },
@@ -196,7 +198,7 @@ CM.section({ g: 'ocd', id: 'o7',
     { note: 'Table 7b lists CBT as second line. The box under it calls function-based CBT the first-line psychological treatment.' } ] }
  ],
  hy: [
-  ['Unwanted thoughts of harming the baby are typical of **perinatal OCD**, not of psychosis.', '456'],
+  ['Unwanted, distressing thoughts of harming the baby are common in **perinatal OCD**. Still **rule out** psychosis, intent and impulsive risk.', '456'],
   ['Pregnancy and breastfeeding: **sertraline, escitalopram, citalopram or fluvoxamine**, or CBT/ERP.', '456'],
   ['New OCD at **50 or later**: look for a **brain** cause.', '457–458'],
   ['Older adults: start at **25 to 50%** of the usual dose, and avoid paroxetine first.', '458–460'],
@@ -221,7 +223,7 @@ CM.section({ g: 'ocd', id: 'o7',
   { id: 'q1', q: 'Mr. Cruz, 68, starts checking the stove 50 times a day. He has no past psychiatric illness. What comes first?', c: ['Reassure him: OCD is common at this age', 'Neurological examination and brain imaging', 'Clomipramine 250 mg', 'Deep brain stimulation'], a: 1, why: 'New OCD after about 50 is unusual and may signal a vascular, infectious or degenerative brain disease.', w: ['It is rare at this age.', '', 'Second line, and unsafe at this dose here.', 'This is a last resort.'], p: '457–458' },
   { id: 'q2', q: 'Which SSRI should not be the first choice for OCD in an older adult?', c: ['Sertraline', 'Paroxetine', 'Escitalopram', 'Fluvoxamine'], a: 1, why: 'Paroxetine is anticholinergic and second line at this age.', w: ['First line.', '', 'First line, with a QT limit.', 'First line.'], p: '458–460' },
   { id: 'q3', q: 'A boy with autism lines up his toys for hours and is content. He gets upset only if interrupted. What does this suggest?', c: ['OCD', 'Repetitive behaviour of autism', 'Mania', 'Psychosis'], a: 1, why: 'There is no feared outcome or relief from distress, so this fits autism.', w: ['There is no obsession to answer.', '', 'There is no mood change.', 'There are no psychotic symptoms.'], p: '412, 460' },
-  { id: 'q4', q: 'A mother with a 4-week-old baby and OCD cannot come weekly. Which format has support?', c: ['Time-intensive CBT', 'No therapy until the baby is 1', 'Progressive muscle relaxation', 'Stress management'], a: 0, why: 'Time-intensive CBT reduced symptoms after birth (level 3).', w: ['', 'Do not delay treatment.', 'Not recommended for OCD.', 'Not recommended for OCD.'], p: '419, 457' }
+  { id: 'q4', q: 'A mother with a 4-week-old baby and OCD cannot come weekly. Which format has support?', c: ['Time-intensive CBT', 'No therapy until the baby is 1', 'Progressive muscle relaxation', 'Stress management'], a: 0, why: 'Time-intensive CBT reduced symptoms after birth (level 3).', w: ['', 'Do not delay treatment.', 'Not recommended for OCD.', 'Not recommended for OCD.'], p: '457' }
  ],
  glossary: []
 });

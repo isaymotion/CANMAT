@@ -103,7 +103,7 @@
     { id: 'na', t: 'Low sodium or kidney disease', caut: ['o-l-ser', 'o-l-esc', 'o-l-cit', 'o-l-flx', 'o-l-flv', 'o-l-par'], say: 'Check sodium, above all after a dose change.', p: '458' },
     { id: 'new', t: 'OCD began at about 50 or later', say: 'Look for a brain cause: neurological examination and imaging.', p: '457–458' },
     { id: 'cva', t: 'Past stroke', caut: ['o-l-ari', 'o-l-ola'], say: 'Antipsychotics raise the risk of stroke. Use the lowest dose.', p: '459' } ];
-  CM.fitOperi = [ { id: 'more', t: 'An SSRI is not enough', fav: ['o-p-ris', 'o-p-cmi'], say: 'First raise the dose or add psychotherapy. If you must add a drug, the article names clomipramine or risperidone.', p: '457' }, { id: 'qt', t: 'Heart disease or long QTc', caut: ['o-p-cit', 'o-p-esc', 'o-p-cmi'], say: 'Monitor QTc, or choose sertraline or fluvoxamine.', p: '416, 418, 451' }, { id: 'again', t: 'May become pregnant again', caut: ['o-p-par'], say: 'Paroxetine is third line: perhaps more heart malformations. Think about the next pregnancy too.', p: '456–457' } ];
+  CM.fitOperi = [ { id: 'more', t: 'An SSRI is not enough', fav: ['o-p-ris', 'o-p-cmi'], say: 'First raise the dose or add psychotherapy. If you must add a drug, the article names clomipramine or risperidone.', p: '457' }, { id: 'qt', t: 'Heart disease or long QTc', caut: ['o-p-cit', 'o-p-esc', 'o-p-cmi'], say: 'Check the ECG and QTc, above all with citalopram over 20 mg. Another first-line SSRI avoids this warning.', p: '416, 418, 451' }, { id: 'again', t: 'May become pregnant again', caut: ['o-p-par'], say: 'Paroxetine is third line: perhaps more heart malformations. Think about the next pregnancy too.', p: '456–457' } ];
   CM.fitOasd = [ { id: 'act', t: 'Became restless on an SSRI', caut: ['o-a-flx', 'o-a-flv'], say: 'Activation is common in autism. Start low and go slow.', p: '461' }, { id: 'rrb', t: 'Restricted, repetitive behaviour stands out', fav: ['o-a-flv', 'o-a-ris'], say: 'Fluvoxamine is first line, although children may get more agitated. Risperidone is an add-on.', p: '452, 461' }, { id: 'talk', t: 'Finds it hard to describe thoughts', fav: ['o-a-cbt'], say: 'Adapt CBT: more sessions, less cognitive work, and help from caregivers.', p: '452, 460' } ];
 
   /* ---------- Next-step finder ---------- */
@@ -131,7 +131,7 @@
   CM.watch.oneu = [['Non-invasive options first.', '445'], ['TMS: ask about epilepsy, brain injury, alcohol, sleep loss and bupropion.', '440'], ['DBS: watch for hypomania.', '443–444'], ['Surgery only after more than 5 years of refractory OCD.', '442–443']];
   CM.watch.okid = [['Paroxetine is second line in children.', '454'], ['Warn about restlessness and suicidal thoughts.', '451–452'], ['Raise the dose every 3 weeks. Judge at 12 weeks.', '454'], ['Antipsychotic add-on: start at a very low dose, check metabolism.', '455'], ['Sudden onset: think of PANS.', '446']];
   CM.watch.oold = [['New at about 50 or later: brain imaging.', '457'], ['Start at 25 to 50% of the usual starting dose.', '458, 460'], ['Sodium, ECG, kidney function.', '458, 460'], ['Ask about eating, drinking and skin damage.', '457']];
-  CM.watch.operi = [['Raise the dose or add psychotherapy before a second drug.', '456–457'], ['Citalopram and escitalopram: QT caution.', '418, 451'], ['Paroxetine is third line.', '451, 456'], ['Unwanted thoughts of harming the baby are not psychosis.', '456']];
+  CM.watch.operi = [['Raise the dose or add psychotherapy before a second drug.', '456–457'], ['Citalopram and escitalopram: QT caution.', '418, 451'], ['Paroxetine is third line.', '451, 456'], ['Thoughts of harming the baby: rule out psychosis, intent and impulsive risk before you call it OCD.', '456']];
   CM.watch.oasd = [['Start low, go slow.', '452'], ['Watch for activation on an SSRI.', '461'], ['Adapt CBT, and involve caregivers.', '452, 460']];
 
   /* ---------- Cases (invented) ---------- */
@@ -190,7 +190,7 @@
     ['oc-kabx', 'Every child with PANDAS needs long-term antibiotics.', false, 'Only an active infection needs antibiotics.', '452–453', 'o6'],
     ['oc-kany', 'Children with OCD can always explain what they fear.', false, 'Young children may show compulsions only.', '445', 'o6'],
     ['oc-late', 'New OCD at 60 needs brain imaging.', true, 'Onset at about 50 or later is unusual, and may have an organic cause.', '457', 'o7'],
-    ['oc-bab', 'A mother with OCD who fears harming her baby should be treated as psychotic.', false, 'Unwanted thoughts are typical of perinatal OCD.', '456', 'o7'],
+    ['oc-bab', 'A mother with OCD who fears harming her baby should be treated as psychotic.', false, 'Unwanted, distressing thoughts are common in perinatal OCD. First rule out psychosis, intent to harm and impulsive risk.', '456', 'o7'],
     ['oc-pris', 'In perinatal OCD, risperidone is a second-line add-on, but aripiprazole is third line.', true, 'Outside the perinatal period both are first-line add-ons in resistant OCD. Aripiprazole has not been studied in perinatal OCD.', '422, 451', 'o7'],
     ['oc-asd', 'Lining up toys happily is a compulsion.', false, 'In autism such behaviour is comforting and has no feared outcome.', '412, 460', 'o7']
   ]);
@@ -232,15 +232,19 @@
     ['o3', 'Line of venlafaxine', 'Text p. 416: second line', 'Table 3c (p. 418): third line', 'Shows third line. The drill accepts both.'],
     ['o3', 'CBT/ERP added to an SSRI', 'Table 3h (p. 419): second line, level 2', 'Table 4a (p. 423): first line, level 1, in resistant OCD', 'Shows each in its own table. The difference is how much treatment has already failed.'],
     ['o3', 'OCD-specific yoga', 'Text p. 433: level 3', 'Table 3i (p. 420): level 4', 'Shows the table. The drill accepts both.'],
+    ['o3', 'Level of evidence for added glycine', 'Text p. 432 and Table 3i (p. 420): level 4, negative', 'Box p. 433: “Level 4, negative” in words, but the symbol beside it is the one for level 3, negative', 'Shows level 4, negative. No recommendation either way.'],
     ['o4', 'How many failed trials make OCD resistant', 'Text p. 433: 1 or 2 failed SSRI trials', 'Text p. 438: at least 2', 'Teaches 1 or 2, and says that definitions differ.'],
     ['o4', 'N-acetylcysteine and others across tables', 'Table 3b (p. 417): considered for hair pulling and skin picking', 'Table 4a (p. 422): no recommendation in resistant OCD', 'Both are right. They are different disorders.'],
+    ['o4', 'Level of evidence for added inositol', 'Text p. 437: level 4, negative', 'Table 4a (p. 422): level 3, negative', 'Follows the table. No recommendation either way.'],
     ['o4', 'Topiramate as an add-on', 'Table 4a (p. 422): third line', 'Text p. 463: named among second-line add-ons', 'Follows the table.'],
     ['o5', 'Theta burst stimulation', 'Text pp. 441–442: no target or type can be recommended', 'Table 4b (p. 424): three protocols are third line', 'Shows third line, and says that none is clearly best.'],
     ['o6', 'Are all SSRIs equal in children?', 'Text p. 451: all are first line', 'Table 6c (p. 454): paroxetine is second line', 'Follows the table.'],
     ['o6', 'D-cycloserine in children', 'Text p. 455: not recommended', 'Table 6d (p. 458): unable to recommend', 'Shows the table. The drill accepts both.'],
     ['o6', 'Clomipramine after a failed SSRI in children', 'Text p. 454: a second-line option', 'Table 6d (p. 458): third line', 'Follows the table for non-response, and Table 6c for first use.'],
-    ['o7', 'Highest dose of citalopram', 'Table 3c (p. 418): 40 mg', 'Note under Table 7a (p. 451): 20 mg, the same figures that Table 3c gives for escitalopram', 'Teaches 40 mg, and 20 mg for escitalopram. The note under Table 7a looks like a mix-up.'],
+    ['o7', 'Highest dose of citalopram', 'Table 3c (p. 418): 40 mg', 'Note under Table 7a (p. 451): 20 mg, the same figures that Table 3c gives for escitalopram', 'Teaches 40 mg, and 20 mg for escitalopram. The figures under Table 7a may be a mix-up, but in pregnancy and breastfeeding keep to its advice: above 20 mg, regular ECGs.'],
+    ['o7', 'Paliperidone as an add-on', 'Table 4a (p. 422) and text p. 435: unable to recommend', 'Table 7a (p. 451): not recommended', 'Shows each in its own table. Either way, do not choose it.'],
     ['o7', 'Level of evidence for added haloperidol', 'Table 4a (p. 422) and text p. 435: level 2', 'Table 7a (p. 451): level 3', 'Shows level 2.'],
+    ['o7', 'What the perinatal guideline says, as quoted under Table 7a', 'Note a (p. 451), in words: level 4, for obsessive-compulsive symptoms', 'The same note, symbol: level 1', 'Follows the words. The perinatal guideline’s own tables show level 4.'],
     ['o7', 'CBT for OCD with autism', 'Table 7b (p. 452): second line', 'The box under it: function-based CBT is the first-line psychological treatment', 'Shows second line. The drill accepts both.'],
     ['o2', 'Relapse prevention: for how long?', 'Text pp. 414–415: at least 12 months, possibly indefinitely', 'Table 3c (p. 418): consider it indefinite in many patients', 'Teaches at least 12 months, possibly indefinitely.']
   ]);
