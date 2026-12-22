@@ -21,6 +21,11 @@ CM.ph = {
     midazolam: { f: '15 mg tablet; ampul or vial (IM, IV)' },
     lamotrigine: { map: 1, f: '50 and 100 mg tablet' },
     topiramate: { f: '25, 50 and 100 mg tablet' },
-    gabapentin: { f: '100 and 300 mg capsule' }
-  }
+    gabapentin: { f: '100 and 300 mg capsule' },
+    fluoxetine: { map: 1, f: '20 mg dispersible tablet or capsule', part: 'The fixed olanzapine-fluoxetine combination is not listed.' },
+    antidepressants: { map: 1, f: 'SSRIs: escitalopram 10 mg tablet, fluoxetine 20 mg dispersible tablet or capsule, sertraline 50 mg tablet', part: 'Bupropion, SNRIs and MAOIs are not listed.' },
+    ketamine: { f: '50 mg/mL vial (IM, IV)', part: 'Listed as an anaesthetic. It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence.' }
+  },
+  /* Outside PsychDrugs' list of psychiatric medicines, so no tag is shown. */
+  unchecked: ['levothyroxine', 'pramipexole', 'epa', 'nac']
 };

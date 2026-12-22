@@ -55,6 +55,61 @@ CM.tables = {
       { id: 'olzcbz', name: 'Olanzapine + carbamazepine', line: -1, lv: -2, d: ['olanzapine','carbamazepine'], all: true, p: '113' },
       { id: 'riscbz', name: 'Risperidone + carbamazepine', line: -1, lv: -3, d: ['risperidone','carbamazepine'], all: true, p: '113' }
     ] },
+  /* Table 14, p. 116 (an image in the PDF, transcribed by eye). Cols: acute depression, prevent any episode, prevent depression, prevent mania, acute mania |
+     acute safety, acute tolerability, maintenance safety, maintenance tolerability | risk of manic or hypomanic switch.
+     One ranked list: monotherapies and add-ons together. tx = level printed in the text when it differs from the table. x = text to show in place of the rating. */
+  dep: { id: 'dep', g: 'bd', s: '4', title: 'Acute bipolar I depression', src: 'Table 14, p. 116',
+    cols: [
+      { k: 'ad', t: 'Acute depression', kind: 'ev' }, { k: 'pa', t: 'Prevent any episode', kind: 'ev' }, { k: 'pd', t: 'Prevent depression', kind: 'ev' }, { k: 'pm', t: 'Prevent mania', kind: 'ev' }, { k: 'am', t: 'Acute mania', kind: 'ev' },
+      { k: 'as', t: 'Safety, acute', kind: 'con' }, { k: 'at', t: 'Tolerability, acute', kind: 'con' }, { k: 'ms', t: 'Safety, maintenance', kind: 'con' }, { k: 'mt', t: 'Tolerability, maintenance', kind: 'con' }, { k: 'sm', t: 'Manic switch', kind: 'con' } ],
+    /* a to d are the article's own footnotes; e to g are this app's */
+    notes: { a: 'Rated lower because there was only a trend for superiority on the main outcome.', b: 'Effective when the index episode was depressive.', c: 'The negative trial probably had methodological problems; the rating is expert opinion.', d: 'Use divalproex and carbamazepine with caution in women of childbearing age.',
+      e: 'The text on p. 118 rates ECT level 3.', f: 'The text on p. 119 rates cariprazine level 2.', g: 'Printed as ++/+ in the article, without an explanation. Sorted here as ++.' },
+    rows: [
+      { id: 'dqtp', name: 'Quetiapine', line: 1, grp: 'dfirst', d: ['quetiapine'], v: [1,1,1,1,1, 1,2,2,2,0] },
+      { id: 'dlurc', name: 'Lurasidone + Li/DVP', line: 1, grp: 'dfirst', d: ['lurasidone','lithium','divalproex'], v: [1,3,3,4,null, 1,2,2,2,0], n: { 1: 'a', 2: 'b', 3: 'c', 7: 'd', 8: 'g' }, x: { 8: '++/+' } },
+      { id: 'dli', name: 'Lithium', line: 1, grp: 'dfirst', d: ['lithium'], v: [2,1,1,1,1, 1,1,2,2,0] },
+      { id: 'dltg', name: 'Lamotrigine', line: 1, grp: 'dfirst', d: ['lamotrigine'], v: [2,1,1,2,-1, 2,0,0,0,0] },
+      { id: 'dlur', name: 'Lurasidone', line: 1, grp: 'dfirst', d: ['lurasidone'], v: [2,4,4,4,null, 0,1,0,1,0] },
+      { id: 'dltga', name: 'Lamotrigine (adjunctive)', line: 1, grp: 'dfirst', adj: true, d: ['lamotrigine'], v: [2,4,4,4,-4, 2,1,2,2,0] },
+      { id: 'ddvp', name: 'Divalproex', line: 2, grp: 'dsecond', d: ['divalproex'], v: [2,1,2,3,1, 0,1,2,1,0], n: { 7: 'd' } },
+      { id: 'dssri', name: 'SSRI or bupropion (adjunctive)', line: 2, grp: 'dsecond', adj: true, main: 'antidepressants', d: ['antidepressants','fluoxetine'], v: [1,null,4,null,null, 0,1,0,1,1] },
+      { id: 'dect', name: 'ECT', line: 2, grp: 'dsecond', d: ['ect'], tx: 3, v: [4,4,4,4,3, 1,2,1,2,0], n: { 0: 'e' } },
+      { id: 'dcar', name: 'Cariprazine', line: 2, grp: 'dsecond', d: ['cariprazine'], tx: 2, v: [1,null,null,null,1, 0,1,0,0,0], n: { 0: 'f' } },
+      { id: 'dofc', name: 'Olanzapine-fluoxetine', line: 2, grp: 'dsecond', d: ['olanzapine','fluoxetine'], all: true, v: [2,null,null,null,null, 1,2,3,1,1] }
+    ],
+    /* Table 15, p. 119, and text pp. 119-120 */
+    other: [
+      { id: 'daria', name: 'Aripiprazole (adjunctive)', line: 3, lv: 4, adj: true, d: ['aripiprazole'], p: '119' },
+      { id: 'darm', name: 'Armodafinil (adjunctive)', line: 3, lv: 4, adj: true, d: ['armodafinil'], p: '118–119' },
+      { id: 'dasn', name: 'Asenapine (adjunctive)', line: 3, lv: 4, adj: true, d: ['asenapine'], p: '119' },
+      { id: 'dcbz', name: 'Carbamazepine', line: 3, lv: 2, d: ['carbamazepine'], p: '119' },
+      { id: 'depa', name: 'EPA (adjunctive)', line: 3, lv: 2, adj: true, d: ['epa'], p: '119' },
+      { id: 'dket', name: 'Ketamine IV (adjunctive)', line: 3, lv: 3, adj: true, d: ['ketamine'], p: '119' },
+      { id: 'dlgt', name: 'Light therapy, with or without total sleep deprivation (adjunctive)', line: 3, lv: 3, adj: true, d: ['light'], p: '119' },
+      { id: 'dt4', name: 'Levothyroxine (adjunctive)', line: 3, lv: 3, adj: true, d: ['levothyroxine'], p: '119' },
+      { id: 'dmod', name: 'Modafinil (adjunctive)', line: 3, lv: 2, adj: true, d: ['modafinil'], p: '118–119' },
+      { id: 'dnac', name: 'N-acetylcysteine (adjunctive)', line: 3, lv: 3, adj: true, d: ['nac'], p: '119' },
+      { id: 'dolz', name: 'Olanzapine', line: 3, lv: 1, d: ['olanzapine'], p: '119' },
+      { id: 'dppx', name: 'Pramipexole (adjunctive)', line: 3, lv: 3, adj: true, d: ['pramipexole'], p: '119' },
+      { id: 'drtms', name: 'rTMS (adjunctive)', line: 3, lv: 2, tx: 3, adj: true, d: ['rtms'], p: '119' },
+      { id: 'dsnri', name: 'SNRI or MAOI (adjunctive)', line: 3, lv: 2, adj: true, d: ['antidepressants'], p: '119' },
+      { id: 'dadm', name: 'Antidepressant monotherapy', line: 0, lv: -2, d: ['antidepressants','fluoxetine'], p: '118–119' },
+      { id: 'darim', name: 'Aripiprazole monotherapy', line: 0, lv: -1, d: ['aripiprazole'], p: '119' },
+      { id: 'dltgf', name: 'Lamotrigine + folic acid', line: 0, lv: -2, adj: true, d: ['lamotrigine'], p: '119' },
+      { id: 'dmif', name: 'Mifepristone (adjunctive)', line: 0, lv: -2, adj: true, d: [], p: '119' },
+      { id: 'dzip', name: 'Ziprasidone, alone or adjunctive', line: 0, lv: -1, d: ['ziprasidone'], p: '119' },
+      { id: 'dasp', name: 'Aspirin (adjunctive)', line: -1, lv: -3, adj: true, d: [], p: '119' },
+      { id: 'dclx', name: 'Celecoxib (adjunctive)', line: -1, lv: -3, adj: true, d: [], p: '119–120' },
+      { id: 'dgbp', name: 'Gabapentin', line: -1, lv: -3, d: ['gabapentin'], p: '120' },
+      { id: 'dlev', name: 'Levetiracetam (adjunctive)', line: -1, lv: -3, adj: true, d: [], p: '120' },
+      { id: 'dlis', name: 'Lisdexamfetamine (adjunctive)', line: -1, lv: -3, adj: true, d: [], p: '120' },
+      { id: 'dmem', name: 'Memantine (adjunctive)', line: -1, lv: 3, adj: true, d: [], p: '120' },
+      { id: 'dpio', name: 'Pioglitazone (adjunctive)', line: -1, lv: 3, adj: true, d: [], p: '120' },
+      { id: 'dril', name: 'Riluzole', line: -1, lv: -4, d: [], p: '120' },
+      { id: 'drisa', name: 'Risperidone (adjunctive)', line: -1, lv: 3, adj: true, d: ['risperidone'], p: '120' },
+      { id: 'dpreg', name: 'Pregnenolone (adjunctive)', line: -1, lv: 2, adj: true, d: [], p: '120' }
+    ] },
   /* Table 11, p. 110. Doses are those used in the trials, not dosing advice. */
   agitation: { id: 'agitation', g: 'bd', s: '3', title: 'Agitation, short term', src: 'Table 11, p. 110', rows: [
     { name: 'Aripiprazole IM', line: 1, lv: 2, d: ['aripiprazole'], one: '9.75 mg', max: '15 mg' },

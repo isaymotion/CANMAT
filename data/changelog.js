@@ -3,6 +3,19 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.1.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018: acute bipolar I depression',
+    items: [
+      { type: 'content', text: 'Section 4, acute bipolar I depression: reading, high yield, 40 flashcards, 15 quiz questions and new glossary terms.', href: '#/read/bd/4' },
+      { type: 'feature', text: 'Evidence map: the depression ranking table joins mania and agitation.', href: '#/map/dep' },
+      { type: 'feature', text: 'Patient-fit view, Rank the line, and Line and level drill now cover depression too.', href: '#/fit/dep' },
+      { type: 'content', text: 'Seven new ladder cases, 22 new traps and 10 new “Why this line?” cards.', href: '#/ladder' },
+      { type: 'update', text: 'One drug, every phase now shows the line for mania and for depression. Lurasidone, antidepressants, ketamine and eight others are new.', href: '#/drug' },
+      { type: 'update', text: 'The trap deck can be filtered by section.', href: '#/traps' }
+    ]
+  },
+  {
     version: '1.0.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: reading the guideline and acute mania',

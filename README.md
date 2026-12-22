@@ -13,7 +13,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | Bipolar 2018 (Yatham et al., *Bipolar Disorders* 2018;20:97-170) | 1. How to read the guideline | Ready (1.0.0) |
 | | 2. Foundations of management | To do |
 | | 3. Acute mania | Ready (1.0.0) |
-| | 4. Acute bipolar I depression | To do |
+| | 4. Acute bipolar I depression | Ready (1.1.0) |
 | | 5. Maintenance | To do |
 | | 6. Bipolar II disorder | To do |
 | | 7. Specific populations | To do |
@@ -37,7 +37,7 @@ js/app.js                        shared shell (menu, search, theme, backup, rout
 js/screens.js                    every study and tool screen
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js, bd-s3.js          reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js, -s3.js, -s4.js    reading, high yield, cards, quiz, glossary for a section
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/ph.js                       Philippine formulary tags (not from CANMAT)
@@ -49,7 +49,7 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 
 1. Create `data/bd-sN.js` like `data/bd-s3.js`. Keep card and quiz ids stable once published.
 2. Add it to `index.html` and to `CORE` in `sw.js`; set `ready: true` in `data/guidelines.js`.
-3. Add its table to `data/bd-tables.js` and its cases, traps and features to `data/bd-tools.js`.
+3. Add its table to `data/bd-tables.js` and its cases, traps, features and why cards to `data/bd-tools.js`. A section with a ranking table also needs one entry in `PHASES` at the top of `js/screens.js`; the map, patient-fit, drill, traps and drug pages build themselves from it. Rank lists go in `RANKS`.
 4. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
 
 ## Publish on GitHub Pages

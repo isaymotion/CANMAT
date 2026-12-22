@@ -8,7 +8,7 @@ window.CM.guidelines = [
       { id: '1', title: 'How to read the guideline', pages: '98–100', ready: true, blurb: 'Levels of evidence, lines of treatment and the ranking' },
       { id: '2', title: 'Foundations of management', pages: '100–108', blurb: 'Epidemiology, diagnosis, suicide risk, psychosocial care' },
       { id: '3', title: 'Acute mania', pages: '108–114', ready: true, blurb: 'Agitation, the five steps, and matching treatment to the patient' },
-      { id: '4', title: 'Acute bipolar I depression', pages: '114–121', blurb: 'The five steps for bipolar depression' },
+      { id: '4', title: 'Acute bipolar I depression', pages: '114–121', ready: true, blurb: 'The five steps, antidepressant rules, and matching treatment to the patient' },
       { id: '5', title: 'Maintenance', pages: '121–126', blurb: 'Preventing recurrence, adherence, long-term choices' },
       { id: '6', title: 'Bipolar II disorder', pages: '126–130', blurb: 'Hypomania, depression and maintenance' },
       { id: '7', title: 'Specific populations', pages: '130–142', blurb: 'Reproductive years, youth, older adults, comorbidity' },
