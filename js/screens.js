@@ -65,19 +65,19 @@ window.SCREENS = function (S) {
     mth: flatPhase('mth', 'm3', 'mdd', 'Psychotherapy', 'MDD', 'MDD', 'a patient who could have psychotherapy for MDD', CM.fitMth, '655'),
     mlife: flatPhase('mlife', 'm2', 'mdd', 'Lifestyle, CAM, digital', 'MDD', 'MDD', 'a patient with MDD who asks about other options', CM.fitMlife, '652, 663, 667'),
     mneu: flatPhase('mneu', 'm8', 'mdd', 'Neuromodulation', 'MDD', 'MDD', 'a patient with MDD who may need neuromodulation', CM.fitMneu, '681'),
-    pther: flatPhase('pther', 'p5', 'peri', 'Psychotherapy', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPther, '18'),
-    psoc: flatPhase('psoc', 'p4', 'peri', 'Support', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPsoc, '16'),
-    plife: flatPhase('plife', 'p3', 'peri', 'Exercise, sleep, light', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPlife, '15'),
-    pcam: flatPhase('pcam', 'p8', 'peri', 'Complementary', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPcam, '38'),
-    pneu: flatPhase('pneu', 'p7', 'peri', 'Neuromodulation', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient who may need neuromodulation', CM.fitPneu, '34–37'),
-    oad: flatPhase('oad', 'o3', 'ocd', 'Medications', 'OCD', 'OCD', 'an adult with OCD', CM.fitOad, '15'),
-    oth: flatPhase('oth', 'o3', 'ocd', 'Psychotherapy', 'OCD', 'OCD', 'an adult with OCD', CM.fitOth, '16'),
-    otr: flatPhase('otr', 'o4', 'ocd', 'Resistant OCD', 'Resistant OCD', 'treatment-resistant OCD', 'an adult with treatment-resistant OCD', CM.fitOtr, '19–20'),
-    oneu: flatPhase('oneu', 'o5', 'ocd', 'Neuromodulation', 'OCD', 'OCD', 'an adult with OCD who may need neuromodulation', CM.fitOneu, '21, 41–42'),
-    ocam: flatPhase('ocam', 'o3', 'ocd', 'Complementary', 'OCD', 'OCD', 'an adult with OCD', CM.fitOcam, '17'),
-    okid: flatPhase('okid', 'o6', 'ocd', 'Children', 'OCD, children', 'OCD in children and adolescents', 'a child or adolescent with OCD', CM.fitOkid, '47, 51, 55'),
-    oold: flatPhase('oold', 'o7', 'ocd', 'Older adults', 'OCD, older adults', 'OCD in older adults', 'an older adult with OCD', CM.fitOold, '54–57'),
-    oasd: flatPhase('oasd', 'o7', 'ocd', 'With autism', 'OCD with autism', 'OCD with autism', 'a patient with OCD and autism', CM.fitOasd, '49')
+    pther: flatPhase('pther', 'p5', 'peri', 'Psychotherapy', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPther, '446'),
+    psoc: flatPhase('psoc', 'p4', 'peri', 'Support', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPsoc, '444'),
+    plife: flatPhase('plife', 'p3', 'peri', 'Exercise, sleep, light', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPlife, '443'),
+    pcam: flatPhase('pcam', 'p8', 'peri', 'Complementary', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient', CM.fitPcam, '466'),
+    pneu: flatPhase('pneu', 'p7', 'peri', 'Neuromodulation', 'Perinatal', 'perinatal care', 'a pregnant or postpartum patient who may need neuromodulation', CM.fitPneu, '462–465'),
+    oad: flatPhase('oad', 'o3', 'ocd', 'Medications', 'OCD', 'OCD', 'an adult with OCD', CM.fitOad, '418'),
+    oth: flatPhase('oth', 'o3', 'ocd', 'Psychotherapy', 'OCD', 'OCD', 'an adult with OCD', CM.fitOth, '419'),
+    otr: flatPhase('otr', 'o4', 'ocd', 'Resistant OCD', 'Resistant OCD', 'treatment-resistant OCD', 'an adult with treatment-resistant OCD', CM.fitOtr, '422–423'),
+    oneu: flatPhase('oneu', 'o5', 'ocd', 'Neuromodulation', 'OCD', 'OCD', 'an adult with OCD who may need neuromodulation', CM.fitOneu, '424, 444–445'),
+    ocam: flatPhase('ocam', 'o3', 'ocd', 'Complementary', 'OCD', 'OCD', 'an adult with OCD', CM.fitOcam, '420'),
+    okid: flatPhase('okid', 'o6', 'ocd', 'Children', 'OCD, children', 'OCD in children and adolescents', 'a child or adolescent with OCD', CM.fitOkid, '450, 454, 458'),
+    oold: flatPhase('oold', 'o7', 'ocd', 'Older adults', 'OCD, older adults', 'OCD in older adults', 'an older adult with OCD', CM.fitOold, '457–460'),
+    oasd: flatPhase('oasd', 'o7', 'ocd', 'With autism', 'OCD with autism', 'OCD with autism', 'a patient with OCD and autism', CM.fitOasd, '452')
   };
   /* Perinatal medication tables come in pairs, pregnancy (pg...) and breastfeeding (la...), one pair for each condition in CM.peri. */
   CM.peri.forEach(function (c) { [['pg', 'preg', 'in pregnancy', 'a pregnant patient'], ['la', 'lact', 'while breastfeeding', 'a breastfeeding patient']].forEach(function (w) { var k = w[0] + c.id; PHASES[k] = flatPhase(k, 'p6', w[1], c.tab, 'Perinatal', c.name + ' ' + w[2], w[3] + ' with ' + c.name, CM.fitPeri(k), c[w[0]]); }); });
@@ -121,7 +121,7 @@ window.SCREENS = function (S) {
   function phTag(row) { var s = phOn() ? phState(row) : ''; return s ? '<span class="ph ph--' + s + '">' + (s === 'y' ? 'PNF' : 'Not in PNF list') + '</span>' : ''; }
   function phNote() {
     return '<div class="phbar"><label class="sw"><input type="checkbox" data-ph ' + (phOn() ? 'checked' : '') + '><span>Show what’s in the Philippine National Formulary</span></label>' +
-      (phOn() ? '<p>Not from CANMAT. ' + esc(CM.ph.asOf) + ', from the PsychDrugs app. “Not in PNF list” means the form was not found there. Check your hospital’s own formulary.</p>' : '') + '</div>';
+      (phOn() ? '<p>Not from CANMAT. ' + esc(CM.ph.asOf) + '. “Not in PNF list” means the form was not found there. The DOH’s live list (pnf.doh.gov.ph) may have newer additions. Check your hospital’s own formulary too.</p>' : '') + '</div>';
   }
 
   /* ---------- Spaced repetition (SM-2, as in Stahl and DSM) ---------- */
@@ -155,7 +155,9 @@ window.SCREENS = function (S) {
     { label: 'Flashcards', href: '#/cards', icon: 'cards', d: 'Spaced repetition across every section', meta: function () { return dueCount() + ' due, ' + Math.min(newLeft(), fresh(CARDS).length) + ' new today'; } },
     { label: 'Quiz', href: '#/quiz', icon: 'check', d: 'Board-style questions with explanations', meta: function () { return bestText('quiz-all', 'Mixed, all sections'); } },
     { label: 'Timed exam', href: '#/exam', icon: 'clock', d: 'Mixed questions, answers only at the end', meta: function () { return bestText('exam', 'Not tried yet'); } },
-    { label: 'Weak topics', href: '#/weak', icon: 'flag', d: 'What you miss most, with a drill for each', meta: 'From your answers' }
+    { label: 'Weak topics', href: '#/weak', icon: 'flag', d: 'What you miss most, with a drill for each', meta: 'From your answers' },
+    { label: 'Study plan', href: '#/plan', icon: 'cal', d: 'Pick the guidelines and a finish date, then follow it week by week', meta: function () { return HOOK.planMeta ? HOOK.planMeta() : ''; } },
+    { label: 'Teaching mode', href: '#/teach', icon: 'board', d: 'One question at a time on the big screen, with the room’s votes', meta: 'For groups' }
   ];
   var TOOLS = [
     { label: 'Next-step finder', href: '#/next', icon: 'compass', d: 'Phase and what has been tried, to the step CANMAT gives', meta: Object.keys(CM.next).length + ' phases' },
@@ -181,6 +183,7 @@ window.SCREENS = function (S) {
   S.icons({
     search2: '<path d="M5 4v5a5 5 0 0 0 10 0V4M10 14v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>', users2: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13 14.5A5.5 5.5 0 0 1 21.5 19"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', split: '<path d="M12 4v16M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5"/>', page: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/>', hash: '<path d="M9 4L7 20M17 4l-2 16M4 9h16M4 15h16"/>', print: '<path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/>',
+    cal: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4M9 15.5l2 2 4-4"/>', board: '<rect x="3.5" y="4" width="17" height="12" rx="1.5"/><path d="M12 16v2.5M8 21l4-2.5 4 2.5M8 11.5V9M12 11.5V7.5M16 11.5V10"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', flag: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>', ribbon: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
     steps: '<path d="M4 20h4v-5h4v-5h4V5h4"/>', alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>', target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     cards: '<rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3"/>', check: '<path d="M9 12l2.5 2.5L16 9.5"/><circle cx="12" cy="12" r="9"/>',
@@ -198,7 +201,7 @@ window.SCREENS = function (S) {
   };
   S.homeExtra = function () {
     var d = dueCount(), n = Math.min(newLeft(), fresh(CARDS).length);
-    return '<a class="resume resume--plain" href="#/cards"><span class="resume__ico">' + icon('cards', '') + '</span><span class="resume__body"><span class="resume__k">Today’s review</span><span class="resume__t">' + (d + n ? d + ' due, ' + n + ' new' : 'All done for today') + '</span></span>' + icon('chevron', 'resume__go') + '</a>' +
+    return '<a class="resume resume--plain" href="#/cards"><span class="resume__ico">' + icon('cards', '') + '</span><span class="resume__body"><span class="resume__k">Today’s review</span><span class="resume__t">' + (d + n ? d + ' due, ' + n + ' new' : 'All done for today') + '</span></span>' + icon('chevron', 'resume__go') + '</a>' + (HOOK.planCard ? HOOK.planCard() : '') +
       '<h2 class="home2__sub">Practice</h2><div class="hubs hubs--3">' + PRACTICE.slice(0, 4).concat(PRACTICE.slice(6)).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Look it up</h2><div class="hubs hubs--3">' + TOOLS.slice(0, 10).map(hub).join('') + '</div>' +
       '<h2 class="home2__sub">Guidelines</h2>' + CM.guidelines.map(function (g) { var n = g.sections.filter(function (s) { return s.ready; }).length;
@@ -550,7 +553,7 @@ window.SCREENS = function (S) {
       (x.ag.length ? '<h2>Agitation <small>' + esc(G('bd').short) + '</small></h2><div class="table-wrap"><table><tbody>' + x.ag.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + ' ' + pg('110') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
       (E ? '<h2>Evidence in every phase, ' + (E.adj ? 'as an add-on' : 'used alone') + ', bipolar disorder ' + pg(E.pg, 'bd') + '</h2><dl class="ph5">' + E.html + '</dl><p class="srcnote">These are evidence levels from the ranking tables. Where the tables disagree, the one made for that phase is shown first.</p>' : '') + cmpDrug(id) + periDrug(id) + comorbid(id) + preg(id) + safety(id, E) +
       (CM.drugPearls[id] ? '<h2>Key points</h2><ul class="says">' + CM.drugPearls[id].map(function (k) { return '<li>' + esc(k[0]) + ' ' + pg(k[1], k.g) + '</li>'; }).join('') + '</ul>' : '') +
-      (['ect', 'rtms', 'light', 'tdcs', 'vns', 'stimulants'].indexOf(id) >= 0 ? '' : '<h2>In the Philippines</h2><div class="phbar"><p>' + (ph ? '<b>In the PNF:</b> ' + esc(ph.f) + '.' + (ph.map ? ' Also on the DOH Medicine Access Program for Mental Health list.' : '') + (ph.part ? ' <b>' + esc(ph.part) + '</b>' : '') : CM.ph.unchecked.indexOf(id) >= 0 ? '<b>Not checked.</b> PsychDrugs’ list covers psychiatric medicines only.' : '<b>Not found</b> in the PNF psychiatric medicines list.') + '</p><p>Not from CANMAT. ' + esc(CM.ph.asOf) + ', from the PsychDrugs app.</p></div>'), 'narrow');
+      (['ect', 'rtms', 'light', 'tdcs', 'vns'].indexOf(id) >= 0 ? '' : '<h2>In the Philippines</h2><div class="phbar"><p>' + (ph ? '<b>In the PNF:</b> ' + esc(ph.f) + '.' + (ph.map ? ' Also on the DOH Medicine Access Program for Mental Health list.' : '') + (ph.part ? ' <b>' + esc(ph.part) + '</b>' : '') : '<b>Not found</b> in the PNF list.') + '</p><p>Not from CANMAT. ' + esc(CM.ph.asOf) + '. The DOH’s live list may have newer additions.</p></div>'), 'narrow');
   };
 
   /* ---------- Why this line? ---------- */
@@ -581,5 +584,6 @@ window.SCREENS = function (S) {
   if (window.LEARN) window.LEARN(S, API);
   if (window.EXTRAS) window.EXTRAS(S, API);
   if (window.DX) window.DX(S, API);
+  if (window.TEACH) window.TEACH(S, API);
   PRACTICE.concat(TOOLS).forEach(function (p) { S.search({ title: p.label, kind: 'Tool', href: p.href, text: p.d }); });
 };

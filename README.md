@@ -26,7 +26,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 6. Maintenance and stopping | Ready (2.0.0) |
 | | 7. When treatment fails | Ready (2.0.0) |
 | | 8. Neuromodulation | Ready (2.0.0) |
-| Perinatal 2024 (Vigod et al., *Can J Psychiatry* 2025, online first, 1-61) | 1. Assessment and finding cases | Ready (2.1.0) |
+| Perinatal 2024 (Vigod et al., *Can J Psychiatry* 2025;70(6):429-489) | 1. Assessment and finding cases | Ready (2.1.0) |
 | | 2. Organizing care | Ready (2.1.0) |
 | | 3. Lifestyle | Ready (2.1.0) |
 | | 4. Psychosocial support | Ready (2.1.0) |
@@ -36,7 +36,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 8. Complementary treatments | Ready (2.1.0) |
 | | 9. High-risk situations | Ready (2.1.0) |
 | | 10. Fathers and co-parents | Ready (2.1.0) |
-| OCD 2025, with ICOCS (Van Ameringen et al., *J Psychiatr Res*, article in press, 1-85) | 1. Reading the guideline | Ready (2.2.0) |
+| OCD 2025, with ICOCS (Van Ameringen et al., *J Psychiatr Res* 2026;199:404-488) | 1. Reading the guideline | Ready (2.2.0) |
 | | 2. Foundations of management | Ready (2.2.0) |
 | | 3. Treatments | Ready (2.2.0) |
 | | 4. Treatment-resistant OCD | Ready (2.2.0) |
@@ -45,12 +45,14 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 7. Other populations | Ready (2.2.0) |
 | | 8. What we do not know yet | Ready (2.2.0) |
 
-Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) is copied from the PsychDrugs app.
+Study content comes only from the guidelines, in the app's own words, with journal page numbers. Exceptions, labelled in the app: practice cases are invented; Philippine availability (`data/ph.js`) comes from the Philippine National Formulary list of 2 Nov 2022, partly through the PsychDrugs app. The DOH's live list (pnf.doh.gov.ph) has not been checked.
 
 ## Features
 
 - **Read**: short sections with a section list, tap-to-define terms, source notes where the article contradicts itself.
-- **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with a reason for every wrong answer, Timed exam, Group quiz link, Weak topics with drills.
+- **Practice**: Climb the ladder, Rank the line, Trap deck, Line and level drill, Flashcards (SM-2), Quiz with a reason for every wrong answer, Timed exam, Group quiz link with QR code, Weak topics with drills.
+- **Study plan** (2.3.0): pick guidelines or sections and a finish date; sections are divided over the weeks by length, with the last 1 or 2 weeks for review (plans of 4 or 8 weeks and up). Spread what is left at any time.
+- **Teaching mode** (2.3.0): quiz questions, traps, high-yield blanks or why cards on a full screen; count votes by tapping or with A to F or 1 to 6 (Space reveals, arrows move, U undoes, N shows notes); facilitator notes in a second window at `#/notes`; summary with what to go over again and a group quiz of the missed questions. It never changes personal progress.
 - **While reading**: 2-minute summary, step tracker, Check yourself, bookmarks, pre-test and post-test, Report an error. Confidence ratings (Guessed, Unsure, Sure) are optional.
 - **Look it up**: Next-step finder, Diagnostic helper, Look-alikes (with case drill), Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view (with side-effect features), One drug every phase, Why this line?, High yield, Glossary.
 - Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
@@ -64,6 +66,8 @@ js/screens.js                    main study and tool screens
 js/extras.js                     look-up tools from 1.5.0; js/pdf.js builds the handouts
 js/dx.js                         diagnostic helper and look-alikes (1.7.0); ticks are never saved
 js/learn.js                      learning layer: bookmarks, checks, confidence, weak topics, exam, pre/post-test, group quiz
+js/teach.js                      study plan, teaching mode, facilitator notes, session summaries (2.3.0)
+js/qr.js                         QR code encoder, copied from Kaplan Study; exposes window.QR
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
 data/bd-s1.js to -s8             reading, high yield, cards, quiz, glossary for a section
@@ -99,7 +103,7 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 1. Register it in `data/guidelines.js` with an `id`, `word` ('Section' or 'Question') and sections. Section ids must be unique across guidelines: one letter and a number (`m3`). `data/bd-*` keeps plain numbers.
 2. Put reading data in `data/<id>-1.js` and so on, and tables and tools in one `data/<id>-tools.js` that adds to the shared `CM` lists, as `data/mdd-tools.js` does.
 3. Add its treatment tables with `flatPhase()` and a new entry in `SETS` in `js/screens.js`. 
-4. Page numbers overlap between guidelines, so name the guideline: wrap numbers and drug key points in `CM.from('<id>', [...])`, set `g` on each table, and in strings that mix guidelines write `bd:116|mdd:656`.
+4. Pages are journal pages. Journal page = PDF page + 96 (bipolar), + 640 (MDD), and for the online-first PDFs + 428 (perinatal) and + 403 (OCD). They overlap between guidelines, so name the guideline: wrap numbers and drug key points in `CM.from('<id>', [...])`, set `g` on each table, and in strings that mix guidelines write `bd:116|mdd:656`.
 
 ## Publish on GitHub Pages
 

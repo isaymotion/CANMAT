@@ -28,28 +28,28 @@ window.CM.guidelines = [
       { id: 'm7', title: 'When treatment fails', pages: '673–678', ready: true, blurb: 'Switch or add, adjuncts, ketamine, difficult-to-treat depression' },
       { id: 'm8', title: 'Neuromodulation', pages: '678–681', ready: true, blurb: 'ECT, rTMS, tDCS and others' }
     ] },
-  { id: 'per', tag: 'Perinatal', short: 'Perinatal 2024', ref: 'Vigod et al., Can J Psychiatry 2025 (online first), 1-61', name: 'Perinatal mood, anxiety and related disorders', title: 'CANMAT 2024 clinical practice guideline for the management of perinatal mood, anxiety, and related disorders',
-    cite: 'Vigod SN, Frey BN, Clark CT, et al. Can J Psychiatry. 2025 (online first):1–61.', url: 'https://doi.org/10.1177/07067437241303031', word: 'Question', kicker: 'CANMAT PERINATAL 2024', sections: [
-      { id: 'p1', title: 'Assessment and finding cases', pages: '3–12', ready: true, blurb: 'Risk, blues or disorder, severity, screening tools' },
-      { id: 'p2', title: 'Organizing care', pages: '12–14', ready: true, blurb: 'Barriers, collaborative care, mother–baby units' },
-      { id: 'p3', title: 'Lifestyle', pages: '14–15', ready: true, blurb: 'Exercise, sleep protection, bright light' },
-      { id: 'p4', title: 'Psychosocial support', pages: '15–16', ready: true, blurb: 'Peer support, co-parenting, listening visits' },
-      { id: 'p5', title: 'Psychotherapy', pages: '16–18', ready: true, blurb: 'Prevention and treatment, by condition' },
-      { id: 'p6', title: 'Medication in pregnancy and breastfeeding', pages: '19–34', ready: true, blurb: 'Safety, monitoring, and lines for seven conditions' },
-      { id: 'p7', title: 'Neuromodulation', pages: '34–37', ready: true, blurb: 'ECT, rTMS and tDCS' },
-      { id: 'p8', title: 'Complementary treatments', pages: '37–38', ready: true, blurb: 'Yoga, acupuncture, supplements, what to avoid' },
-      { id: 'p9', title: 'High-risk situations', pages: '37–41', ready: true, blurb: 'Postpartum psychosis, agitation, suicide, thoughts of harming the baby' },
-      { id: 'p10', title: 'Fathers and co-parents', pages: '41–42', ready: true, blurb: 'How common, who is at risk, how to detect it' }
+  { id: 'per', tag: 'Perinatal', short: 'Perinatal 2024', ref: 'Vigod et al., Can J Psychiatry 2025;70:429-489', name: 'Perinatal mood, anxiety and related disorders', title: 'CANMAT 2024 clinical practice guideline for the management of perinatal mood, anxiety, and related disorders',
+    cite: 'Vigod SN, Frey BN, Clark CT, et al. Can J Psychiatry. 2025;70(6):429–489.', url: 'https://doi.org/10.1177/07067437241303031', word: 'Question', kicker: 'CANMAT PERINATAL 2024', sections: [
+      { id: 'p1', title: 'Assessment and finding cases', pages: '431–440', ready: true, blurb: 'Risk, blues or disorder, severity, screening tools' },
+      { id: 'p2', title: 'Organizing care', pages: '440–442', ready: true, blurb: 'Barriers, collaborative care, mother–baby units' },
+      { id: 'p3', title: 'Lifestyle', pages: '442–443', ready: true, blurb: 'Exercise, sleep protection, bright light' },
+      { id: 'p4', title: 'Psychosocial support', pages: '443–444', ready: true, blurb: 'Peer support, co-parenting, listening visits' },
+      { id: 'p5', title: 'Psychotherapy', pages: '444–446', ready: true, blurb: 'Prevention and treatment, by condition' },
+      { id: 'p6', title: 'Medication in pregnancy and breastfeeding', pages: '447–462', ready: true, blurb: 'Safety, monitoring, and lines for seven conditions' },
+      { id: 'p7', title: 'Neuromodulation', pages: '462–465', ready: true, blurb: 'ECT, rTMS and tDCS' },
+      { id: 'p8', title: 'Complementary treatments', pages: '465–466', ready: true, blurb: 'Yoga, acupuncture, supplements, what to avoid' },
+      { id: 'p9', title: 'High-risk situations', pages: '465–469', ready: true, blurb: 'Postpartum psychosis, agitation, suicide, thoughts of harming the baby' },
+      { id: 'p10', title: 'Fathers and co-parents', pages: '469–470', ready: true, blurb: 'How common, who is at risk, how to detect it' }
     ] },
-  { id: 'ocd', tag: 'OCD', short: 'OCD 2025', ref: 'Van Ameringen et al., J Psychiatr Res 2026 (in press), 1-61', name: 'Obsessive-compulsive disorder', title: 'CANMAT and ICOCS 2025 clinical guidelines for obsessive-compulsive disorder',
-    cite: 'Van Ameringen M, Fineberg NA, et al. CANMAT and ICOCS 2025. J Psychiatr Res. 2026 (in press):1–61.', url: 'https://doi.org/10.1016/j.jpsychires.2025.12.039', word: 'Section', kicker: 'CANMAT/ICOCS OCD 2025', sections: [
-      { id: 'o1', title: 'Reading the guideline', pages: '3–5', ready: true, blurb: 'Levels, lines, and new names for old drugs' },
-      { id: 'o2', title: 'Foundations of management', pages: '5–12', ready: true, blurb: 'Diagnosis, look-alikes, first choice, Y-BOCS, how long to treat' },
-      { id: 'o3', title: 'Treatments', pages: '12–30', ready: true, blurb: 'SSRIs, comorbidity, ERP, digital and complementary care' },
-      { id: 'o4', title: 'Treatment-resistant OCD', pages: '30–36', ready: true, blurb: 'What counts as resistant, add-ons, the adult path' },
-      { id: 'o5', title: 'Neuromodulation', pages: '36–42', ready: true, blurb: 'TMS, tDCS, ECT, deep brain stimulation, surgery' },
-      { id: 'o6', title: 'Children and adolescents', pages: '42–53', ready: true, blurb: 'Family CBT, doses, next steps, PANDAS and PANS' },
-      { id: 'o7', title: 'Other populations', pages: '53–58', ready: true, blurb: 'Pregnancy, older adults, autism' },
-      { id: 'o8', title: 'What we do not know yet', pages: '59–61', ready: true, blurb: 'The main gaps in the evidence' }
+  { id: 'ocd', tag: 'OCD', short: 'OCD 2025', ref: 'Van Ameringen et al., J Psychiatr Res 2026;199:404-488', name: 'Obsessive-compulsive disorder', title: 'CANMAT and ICOCS 2025 international guidelines for the management of patients with obsessive-compulsive disorder',
+    cite: 'Van Ameringen M, Fineberg NA, et al. CANMAT and ICOCS 2025. J Psychiatr Res. 2026;199:404–488.', url: 'https://doi.org/10.1016/j.jpsychires.2025.12.039', word: 'Section', kicker: 'CANMAT/ICOCS OCD 2025', sections: [
+      { id: 'o1', title: 'Reading the guideline', pages: '406–408', ready: true, blurb: 'Levels, lines, and new names for old drugs' },
+      { id: 'o2', title: 'Foundations of management', pages: '408–415', ready: true, blurb: 'Diagnosis, look-alikes, first choice, Y-BOCS, how long to treat' },
+      { id: 'o3', title: 'Treatments', pages: '415–433', ready: true, blurb: 'SSRIs, comorbidity, ERP, digital and complementary care' },
+      { id: 'o4', title: 'Treatment-resistant OCD', pages: '433–439', ready: true, blurb: 'What counts as resistant, add-ons, the adult path' },
+      { id: 'o5', title: 'Neuromodulation', pages: '439–445', ready: true, blurb: 'TMS, tDCS, ECT, deep brain stimulation, surgery' },
+      { id: 'o6', title: 'Children and adolescents', pages: '445–456', ready: true, blurb: 'Family CBT, doses, next steps, PANDAS and PANS' },
+      { id: 'o7', title: 'Other populations', pages: '456–461', ready: true, blurb: 'Pregnancy, older adults, autism' },
+      { id: 'o8', title: 'What we do not know yet', pages: '462–464', ready: true, blurb: 'The main gaps in the evidence' }
     ] }
 ];

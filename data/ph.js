@@ -1,7 +1,10 @@
-/* Philippine availability. NOT from CANMAT. Copied from the PsychDrugs app (data/ph-formulary.js, checked December 2026):
+/* Philippine availability. NOT from CANMAT. Psychiatric medicines copied from the PsychDrugs app (data/ph-formulary.js, checked December 2026);
+   the rest checked for this app on 22 Dec 2026 in the PhilHealth copy of the list (PNF-EML_11022022.pdf):
    Philippine National Formulary (PNF) Essential Medicines List, 8th ed., as of 2 Nov 2022, plus PhilHealth advisories to 27 Jan 2025;
    MAP-MH = DOH Medicine Access Program for Mental Health (AO 2021-0012).
-   A drug missing from this list was not found in PsychDrugs' PNF list of psychiatric medicines. */
+   A drug missing from this list was not found in the PNF. Searched and not found on 22 Dec 2026: granisetron, riluzole, inositol,
+   pramipexole, pregabalin, buspirone, prazosin, omega-3 (EPA) capsules. The DOH's live list (pnf.doh.gov.ph, as of 19 Sep 2025 in PhilHealth
+   Advisory 2025-0060) could not be opened, so later additions may be missing. */
 CM.ph = {
   asOf: 'Philippine National Formulary, 8th ed. (as of 2 Nov 2022), with additions to 27 Jan 2025',
   drugs: {
@@ -26,8 +29,16 @@ CM.ph = {
     antidepressants: { map: 1, f: 'SSRIs: escitalopram 10 mg tablet, fluoxetine 20 mg dispersible tablet or capsule, sertraline 50 mg tablet', part: 'Bupropion, SNRIs and MAOIs are not listed.' },
     sertraline: { map: 1, f: '50 mg tablet' },
     escitalopram: { map: 1, f: '10 mg tablet' },
-    ketamine: { f: '50 mg/mL vial (IM, IV)', part: 'Listed as an anaesthetic. It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence.' }
+    ketamine: { f: '50 mg/mL vial (IM, IV)', part: 'Listed as an anaesthetic. It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence.' },
+    memantine: { f: '5 and 10 mg film-coated tablet' },
+    methylphenidate: { f: '10 mg tablet; 18, 27 and 36 mg MR tablet; 20 mg MR capsule', part: 'It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence. Limited indications.' },
+    stimulants: { f: 'Methylphenidate only: 10 mg tablet; 18, 27 and 36 mg MR tablet; 20 mg MR capsule', part: 'It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence. Limited indications.' },
+    ondansetron: { f: '8 mg tablet; 2 mg/mL ampul, 2 mL and 4 mL (IM, IV)', part: 'Limited indications.' },
+    dcs: { f: 'Cycloserine 250 mg capsule', part: 'This is the tuberculosis medicine, the same compound as D-cycloserine.' },
+    levothyroxine: { f: '50, 100 and 150 mcg tablet' },
+    nac: { f: 'Acetylcysteine 600 mg effervescent tablet; 100 and 200 mg sachet; granules for suspension' },
+    hydroxyzine: { f: '25 mg tablet; 2 mg/mL syrup' }
   },
-  /* Outside PsychDrugs' list of psychiatric medicines, so no tag is shown. */
-  unchecked: ['levothyroxine', 'pramipexole', 'epa', 'nac']
+  /* No tag is shown for these: not medicines. */
+  unchecked: ['tdcs', 'vns']
 };

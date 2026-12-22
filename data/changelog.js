@@ -3,6 +3,18 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.3.0',
+    date: '2026-12-22',
+    title: 'Teaching mode, study plan and QR codes',
+    items: [
+      { type: 'feature', text: 'Teaching mode: one question at a time on a shared screen. Count the room’s votes, reveal the answer, keep facilitator notes in a second window, and see at the end what to go over again.', href: '#/teach' },
+      { type: 'feature', text: 'Study plan: pick the guidelines and a finish date, and the app divides the sections over the weeks. This week’s section shows on the home page.', href: '#/plan' },
+      { type: 'feature', text: 'A group quiz now has a QR code that the room can scan. You can also save it as a picture for a slide.', href: '#/group' },
+      { type: 'update', text: 'Perinatal and OCD page numbers now match the final published articles: Can J Psychiatry 2025, pages 429–489, and J Psychiatr Res 2026, pages 404–488.', href: '#/read' },
+      { type: 'content', text: 'Philippine formulary: memantine, ondansetron, methylphenidate, cycloserine, hydroxyzine, levothyroxine and acetylcysteine are on the list. Granisetron, riluzole and inositol were not found.', href: '#/drug/memantine' }
+    ]
+  },
+  {
     version: '2.2.0',
     date: '2026-12-22',
     title: 'OCD 2025 is here',

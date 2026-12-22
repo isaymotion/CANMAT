@@ -5,7 +5,6 @@
   function T(id, s, title, src, rows) { CM.tables[id] = { id: id, g: 'mdd', s: s, flat: 1, title: title, src: src, own: {}, cols: [], notes: {}, rows: [], other: rows }; }
   var N = CM.drugNames, nm = { citalopram: 'Citalopram', fluvoxamine: 'Fluvoxamine', desvenlafaxine: 'Desvenlafaxine', duloxetine: 'Duloxetine', levomilnacipran: 'Levomilnacipran', mirtazapine: 'Mirtazapine', vilazodone: 'Vilazodone', vortioxetine: 'Vortioxetine', mianserin: 'Mianserin', milnacipran: 'Milnacipran', amitriptyline: 'Amitriptyline', clomipramine: 'Clomipramine', desipramine: 'Desipramine', doxepin: 'Doxepin', imipramine: 'Imipramine', nortriptyline: 'Nortriptyline', protriptyline: 'Protriptyline', trimipramine: 'Trimipramine', moclobemide: 'Moclobemide', trazodone: 'Trazodone', dxmbup: 'Dextromethorphan-bupropion', nefazodone: 'Nefazodone', selegiline: 'Selegiline, transdermal', phenelzine: 'Phenelzine', reboxetine: 'Reboxetine', brexpiprazole: 'Brexpiprazole', esketamine: 'Esketamine, intranasal', stimulants: 'Stimulants', tdcs: 'tDCS', vns: 'Vagus nerve stimulation' };
   Object.keys(nm).forEach(function (k) { N[k] = nm[k]; });
-  add(CM.ph.unchecked, ['tdcs', 'vns', 'stimulants']);
 
   /* Table 3.5, p. 658: 1 more favourable, 0 neutral, -1 less favourable. Order: efficacy, acceptability, interactions, discontinuation, sedation, weight, sexual, other */
   CM.compare = { cols: ['Efficacy', 'Acceptability', 'Interactions', 'Stopping', 'Sedation', 'Weight', 'Sexual', 'Other'],

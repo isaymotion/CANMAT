@@ -130,7 +130,7 @@ window.LEARN = function (S, X) {
     if (EX && EX.key === 'exam') return page(head('Timed exam') + '<div id="ex"></div>', 'narrow');
     var h = store.get('exams', []) || [], tot = quizPool().length; pickSec = pickSec || READY.map(function (x) { return x.id; });
     return page(head('Timed exam', 'Quiz questions from the sections you pick, mixed. Answers are shown at the end.') + '<div id="ex"><fieldset class="fit__q"><legend>Sections</legend>' + READY.map(function (x, i) { return (!i || READY[i - 1].g !== x.g ? '<p class="fit__h">' + esc(X.G(x.g).short) + '</p>' : '') + '<label><input type="checkbox" data-xs="' + x.id + '"' + (pickSec.indexOf(x.id) >= 0 ? ' checked' : '') + '><span>' + esc(title(x)) + ' (' + x.quiz.length + ')</span></label>'; }).join('') + '</fieldset>' +
-      '<p class="exset"><label>Questions <select id="xn">' + [10, 20, 40, tot].map(function (n) { return '<option value="' + n + '"' + (n === 20 ? ' selected' : '') + '>' + (n === tot ? 'All (' + tot + ')' : n) + '</option>'; }).join('') + '</select></label></p><label class="sw"><input type="checkbox" id="xt" checked><span>Timed, 90 seconds per question</span></label>' + H.confSwitch() + '<p><button type="button" class="btn btn--solid" id="xgo">Start</button> <a class="btn" href="#/group">Group quiz link</a></p>' +
+      '<p class="exset"><label>Questions <select id="xn">' + [10, 20, 40, tot].map(function (n) { return '<option value="' + n + '"' + (n === 20 ? ' selected' : '') + '>' + (n === tot ? 'All (' + tot + ')' : n) + '</option>'; }).join('') + '</select></label></p><label class="sw"><input type="checkbox" id="xt" checked><span>Timed, 90 seconds per question</span></label>' + H.confSwitch() + '<p><button type="button" class="btn btn--solid" id="xgo">Start</button> <a class="btn" href="#/group">Group quiz link and QR code</a></p>' +
       (h.length ? '<h2>Past exams</h2><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Weakest section</th></tr></thead><tbody>' + h.map(function (e) { return '<tr><td>' + esc(e.d) + '</td><td>' + e.a + ' of ' + e.n + '</td><td>' + (e.w ? esc(topicName('s' + e.w)) : 'None') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') + '</div>', 'narrow');
   };
   AFTER.exam = function () {
@@ -158,17 +158,31 @@ window.LEARN = function (S, X) {
   };
 
   /* ---------- Group quiz: everyone who opens the link gets the same questions ---------- */
+  H.groupHash = function (items) { return '#/group/' + items.map(function (i) { return i.sec + '.' + i.miss.split('/')[1]; }).join('-'); };
+  H.linkBox = function (box, hash, name) {   // the link as text, a share or copy button, and a QR code drawn on the device
+    var url = location.href.split('#')[0] + hash;
+    box.innerHTML = '<p class="glink">' + esc(url) + '</p><p><button type="button" class="btn btn--solid" data-share>' + (navigator.share ? 'Share' : 'Copy link') + '</button> <a class="btn" href="' + hash + '">Open it</a></p>' +
+      (window.QR ? '<figure class="qr">' + window.QR.svg(url, { label: 'QR code for the group quiz link' }) + '<figcaption>Point a phone camera at the code to open the quiz.</figcaption></figure><p><button type="button" class="btn" data-qrsave>Save the QR code as a picture</button></p>' : '');
+    $('[data-share]', box).addEventListener('click', function () { var b = this; if (navigator.share) navigator.share({ title: 'CANMAT group quiz', url: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the link above'; }); else b.textContent = 'Select and copy the link above'; });
+    var sv = $('[data-qrsave]', box); if (sv) sv.addEventListener('click', function () {
+      var q = window.QR.encode(url), k = 12, n = q.size + 8, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = n * k;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, n * k, n * k); x.fillStyle = '#000'; for (var i = 0; i < q.size; i++) for (var j = 0; j < q.size; j++) if (q.get(i, j)) x.fillRect((i + 4) * k, (j + 4) * k, k, k);
+      c.toBlob(function (b) {
+        var f = null; try { f = new File([b], name + '.png', { type: 'image/png' }); } catch (e) { /* older browser */ }
+        if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); return; }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    });
+  };
   TITLES.group = 'Group quiz';
   function groupItems(code) { var all = quizPool(); return String(code || '').split('-').map(function (k) { return all.filter(function (i) { return i.miss === X.gOf(k.split('.')[0]) + k.replace('.', '/'); })[0]; }).filter(Boolean); }
-  VIEWS.group = function (code) { return page(crumb('#/exam', 'Timed exam') + head('Group quiz', code ? 'Everyone with this link gets the same questions. Compare scores at the end.' : 'Make a link to 10 questions and send it to your group.') + '<div id="ex"></div>', 'narrow'); };
+  VIEWS.group = function (code) { return page(crumb('#/exam', 'Timed exam') + head('Group quiz', code ? 'Everyone with this link gets the same questions. Compare scores at the end.' : 'Make a link and a QR code for 10 questions. Send the link, or let the room scan the code.') + '<div id="ex"></div>', 'narrow'); };
   AFTER.group = function (code) {
     var box = $('#ex'), items = groupItems(code);
     if (!items.length) {
-      box.innerHTML = (code ? '<p>This link has no questions this version recognizes.</p>' : '') + '<p class="exset"><label>From <select id="gs"><option value="">All sections</option>' + READY.map(function (x) { return '<option value="' + x.id + '">' + esc(X.G(x.g).short + ': ' + title(x)) + '</option>'; }).join('') + '</select></label></p><p><button type="button" class="btn btn--solid" id="gm">Make a link</button></p><div id="gl" aria-live="polite"></div>';
+      box.innerHTML = (code ? '<p>This link has no questions this version recognizes.</p>' : '') + '<p class="exset"><label>From <select id="gs"><option value="">All sections</option>' + READY.map(function (x) { return '<option value="' + x.id + '">' + esc(X.G(x.g).short + ': ' + title(x)) + '</option>'; }).join('') + '</select></label></p><p><button type="button" class="btn btn--solid" id="gm">Make a link and QR code</button></p><div id="gl" aria-live="polite"></div>';
       $('#gm').addEventListener('click', function () {
-        var v = $('#gs').value, l = S.shuffle(X.quizItems(READY.filter(function (x) { return !v || x.id === v; }))).slice(0, 10), h = '#/group/' + l.map(function (i) { return i.sec + '.' + i.miss.split('/')[1]; }).join('-'), url = location.href.split('#')[0] + h;
-        $('#gl').innerHTML = '<p class="glink">' + esc(url) + '</p><p><button type="button" class="btn btn--solid" id="gc">' + (navigator.share ? 'Share' : 'Copy link') + '</button> <a class="btn" href="' + h + '">Open it</a></p>';
-        $('#gc').addEventListener('click', function () { var b = this; if (navigator.share) navigator.share({ title: 'CANMAT group quiz', url: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select and copy the link above'; }); });
+        var v = $('#gs').value, l = S.shuffle(X.quizItems(READY.filter(function (x) { return !v || x.id === v; }))).slice(0, 10); H.linkBox($('#gl'), H.groupHash(l), 'canmat-group-quiz');
       }); return;
     }
     var key = 'group/' + code; if (!EX || EX.key !== key) startExam(items, { key: key, exit: '<a class="btn btn--solid" href="#/group">New group quiz</a>' }); drawExam(box);
