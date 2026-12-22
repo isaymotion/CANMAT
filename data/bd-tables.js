@@ -73,7 +73,7 @@ CM.tables = {
       { id: 'dlur', name: 'Lurasidone', line: 1, grp: 'dfirst', d: ['lurasidone'], v: [2,4,4,4,null, 0,1,0,1,0] },
       { id: 'dltga', name: 'Lamotrigine (adjunctive)', line: 1, grp: 'dfirst', adj: true, d: ['lamotrigine'], v: [2,4,4,4,-4, 2,1,2,2,0] },
       { id: 'ddvp', name: 'Divalproex', line: 2, grp: 'dsecond', d: ['divalproex'], v: [2,1,2,3,1, 0,1,2,1,0], n: { 7: 'd' } },
-      { id: 'dssri', name: 'SSRI or bupropion (adjunctive)', line: 2, grp: 'dsecond', adj: true, main: 'antidepressants', d: ['antidepressants','fluoxetine'], v: [1,null,4,null,null, 0,1,0,1,1] },
+      { id: 'dssri', name: 'SSRI or bupropion (adjunctive)', line: 2, grp: 'dsecond', adj: true, main: 'antidepressants', d: ['antidepressants','fluoxetine','sertraline','escitalopram','paroxetine','bupropion'], v: [1,null,4,null,null, 0,1,0,1,1] },
       { id: 'dect', name: 'ECT', line: 2, grp: 'dsecond', d: ['ect'], tx: 3, v: [4,4,4,4,3, 1,2,1,2,0], n: { 0: 'e' } },
       { id: 'dcar', name: 'Cariprazine', line: 2, grp: 'dsecond', d: ['cariprazine'], tx: 2, v: [1,null,null,null,1, 0,1,0,0,0], n: { 0: 'f' } },
       { id: 'dofc', name: 'Olanzapine-fluoxetine', line: 2, grp: 'dsecond', d: ['olanzapine','fluoxetine'], all: true, v: [2,null,null,null,null, 1,2,3,1,1] }
@@ -93,8 +93,8 @@ CM.tables = {
       { id: 'dolz', name: 'Olanzapine', line: 3, lv: 1, d: ['olanzapine'], p: '119' },
       { id: 'dppx', name: 'Pramipexole (adjunctive)', line: 3, lv: 3, adj: true, d: ['pramipexole'], p: '119' },
       { id: 'drtms', name: 'rTMS (adjunctive)', line: 3, lv: 2, tx: 3, adj: true, d: ['rtms'], p: '119' },
-      { id: 'dsnri', name: 'SNRI or MAOI (adjunctive)', line: 3, lv: 2, adj: true, d: ['antidepressants'], p: '119' },
-      { id: 'dadm', name: 'Antidepressant monotherapy', line: 0, lv: -2, d: ['antidepressants','fluoxetine'], p: '118–119' },
+      { id: 'dsnri', name: 'SNRI or MAOI (adjunctive)', line: 3, lv: 2, adj: true, d: ['antidepressants','venlafaxine','tranylcypromine'], p: '119' },
+      { id: 'dadm', name: 'Antidepressant monotherapy', line: 0, lv: -2, d: ['antidepressants','fluoxetine','sertraline','escitalopram','paroxetine','venlafaxine','bupropion','tranylcypromine'], p: '118–119' },
       { id: 'darim', name: 'Aripiprazole monotherapy', line: 0, lv: -1, d: ['aripiprazole'], p: '119' },
       { id: 'dltgf', name: 'Lamotrigine + folic acid', line: 0, lv: -2, adj: true, d: ['lamotrigine'], p: '119' },
       { id: 'dmif', name: 'Mifepristone (adjunctive)', line: 0, lv: -2, adj: true, d: [], p: '119' },
@@ -150,6 +150,45 @@ CM.tables = {
       { id: 'mflu', name: 'Flupenthixol', line: -1, lv: -3, d: [], p: '125' },
       { id: 'moxc', name: 'Oxcarbazepine (adjunctive)', line: -1, lv: 4, adj: true, d: ['oxcarbazepine'], p: '125' },
       { id: 'mtpm', name: 'Topiramate', line: -1, lv: -4, d: ['topiramate'], p: '125' }
+    ] },
+  /* Table 19, p. 126, with pp. 127-129. Text table, unranked: line and level only, so there are no rows with rating columns (flat).
+     nd = left out of the drill because the article contradicts itself; tl / tx = line / level given in the text when it differs; nt = short note; r = why it has no level. */
+  b2d: { id: 'b2d', g: 'bd', s: '6', flat: 1, title: 'Acute bipolar II depression', src: 'Table 19, p. 126, and text p. 129', own: {}, cols: [], notes: {}, rows: [],
+    other: [
+      { id: '2qtp', name: 'Quetiapine', line: 1, lv: 1, d: ['quetiapine'], p: '126, 129', nt: 'The only first-line option' },
+      { id: '2li', name: 'Lithium', line: 2, lv: 2, d: ['lithium'], p: '126–127', nt: 'Aim for 0.8 to 1.2 mEq/L' },
+      { id: '2ltg', name: 'Lamotrigine', line: 2, lv: 2, d: ['lamotrigine'], p: '126, 128', nt: 'Slow titration, delayed effect' },
+      { id: '2bup', name: 'Bupropion (adjunctive)', line: 2, lv: 2, adj: true, nd: 1, d: ['bupropion'], p: '126–127', nt: 'Listed twice in Table 19. Figure 6 gives second line for bupropion used alone.' },
+      { id: '2ect', name: 'ECT', line: 2, lv: 3, d: ['ect'], p: '126, 129', nt: 'Refractory illness or need for a fast response' },
+      { id: '2ser', name: 'Sertraline', line: 2, lv: 2, d: ['sertraline'], p: '126, 129', nt: 'Pure (non-mixed) depression' },
+      { id: '2ven', name: 'Venlafaxine', line: 2, lv: 2, d: ['venlafaxine'], p: '126, 129', nt: 'Pure (non-mixed) depression' },
+      { id: '2ago', name: 'Agomelatine (adjunctive)', line: 3, lv: 4, adj: true, d: ['agomelatine'], p: '126, 129' },
+      { id: '2bup3', name: 'Bupropion (adjunctive), second listing', line: 3, lv: 4, adj: true, nd: 1, d: ['bupropion'], p: '126, 129', nt: 'The text on p. 129 gives only this line and level.' },
+      { id: '2dvp', name: 'Divalproex', line: 3, lv: 4, d: ['divalproex'], p: '126, 129' },
+      { id: '2epa', name: 'EPA (adjunctive)', line: 3, lv: 4, adj: true, d: ['epa'], p: '126, 129' },
+      { id: '2flx', name: 'Fluoxetine', line: 3, lv: 3, d: ['fluoxetine'], p: '126, 129', nt: 'Pure (non-mixed) depression' },
+      { id: '2ket', name: 'Ketamine, IV or sublingual (adjunctive)', line: 3, lv: 3, adj: true, d: ['ketamine'], p: '126, 129', nt: 'Fast onset. The text covers IV only.' },
+      { id: '2nac', name: 'N-acetylcysteine (adjunctive)', line: 3, lv: 4, adj: true, d: ['nac'], p: '126, 129' },
+      { id: '2ppx', name: 'Pramipexole (adjunctive)', line: 3, lv: 3, adj: true, d: ['pramipexole'], p: '126, 129' },
+      { id: '2thy', name: 'T3 or T4 thyroid hormone (adjunctive)', line: 3, lv: 4, adj: true, d: ['levothyroxine'], p: '126, 129' },
+      { id: '2tcp', name: 'Tranylcypromine', line: 3, lv: 3, d: ['tranylcypromine'], p: '126, 129' },
+      { id: '2zip', name: 'Ziprasidone', line: 3, lv: 3, d: ['ziprasidone'], p: '126, 129', nt: 'Only for depression with mixed hypomania' },
+      { id: '2par', name: 'Paroxetine', line: 0, lv: -2, d: ['paroxetine'], p: '126, 129' }
+    ].concat([['ces', 'Cranial electrotherapy stimulation'], ['dxm', 'Dextromethorphan + quinidine'], ['lgt', 'Light therapy', 'light'], ['lis', 'Lisdexamfetamine (adjunctive)'], ['olz', 'Olanzapine', 'olanzapine'], ['pio', 'Pioglitazone'], ['preg', 'Pregnenolone (adjunctive)'], ['clx', 'Celecoxib'], ['lev', 'Levetiracetam'], ['sam', 'S-adenosylmethionine'], ['alc', 'Acetyl-L-carnitine + alpha-lipoic acid'], ['mod', 'Modafinil (adjunctive)', 'modafinil'], ['rtms', 'rTMS', 'rtms'], ['mem', 'Memantine']].map(function (x) { return { id: '2' + x[0], name: x[1], line: -1, lv: null, adj: /adjunctive/.test(x[1]), d: x[2] ? [x[2]] : [], p: '129' }; })) },
+  /* Table 20, p. 128, with pp. 129-130 */
+  b2m: { id: 'b2m', g: 'bd', s: '6', flat: 1, title: 'Bipolar II maintenance', src: 'Table 20, p. 128, and text pp. 129–130', own: {}, cols: [], notes: {}, rows: [],
+    other: [
+      { id: '3qtp', name: 'Quetiapine', line: 1, lv: 1, d: ['quetiapine'], p: '128–129', nt: 'Relapse risk 67% lower for any episode' },
+      { id: '3li', name: 'Lithium', line: 1, lv: 2, d: ['lithium'], p: '128–130', nt: 'Trial levels 0.8 to 1.2 mEq/L' },
+      { id: '3ltg', name: 'Lamotrigine', line: 1, lv: 2, d: ['lamotrigine'], p: '128–130', nt: 'Helped in rapid cycling (post hoc)' },
+      { id: '3ven', name: 'Venlafaxine', line: 2, lv: 2, d: ['venlafaxine'], p: '128, 130', nt: 'Trial enrolled acute responders without a switch' },
+      { id: '3cbz', name: 'Carbamazepine', line: 3, lv: 3, d: ['carbamazepine'], p: '128, 130' },
+      { id: '3dvp', name: 'Divalproex', line: 3, lv: 3, tx: 4, d: ['divalproex'], p: '128, 130', nt: 'Text says level 4' },
+      { id: '3esc', name: 'Escitalopram', line: 3, lv: 3, d: ['escitalopram'], p: '128, 130' },
+      { id: '3flx', name: 'Fluoxetine', line: 3, tl: 2, lv: 3, d: ['fluoxetine'], p: '128, 130', nt: 'Text says second line' },
+      { id: '3oad', name: 'Other antidepressants', line: 3, lv: 3, ph: '', d: ['antidepressants'], p: '128, 130' },
+      { id: '3ris', name: 'Risperidone', line: 3, lv: 4, d: ['risperidone'], p: '128, 130', nt: 'Mainly to prevent hypomania' },
+      { id: '3olz', name: 'Olanzapine', line: -1, lv: null, d: ['olanzapine'], p: '130' }
     ] },
   /* Table 11, p. 110. Doses are those used in the trials, not dosing advice. */
   agitation: { id: 'agitation', g: 'bd', s: '3', title: 'Agitation, short term', src: 'Table 11, p. 110', rows: [

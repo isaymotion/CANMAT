@@ -24,6 +24,8 @@ CM.ph = {
     gabapentin: { f: '100 and 300 mg capsule' },
     fluoxetine: { map: 1, f: '20 mg dispersible tablet or capsule', part: 'The fixed olanzapine-fluoxetine combination is not listed.' },
     antidepressants: { map: 1, f: 'SSRIs: escitalopram 10 mg tablet, fluoxetine 20 mg dispersible tablet or capsule, sertraline 50 mg tablet', part: 'Bupropion, SNRIs and MAOIs are not listed.' },
+    sertraline: { map: 1, f: '50 mg tablet' },
+    escitalopram: { map: 1, f: '10 mg tablet' },
     ketamine: { f: '50 mg/mL vial (IM, IV)', part: 'Listed as an anaesthetic. It is a dangerous drug that needs the DOH yellow prescription form and an S2 licence.' }
   },
   /* Outside PsychDrugs' list of psychiatric medicines, so no tag is shown. */

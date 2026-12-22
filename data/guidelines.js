@@ -10,7 +10,7 @@ window.CM.guidelines = [
       { id: '3', title: 'Acute mania', pages: '108–114', ready: true, blurb: 'Agitation, the five steps, and matching treatment to the patient' },
       { id: '4', title: 'Acute bipolar I depression', pages: '114–121', ready: true, blurb: 'The five steps, antidepressant rules, and matching treatment to the patient' },
       { id: '5', title: 'Maintenance', pages: '121–126', ready: true, blurb: 'Preventing recurrence, adherence, long-term choices' },
-      { id: '6', title: 'Bipolar II disorder', pages: '126–130', blurb: 'Hypomania, depression and maintenance' },
+      { id: '6', title: 'Bipolar II disorder', pages: '126–130', ready: true, blurb: 'Hypomania, depression and maintenance' },
       { id: '7', title: 'Specific populations', pages: '130–142', blurb: 'Reproductive years, youth, older adults, comorbidity' },
       { id: '8', title: 'Safety and monitoring', pages: '142–146', blurb: 'Baseline labs, serum levels, adverse effects' }
     ] },

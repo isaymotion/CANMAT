@@ -15,7 +15,7 @@ App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gm
 | | 3. Acute mania | Ready (1.0.0) |
 | | 4. Acute bipolar I depression | Ready (1.1.0) |
 | | 5. Maintenance | Ready (1.2.0) |
-| | 6. Bipolar II disorder | To do |
+| | 6. Bipolar II disorder | Ready (1.3.0) |
 | | 7. Specific populations | To do |
 | | 8. Safety and monitoring | To do |
 | MDD 2023 update (Lam et al., *Can J Psychiatry* 2024;69:641-687) | | After bipolar |
@@ -37,7 +37,7 @@ js/app.js                        shared shell (menu, search, theme, backup, rout
 js/screens.js                    every study and tool screen
 js/skins.js, js/offline.js       shared files, do not edit
 data/guidelines.js               documents and sections; set ready:true when a section is added
-data/bd-s1.js, -s3 to -s5.js     reading, high yield, cards, quiz, glossary for a section
+data/bd-s1.js, -s3 to -s6.js     reading, high yield, cards, quiz, glossary for a section
 data/bd-tables.js                ranking and agitation tables as data
 data/bd-tools.js                 ladder cases, traps, patient-fit, why, drug key points
 data/ph.js                       Philippine formulary tags (not from CANMAT)
@@ -49,7 +49,7 @@ sw.js, offline-files.json, manifest.webmanifest, icons/
 
 1. Create `data/bd-sN.js` like `data/bd-s3.js`. Keep card and quiz ids stable once published.
 2. Add it to `index.html` and to `CORE` in `sw.js`; set `ready: true` in `data/guidelines.js`.
-3. Add its table to `data/bd-tables.js` and its cases, traps, features and why cards to `data/bd-tools.js`. A section with a ranking table also needs one entry in `PHASES` at the top of `js/screens.js`; the map, patient-fit, drill, traps and drug pages build themselves from it. Rank lists go in `RANKS`.
+3. Add its table to `data/bd-tables.js` and its cases, traps, features and why cards to `data/bd-tools.js`. A section with a ranking table also needs one entry in `PHASES` at the top of `js/screens.js`; the map, patient-fit, drill, traps and drug pages build themselves from it. Rank lists go in `RANKS`. An unranked table (bipolar II) has `flat: 1`, empty `rows`, and everything in `other`; a section with two phases (6) is one entry in `SECTS`.
 4. Bump the version in `data/changelog.js`, `data/app-meta.js` and `sw.js`, then run `make_offline_list.py`.
 
 ## Publish on GitHub Pages

@@ -28,6 +28,7 @@ window.SCREENS = function (S) {
   function page(inner, cls) { return '<div class="wrap page ' + (cls || '') + '">' + inner + '</div>'; }
   var LINE = { '1': 'First line', '2': 'Second line', '3': 'Third line', '0': 'Not recommended', '-1': 'No specific recommendation' };
   function lineTag(l) { return '<span class="ln ln--' + (l === -1 ? 'u' : l) + '">' + LINE[l] + '</span>'; }
+  function lvCell(v) { return v == null ? '<span class="muted">Not rated</span>' : ev(v); }
   function lvText(v) { return v == null ? 'No data' : v < 0 ? 'Level ' + (-v) + ' negative' : 'Level ' + v; }
   function ev(v) {   // evidence symbol: shape, number and colour all carry the meaning
     return v == null ? '<span class="ev ev--n" title="No data">n.d.</span>' : '<span class="ev ev--' + (v < 0 ? 'neg' : v) + '" title="' + lvText(v) + '">' + (v < 0 ? '−' + (-v) : v) + '<span class="sr-only"> ' + lvText(v) + '</span></span>';
@@ -35,22 +36,30 @@ window.SCREENS = function (S) {
   var CON = ['Limited', 'Minor', 'Moderate', 'Significant'];
   function con(v, shown) { return '<span class="con con--' + v + '" title="' + CON[v] + ' impact on treatment selection">' + (shown || ['−', '+', '++', '+++'][v]) + '<span class="sr-only"> ' + CON[v] + '</span></span>'; }
 
-  /* ---------- Phases: one entry per ranking table. Add bipolar II here with its section. ---------- */
+  /* ---------- Phases: one entry per treatment table. A table with flat:1 is unranked (line and level only). ---------- */
+  var FLAT = [['l1', 'First line'], ['l2', 'Second line'], ['l3', 'Third line']];
   var PHASES = {
     mania: { k: 'mania', path: '', s: '3', tab: 'Acute mania', short: 'Mania', low: 'acute mania', pt: 'a manic patient', tb: CM.tables.mania, pg: '111', fit: CM.fit,
       groups: [['mono', 'First line, alone'], ['combo', 'First line, in combination', 'Ranked as its own list. CANMAT doesn’t require trying monotherapy first.'], ['second', 'Second line']], intro: 'Monotherapies and combinations are ranked as separate lists.' },
-    dep: { k: 'dep', path: '/dep', s: '4', tab: 'Bipolar I depression', short: 'Depression', low: 'acute bipolar I depression', pt: 'a patient with acute bipolar I depression', tb: CM.tables.dep, pg: '116', fit: CM.fitDep,
+    dep: { k: 'dep', path: '/dep', s: '4', tab: 'Bipolar I depression', short: 'BD I depression', low: 'acute bipolar I depression', pt: 'a patient with acute bipolar I depression', tb: CM.tables.dep, pg: '116', fit: CM.fitDep,
       groups: [['dfirst', 'First line', 'One ranked list: monotherapies and add-ons together.'], ['dsecond', 'Second line']], intro: 'Monotherapies and add-ons share one ranked list.' },
-    maint: { k: 'maint', path: '/maint', s: '5', tab: 'Maintenance', short: 'Maintenance', low: 'maintenance treatment', pt: 'a patient who needs maintenance treatment', tb: CM.tables.maint, pg: '123', fit: CM.fitMaint,
-      groups: [['mfirst', 'First line', 'One ranked list: monotherapies and combinations together. A first-line drug that worked in the acute phase is kept, whatever its rank.'], ['msecond', 'Second line']], intro: 'Monotherapies and combinations share one ranked list.' }
+    maint: { k: 'maint', path: '/maint', s: '5', tab: 'Bipolar I maintenance', short: 'BD I maintenance', low: 'maintenance treatment', pt: 'a patient who needs maintenance treatment', tb: CM.tables.maint, pg: '123', fit: CM.fitMaint,
+      groups: [['mfirst', 'First line', 'One ranked list: monotherapies and combinations together. A first-line drug that worked in the acute phase is kept, whatever its rank.'], ['msecond', 'Second line']], intro: 'Monotherapies and combinations share one ranked list.' },
+    b2d: { k: 'b2d', path: '/b2d', s: '6', tab: 'Bipolar II depression', short: 'BD II depression', low: 'acute bipolar II depression', pt: 'a patient with acute bipolar II depression', tb: CM.tables.b2d, pg: '126', fit: CM.fitB2d, groups: FLAT },
+    b2m: { k: 'b2m', path: '/b2m', s: '6', tab: 'Bipolar II maintenance', short: 'BD II maintenance', low: 'bipolar II maintenance', pt: 'a patient with bipolar II who needs maintenance treatment', tb: CM.tables.b2m, pg: '128', fit: CM.fitB2m, groups: FLAT }
   }, PKEYS = Object.keys(PHASES);
+  PKEYS.forEach(function (k) { var t = PHASES[k].tb; if (t.flat) t.other.forEach(function (r) { r.grp = 'l' + r.line; }); });
+  /* Traps, ladder cases and why cards are filed by section, and one section can hold two phases. */
+  var SECTS = []; PKEYS.forEach(function (k) { var P = PHASES[k]; if (!SECTS.some(function (x) { return x.s === P.s; })) SECTS.push({ s: P.s, tab: P.s === '6' ? 'Bipolar II' : P.tab }); });
+  function sectOf(s) { return SECTS.filter(function (x) { return x.s === s; })[0]; }
   function phaseOf(k) { return PHASES[k] || PHASES.mania; }
   function phaseTabs(base, cur, more) { return '<div class="filters" role="group" aria-label="Phase of illness">' + PKEYS.map(function (k) { return [PHASES[k].path, PHASES[k].tab, k]; }).concat(more || []).map(function (t) { return '<a class="filter" href="#/' + base + t[0] + '"' + (t[2] === cur ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</div>'; }
 
   /* ---------- Philippine availability (not from CANMAT) ---------- */
   function phOn() { return store.get('ph', true); }
   function phState(row) {   // y listed, p partly, n not found
-    var ds = row.d || []; if (!ds.length || ds[0] === 'ect' || ds[0] === 'rtms' || ds[0] === 'light' || CM.ph.unchecked.indexOf(ds[0]) >= 0) return '';
+    if (row.ph !== undefined) return row.ph;
+    var ds = row.d || []; if (ds[0] === 'antidepressants') ds = ['antidepressants']; if (!ds.length || ds[0] === 'ect' || ds[0] === 'rtms' || ds[0] === 'light' || CM.ph.unchecked.indexOf(ds[0]) >= 0) return '';
     if (/^(SNRI|Tricyclic)/.test(row.name)) return 'n';
     var im = / IM/.test(row.name);
     for (var i = 0; i < ds.length; i++) { var x = CM.ph.drugs[ds[i]]; if (!x || x.no) return 'n'; if (im && (ds[i] === 'aripiprazole' || ds[i] === 'olanzapine')) return 'n'; }
@@ -95,7 +104,7 @@ window.SCREENS = function (S) {
   ];
   var TOOLS = [
     { label: 'Evidence map', href: '#/map', icon: 'grid', d: 'The ranking table as a grid you can sort and filter', meta: 'Every phase, plus agitation' },
-    { label: 'Patient-fit view', href: '#/fit', icon: 'user', d: 'Tick features to see what CANMAT favours or cautions against', meta: CM.fit.length + CM.fitDep.length + CM.fitMaint.length + ' features' },
+    { label: 'Patient-fit view', href: '#/fit', icon: 'user', d: 'Tick features to see what CANMAT favours or cautions against', meta: PKEYS.reduce(function (n, k) { return n + PHASES[k].fit.length; }, 0) + ' features' },
     { label: 'One drug, every phase', href: '#/drug', icon: 'pill', d: 'One page per treatment: line, evidence, cautions', meta: Object.keys(CM.drugNames).length + ' treatments' },
     { label: 'Why this line?', href: '#/why', icon: 'help', d: 'The surprising rankings, explained', meta: CM.why.length + ' questions' },
     { label: 'High yield', href: '#/hy', icon: 'star', d: 'Must-know facts, with a hide-and-recall switch', meta: 'All sections' },
@@ -128,7 +137,7 @@ window.SCREENS = function (S) {
       '<h2 class="home2__sub">Guidelines</h2>' + CM.guidelines.map(function (g) { var n = g.sections.filter(function (s) { return s.ready; }).length;
         return g.soon ? '<div class="hub hub--soon hub--row"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">Coming after the bipolar guideline</span></div>' : '<a class="hub hub--row" href="#/read"><span class="hub__t">' + esc(g.short) + '</span><span class="hub__m">' + n + ' of ' + g.sections.length + ' sections ready</span></a>'; }).join('');
   };
-  TITLES.practice = 'Practice'; VIEWS.practice = function () { return page(head('Practice', 'Built from the sections that are ready: ' + READY.map(function (x) { return meta(x.g, x.id).title.toLowerCase(); }).join(' and ') + '.') + rows(PRACTICE), 'narrow'); };
+  TITLES.practice = 'Practice'; VIEWS.practice = function () { return page(head('Practice', 'Built from the sections that are ready: ' + READY.map(function (x) { return meta(x.g, x.id).title.toLowerCase(); }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.') + rows(PRACTICE), 'narrow'); };
   TITLES.tools = 'Look it up'; VIEWS.tools = function () { return page(head('Look it up', 'Reference views of the same data.') + rows(TOOLS), 'narrow'); };
 
   /* ---------- Read ---------- */
@@ -263,22 +272,22 @@ window.SCREENS = function (S) {
   /* ---------- Quiz ---------- */
   TITLES.quiz = 'Quiz';
   function quizItems(list) {
-    var out = []; list.forEach(function (x) { x.quiz.forEach(function (q) { out.push({ q: esc(q.q), c: S.shuffle(q.c.map(function (c, i) { return { t: esc(c), ok: i === q.a }; })), why: esc(q.why), p: q.p, miss: x.g + x.id + '/' + q.id }); }); }); return out;
+    var out = []; list.forEach(function (x) { x.quiz.forEach(function (q) { out.push({ q: esc(q.q), c: S.shuffle(q.c.map(function (c, i) { return { t: esc(c), ok: i === q.a, why: q.w && q.w[i] }; })), why: esc(q.why), p: q.p, miss: x.g + x.id + '/' + q.id }); }); }); return out;
   }
   VIEWS.quiz = function (g, s) { var x = g && sec(g, s), m = Object.keys(store.get('missed', {}) || {}).length; return (x ? modes(x, 'quiz') : '') + page(head('Quiz', x ? esc(secName(x)) : g === 'missed' ? 'Questions you missed' : 'All sections, mixed') + (!g && m ? '<p><a class="btn" href="#/quiz/missed">Only the ' + m + ' I missed</a></p>' : '') + '<div id="pl"></div>', 'narrow'); };
   AFTER.quiz = function (g, s) {
     var x = g && sec(g, s); (function go() {
       var it = S.shuffle(quizItems(x ? [x] : READY)), m = store.get('missed', {}) || {}; if (g === 'missed') it = it.filter(function (q) { return m[q.miss]; });
       if (!it.length) { $('#pl').innerHTML = '<div class="empty"><h2>No missed questions</h2><p><a class="btn btn--solid" href="#/quiz">Take the mixed quiz</a></p></div>'; return; }
-      player($('#pl'), it, { again: go, done: function (a, n) { if (g !== 'missed') setBest('quiz-' + (x ? x.g + x.id : 'all'), a, n); } }); })();
+      player($('#pl'), it, { explainAll: true, again: go, done: function (a, n) { if (g !== 'missed') setBest('quiz-' + (x ? x.g + x.id : 'all'), a, n); } }); })();
   };
 
   /* ---------- Climb the ladder ---------- */
   TITLES.ladder = 'Climb the ladder';
   VIEWS.ladder = function (id) {
     var c = CM.ladder.filter(function (y) { return y.id === id; })[0], d = store.get('ladder', {}) || {};
-    if (!c) return page(head('Climb the ladder', 'Each case moves through CANMAT’s five steps, which are the same for mania, depression and maintenance. Some choices are defensible without being the best fit.') + '<ol class="ladder">' + [['1', 'Review and assess'], ['2', 'Start first line'], ['3', 'Another first-line option'], ['4', 'Second line'], ['5', 'Third line']].reverse().map(function (x) { return '<li><b>Step ' + x[0] + '</b> ' + x[1] + '</li>'; }).join('') + '</ol>' + PKEYS.map(function (k) { return '<h2>' + PHASES[k].tab + '</h2><div class="lst">' + CM.ladder.map(function (y, i) {
-      return y.s !== PHASES[k].s ? '' : '<a class="li" href="#/ladder/' + y.id + '"><span class="li__n">' + (i + 1) + '</span><span class="li__b"><strong>' + esc(y.title) + '</strong><span>' + esc(y.stem.split('. ')[0]) + '.</span></span><span class="li__m">' + (d[y.id] != null ? d[y.id] + '/' + y.steps.length : y.steps.length + ' steps') + '</span></a>'; }).join('') + '</div>'; }).join('') + '<p class="srcnote">All cases are invented for practice.</p>', 'narrow');
+    if (!c) return page(head('Climb the ladder', 'Each case moves through CANMAT’s five steps, which are the same for mania, bipolar I depression and maintenance. The bipolar II section has no step list, so those cases follow its lines. Some choices are defensible without being the best fit.') + '<ol class="ladder">' + [['1', 'Review and assess'], ['2', 'Start first line'], ['3', 'Another first-line option'], ['4', 'Second line'], ['5', 'Third line']].reverse().map(function (x) { return '<li><b>Step ' + x[0] + '</b> ' + x[1] + '</li>'; }).join('') + '</ol>' + SECTS.map(function (k) { return '<h2>' + k.tab + '</h2><div class="lst">' + CM.ladder.map(function (y, i) {
+      return y.s !== k.s ? '' : '<a class="li" href="#/ladder/' + y.id + '"><span class="li__n">' + (i + 1) + '</span><span class="li__b"><strong>' + esc(y.title) + '</strong><span>' + esc(y.stem.split('. ')[0]) + '.</span></span><span class="li__m">' + (d[y.id] != null ? d[y.id] + '/' + y.steps.length : y.steps.length + ' steps') + '</span></a>'; }).join('') + '</div>'; }).join('') + '<p class="srcnote">All cases are invented for practice.</p>', 'narrow');
     return page(crumb('#/ladder', 'All cases') + head(esc(c.title)) + '<div id="pl"></div>', 'narrow');
   };
   AFTER.ladder = function (id) {
@@ -291,15 +300,17 @@ window.SCREENS = function (S) {
   /* ---------- Trap deck, line and level drill ---------- */
   TITLES.traps = 'Trap deck';
   function trapS(t) { return t[5] || '3'; }
-  VIEWS.traps = function (s) { return page(head('Trap deck', 'Is the statement true? Each one targets a common mix-up.') + '<div class="filters" role="group" aria-label="Section">' + [['', 'All']].concat(PKEYS.map(function (k) { return ['/' + PHASES[k].s, PHASES[k].tab, PHASES[k].s]; })).map(function (t) { return '<a class="filter" href="#/traps' + t[0] + '"' + ((s || undefined) === t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</div><div id="pl"></div>', 'narrow'); };
-  AFTER.traps = function (s) { var list = CM.traps.filter(function (t) { return !s || trapS(t) === s; }); (function go() { player($('#pl'), S.shuffle(list).map(function (t) { return { tag: PKEYS.map(function (k) { return PHASES[k]; }).filter(function (x) { return x.s === trapS(t); })[0].tab, q: esc(t[1]), grid: true, c: [{ t: 'True', ok: t[2] }, { t: 'False', ok: !t[2] }], why: esc(t[3]), p: t[4] }; }), { unit: 'Statement', again: go, done: function (a, n) { setBest('traps' + (s ? '-' + s : ''), a, n); } }); })(); };
+  VIEWS.traps = function (s) { return page(head('Trap deck', 'Is the statement true? Each one targets a common mix-up.') + '<div class="filters" role="group" aria-label="Section">' + [['', 'All']].concat(SECTS.map(function (k) { return ['/' + k.s, k.tab, k.s]; })).map(function (t) { return '<a class="filter" href="#/traps' + t[0] + '"' + ((s || undefined) === t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</div><div id="pl"></div>', 'narrow'); };
+  AFTER.traps = function (s) { var list = CM.traps.filter(function (t) { return !s || trapS(t) === s; }); (function go() { player($('#pl'), S.shuffle(list).map(function (t) { return { tag: sectOf(trapS(t)).tab, q: esc(t[1]), grid: true, c: [{ t: 'True', ok: t[2] }, { t: 'False', ok: !t[2] }], why: esc(t[3]), p: t[4] }; }), { unit: 'Statement', again: go, done: function (a, n) { setBest('traps' + (s ? '-' + s : ''), a, n); } }); })(); };
   TITLES.levels = 'Line and level drill';
-  VIEWS.levels = function (k) { var P = phaseOf(k); return page(head('Line and level drill', 'For ' + P.low + '. Ten treatments, two questions each.') + phaseTabs('levels', P.k) + '<div id="pl"></div>', 'narrow'); };
+  VIEWS.levels = function (k) { var P = phaseOf(k); return page(head('Line and level drill', 'For ' + P.low + '. Up to ten treatments, two questions each.') + phaseTabs('levels', P.k) + '<div id="pl"></div>', 'narrow'); };
   function allRows(P) { return P.tb.rows.map(function (r) { return { id: r.id, name: r.name, line: r.line, lv: r.v[0], tx: r.tx, p: P.pg, d: r.d }; }).concat(P.tb.other); }
   AFTER.levels = function (k) { var P = phaseOf(k); (function go() {
-    var pool = allRows(P), pick = S.shuffle(pool.filter(function (r) { return r.line === 1; })).slice(0, 3).concat(S.shuffle(pool.filter(function (r) { return r.line === 2; })).slice(0, 3), S.shuffle(pool.filter(function (r) { return r.line === 3; })).slice(0, 2), S.shuffle(pool.filter(function (r) { return r.line < 1; })).slice(0, 2)), items = [];
+    var pool = allRows(P).filter(function (r) { return !r.nd; }), pick = S.shuffle(pool.filter(function (r) { return r.line === 1; })).slice(0, 3).concat(S.shuffle(pool.filter(function (r) { return r.line === 2; })).slice(0, 3), S.shuffle(pool.filter(function (r) { return r.line === 3; })).slice(0, 2), S.shuffle(pool.filter(function (r) { return r.line < 1; })).slice(0, 2)), items = [];
+    if (pick.length < 10) pick = pick.concat(S.shuffle(pool.filter(function (r) { return pick.indexOf(r) < 0; })).slice(0, 10 - pick.length));
     S.shuffle(pick).forEach(function (r) {
-      items.push({ q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, c: [1, 2, 3, 0, -1].map(function (l) { return { t: LINE[l], ok: l === r.line }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + ', ' + lvText(r.lv).toLowerCase() + '.', p: r.p });
+      items.push({ q: '<b>' + esc(r.name) + '</b> for ' + P.low + ': which line?', grid: true, c: [1, 2, 3, 0, -1].map(function (l) { return { t: LINE[l], ok: l === r.line || l === r.tl }; }), why: esc(r.name) + ': ' + LINE[r.line].toLowerCase() + (r.lv == null ? '. The data were too thin for a recommendation.' : ', ' + lvText(r.lv).toLowerCase() + '.') + (r.tl ? ' The article’s text says ' + LINE[r.tl].toLowerCase() + ', so either is accepted.' : ''), p: r.p });
+      if (r.lv == null) return;
       var ls = r.lv < 0 ? [-1, -2, -3, -4] : [1, 2, 3, 4];
       items.push({ q: '<b>' + esc(r.name) + '</b>: what level of ' + (r.lv < 0 ? 'negative ' : '') + 'evidence in ' + P.low + '?', grid: true, c: ls.map(function (l) { return { t: lvText(l), ok: l === r.lv || l === r.tx }; }), why: r.tx ? 'The article gives two ratings: level ' + r.lv + ' in its table and level ' + r.tx + ' in its text. Either is accepted here.' : '', p: r.p });
     });
@@ -311,7 +322,7 @@ window.SCREENS = function (S) {
   var RANKS = { mono: ['First-line monotherapies', 'Acute mania', 'mania'], combo: ['First-line combinations', 'Acute mania', 'mania'], second: ['Second-line treatments', 'Acute mania', 'mania'], dfirst: ['First-line treatments', 'Bipolar I depression', 'dep'], dsecond: ['Second-line treatments', 'Bipolar I depression', 'dep'], mfirst: ['First-line treatments', 'Maintenance', 'maint'], msecond: ['Second-line treatments', 'Maintenance', 'maint'] };
   function rankRows(k) { return PHASES[RANKS[k][2]].tb.rows.filter(function (x) { return x.grp === k; }); }
   VIEWS.rank = function (k) {
-    if (!RANKS[k]) return page(head('Rank the line', 'Tap treatments in the order CANMAT says to try them.') + '<div class="lst">' + Object.keys(RANKS).map(function (r) { var n = rankRows(r).length; return '<a class="li" href="#/rank/' + r + '">' + icon('list', 'hub__ico') + '<span class="li__b"><strong>' + RANKS[r][0] + '</strong><span>' + RANKS[r][1] + ', ' + n + ' to rank</span></span><span class="li__m">' + bestText('rank-' + r, 'Not tried') + '</span></a>'; }).join('') + '</div>', 'narrow');
+    if (!RANKS[k]) return page(head('Rank the line', 'Tap treatments in the order CANMAT says to try them. Bipolar II is not here because CANMAT does not rank those treatments.') + '<div class="lst">' + Object.keys(RANKS).map(function (r) { var n = rankRows(r).length; return '<a class="li" href="#/rank/' + r + '">' + icon('list', 'hub__ico') + '<span class="li__b"><strong>' + RANKS[r][0] + '</strong><span>' + RANKS[r][1] + ', ' + n + ' to rank</span></span><span class="li__m">' + bestText('rank-' + r, 'Not tried') + '</span></a>'; }).join('') + '</div>', 'narrow');
     return page(crumb('#/rank', 'Rank the line') + head(RANKS[k][0], RANKS[k][1] + '. Tap in order, first choice first.') + '<div id="rk"></div>', 'narrow');
   };
   AFTER.rank = function (k) {
@@ -342,6 +353,8 @@ window.SCREENS = function (S) {
     var P = phaseOf(which), tabs = phaseTabs('map', which === 'agitation' ? which : P.k, [['/agitation', 'Agitation', 'agitation']]);
     if (which === 'agitation') { var a = CM.tables.agitation;
       return page(head('Evidence map', a.title + '. ' + a.src) + tabs + '<div class="callout callout--caution"><p class="callout__title">Study doses, not dosing advice</p>These are the doses used in the trials. A safe dose depends on the full assessment.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Agitation table"><table class="ag"><thead><tr><th scope="col">Option</th><th scope="col">Line</th><th scope="col">Level</th><th scope="col">Single dose</th><th scope="col">Max in 24 h</th></tr></thead><tbody>' + a.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.name) + (r.nb ? '*' : '') + ' ' + phTag(r) + '</th><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + '</td><td>' + esc(r.one) + '</td><td>' + esc(r.max) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="srcnote">* Studies were not specific to bipolar disorder; they included schizophrenia or other diagnoses.</p>' + phNote()); }
+    if (P.tb.flat) return page(head('Evidence map', P.tb.title + '. ' + P.tb.src + '. CANMAT gives only a line and a level here, and does not rank treatments within a line.') + tabs + [1, 2, 3, 0, -1].map(function (l) {
+      var rs = P.tb.other.filter(function (r) { return r.line === l; }); return !rs.length ? '' : '<h2>' + LINE[l] + '</h2><div class="table-wrap"><table class="ag"><thead><tr><th scope="col">Treatment</th><th scope="col">Level</th><th scope="col">Note</th></tr></thead><tbody>' + rs.map(function (r) { return '<tr><th scope="row">' + (r.d.length ? '<a href="#/drug/' + r.d[0] + '">' + esc(r.name) + '</a>' : esc(r.name)) + ' ' + phTag(r) + '</th><td>' + lvCell(r.lv) + '</td><td>' + (r.nt ? esc(r.nt) + '. ' : '').replace('.. ', '. ') + pg(r.p) + '</td></tr>'; }).join('') + '</tbody></table></div>'; }).join('') + phNote());
     var t = P.tb, rs = t.rows.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return !lineF || x.r.line === lineF; }), ci = -1; t.cols.forEach(function (c, i) { if (c.k === sortK) ci = i; });
     function val(v, c) { return c.kind === 'con' ? v : v == null ? 5 : v < 0 ? 10 + v : v; }   // sort: levels 1-4, no data, then negative (level 1 negative last)
     if (ci >= 0) rs.sort(function (a, b) { return val(a.r.v[ci], t.cols[ci]) - val(b.r.v[ci], t.cols[ci]) || a.i - b.i; });
@@ -360,11 +373,11 @@ window.SCREENS = function (S) {
   var picked = {};
   VIEWS.fit = function (k) {
     var P = phaseOf(k), t = P.tb, on = P.fit.filter(function (f) { return picked[P.k + f.id]; });
-    var res = t.rows.map(function (r) { return { r: r, f: on.filter(function (f) { return (f.fav || []).indexOf(r.id) >= 0; }), c: on.filter(function (f) { return (f.caut || []).indexOf(r.id) >= 0; }) }; });
+    var res = (t.flat ? t.other : t.rows).map(function (r) { return { r: r, f: on.filter(function (f) { return (f.fav || []).indexOf(r.id) >= 0; }), c: on.filter(function (f) { return (f.caut || []).indexOf(r.id) >= 0; }) }; });
     function row(x) { return '<li class="ft' + (x.f.length ? ' ft--f' : '') + (x.c.length ? ' ft--c' : '') + '"><span class="ft__n"><a href="#/drug/' + x.r.d[0] + '">' + esc(x.r.name) + '</a> ' + phTag(x.r) + '</span>' + x.f.map(function (f) { return '<span class="ft__t ft__t--f">Favoured: ' + esc(f.t.toLowerCase()) + '</span>'; }).join('') + x.c.map(function (f) { return '<span class="ft__t ft__t--c">Caution: ' + esc(f.t.toLowerCase()) + '</span>'; }).join('') + '</li>'; }
-    return page(head('Patient-fit view', 'Tick what applies to ' + P.pt + '. Treatments stay in CANMAT’s order; the tags show what each feature favours or cautions against.') + phaseTabs('fit', P.k) +
+    return page(head('Patient-fit view', 'Tick what applies to ' + P.pt + '. ' + (t.flat ? 'CANMAT does not rank treatments within a line here; the tags' : 'Treatments stay in CANMAT’s order; the tags') + ' show what each feature favours or cautions against.') + phaseTabs('fit', P.k) +
       '<div class="fit"><fieldset class="fit__q"><legend>Patient features</legend>' + P.fit.map(function (f) { return '<label><input type="checkbox" data-fit="' + P.k + f.id + '"' + (picked[P.k + f.id] ? ' checked' : '') + '><span>' + esc(f.t) + '</span></label>'; }).join('') + (on.length ? '<button type="button" class="link-btn" id="clr">Clear all</button>' : '') + '</fieldset><div class="fit__r">' +
-      (on.length ? '<div class="card"><h2>What CANMAT says</h2><ul class="says">' + on.map(function (f) { return '<li><b>' + esc(f.t) + '.</b> ' + esc(f.say) + ' ' + pg(f.p) + '</li>'; }).join('') + '</ul></div>' : '<p class="muted">Nothing ticked yet, so this is the standard order.</p>') +
+      (on.length ? '<div class="card"><h2>What CANMAT says</h2><ul class="says">' + on.map(function (f) { return '<li><b>' + esc(f.t) + '.</b> ' + esc(f.say) + ' ' + pg(f.p) + '</li>'; }).join('') + '</ul></div>' : '<p class="muted">Nothing ticked yet, so this is the standard list.</p>') +
       P.groups.map(function (h) { return '<h2>' + h[1] + '</h2>' + (h[2] ? '<p class="muted">' + h[2] + '</p>' : '') + '<ol class="fts">' + res.filter(function (x) { return x.r.grp === h[0]; }).map(row).join('') + '</ol>'; }).join('') +
       '<p class="srcnote">For study only. No tag means the guideline does not link that feature to that treatment. It does not check doses, interactions or medical conditions.</p>' + phNote() + '</div></div>');
   };
@@ -381,11 +394,11 @@ window.SCREENS = function (S) {
     PKEYS.forEach(function (k) { o[k] = allRows(PHASES[k]).filter(has(id)); }); return o;
   }
   /* The row that stands for the drug itself: used alone if there is one, otherwise as an add-on. Dose-form rows (LAI) come last. */
-  function solo(rows, id) { var own = rows.filter(function (r) { return r.d.length === 1 || r.d[0] === 'antidepressants' && id === 'antidepressants'; }), o = own.filter(function (r) { return !r.form; }); if (!o.length) o = own; return o.filter(function (r) { return !r.adj; })[0] || o[0]; }
+  function solo(rows, id) { var own = rows.filter(function (r) { return r.d.length === 1 || r.d[0] === 'antidepressants'; }), o = own.filter(function (r) { return !r.form; }); if (!o.length) o = own; return o.filter(function (r) { return !r.adj; })[0] || o[0]; }
   /* One cell per column, merged from every ranking table that lists the drug. The table made for that phase wins; other tables are named when they differ. */
   var CELL = [['am', 'mania'], ['ad', 'dep'], ['pa', 'maint'], ['pm', 'maint'], ['pd', 'maint'], ['as', 'mania'], ['at', 'mania'], ['ms', 'maint'], ['mt', 'maint'], ['sw', 'mania'], ['sm', 'dep']];
   function evidence(id) {
-    var src = PKEYS.map(function (k) { var P = PHASES[k]; return { P: P, r: solo(P.tb.rows.filter(has(id)), id) }; }).filter(function (x) { return x.r && !x.r.form; });
+    var src = PKEYS.map(function (k) { var P = PHASES[k]; return { P: P, r: solo(P.tb.rows.filter(has(id)), id) }; }).filter(function (x) { return x.r && !x.r.form && (x.r.d[0] !== 'antidepressants' || id === 'antidepressants'); });
     var alone = src.filter(function (x) { return !x.r.adj; }), use = alone.length ? alone : src; if (!use.length) return null;
     var html = CELL.map(function (c) {
       var hits = use.map(function (x) { for (var i = 0; i < x.P.tb.cols.length; i++) if (x.P.tb.cols[i].k === c[0]) return { P: x.P, c: x.P.tb.cols[i], v: x.r.v[i], n: x.r.n && x.r.n[i], x: x.r.x && x.r.x[i] }; return null; }).filter(Boolean); if (!hits.length) return '';
@@ -396,12 +409,13 @@ window.SCREENS = function (S) {
   }
   VIEWS.drug = function (id) {
     var nm = CM.drugNames[id];
-    if (!nm) return page(head('One drug, every phase', 'Lines so far come from acute mania, acute bipolar I depression and maintenance. Bipolar II fills in when its section is added.') + '<div class="lst">' + Object.keys(CM.drugNames).map(function (d) {
-      var x = drugRows(d), tags = PKEYS.map(function (k) { var r = solo(x[k], d); return r ? '<span class="dl"><span>' + PHASES[k].short + (r.form ? ', injection' : r.adj ? ', add-on' : '') + '</span> ' + lineTag(r.line) + '</span>' : ''; }).join('');
+    if (!nm) return page(head('One drug, every phase', 'Lines for acute mania, acute bipolar I depression, bipolar I maintenance and bipolar II.') + '<div class="lst">' + Object.keys(CM.drugNames).map(function (d) {
+      var x = drugRows(d), tags = PKEYS.map(function (k) { var r = solo(x[k], d), ad = r && r.line === 0 && r.d[0] === 'antidepressants' && x[k].filter(function (y) { return y.adj; })[0];
+        return (r ? [r].concat(ad || []) : []).map(function (r) { return '<span class="dl"><span>' + PHASES[k].short + (r.form ? ', injection' : r.adj ? ', add-on' : ad ? ', alone' : '') + '</span> ' + lineTag(r.line) + '</span>'; }).join(''); }).join('');
       return '<a class="li" href="#/drug/' + d + '"><span class="li__b"><strong>' + CM.drugNames[d] + '</strong></span><span class="li__m">' + (tags || (x.ag.length && !PKEYS.some(function (k) { return x[k].length; }) ? 'Agitation only' : 'In combination only')) + '</span></a>'; }).join('') + '</div>', 'narrow');
     var x = drugRows(id), ph = CM.ph.drugs[id], E = evidence(id);
     return page(crumb('#/drug', 'All treatments') + head(nm, 'What the 2018 bipolar guideline says so far') +
-      PKEYS.map(function (k) { var P = PHASES[k]; return x[k].length ? '<h2>' + P.tb.title + '</h2><div class="table-wrap"><table><thead><tr><th scope="col">Used as</th><th scope="col">Line</th><th scope="col">Level</th></tr></thead><tbody>' + x[k].map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + ' ' + pg(r.p) + (r.tx ? '<br><small>Text says level ' + r.tx + '</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''; }).join('') +
+      PKEYS.map(function (k) { var P = PHASES[k]; return x[k].length ? '<h2>' + P.tb.title + '</h2><div class="table-wrap"><table><thead><tr><th scope="col">Used as</th><th scope="col">Line</th><th scope="col">Level</th></tr></thead><tbody>' + x[k].map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + lvCell(r.lv) + ' ' + pg(r.p) + (r.nt ? '<br><small>' + esc(r.nt) + '</small>' : r.tx ? '<br><small>Text says level ' + r.tx + '</small>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : ''; }).join('') +
       (x.ag.length ? '<h2>Agitation</h2><div class="table-wrap"><table><tbody>' + x.ag.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + lineTag(r.line) + '</td><td>' + ev(r.lv) + ' ' + pg('110') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
       (E ? '<h2>Evidence in every phase, ' + (E.adj ? 'as an add-on' : 'used alone') + ' ' + pg(E.pg) + '</h2><dl class="ph5">' + E.html + '</dl><p class="srcnote">These are evidence levels from the ranking tables. Where the tables disagree, the one made for that phase is shown first.</p>' : '') +
       (CM.drugPearls[id] ? '<h2>Key points</h2><ul class="says">' + CM.drugPearls[id].map(function (k) { return '<li>' + esc(k[0]) + ' ' + pg(k[1]) + '</li>'; }).join('') + '</ul>' : '') +
@@ -410,7 +424,7 @@ window.SCREENS = function (S) {
 
   /* ---------- Why this line? ---------- */
   TITLES.why = 'Why this line?';
-  VIEWS.why = function () { return page(head('Why this line?', 'Think of your own answer first, then open the card.') + PKEYS.map(function (k) { return '<h2>' + PHASES[k].tab + '</h2>' + CM.why.filter(function (w) { return w.s === PHASES[k].s; }).map(function (w) { return '<details class="why" id="w-' + w.id + '"><summary>' + esc(w.t) + '</summary><div>' + w.a.map(function (a) { return '<p>' + md(a) + '</p>'; }).join('') + '<p class="why__t">' + esc(w.take) + '</p>' + (w.infer ? '<p class="srcnote">The guideline gives the ranking and the data; this link between them is the app’s reading.</p>' : '') + pg(w.p) + '</div></details>'; }).join(''); }).join(''), 'narrow'); };
+  VIEWS.why = function () { return page(head('Why this line?', 'Think of your own answer first, then open the card.') + SECTS.map(function (k) { return '<h2>' + k.tab + '</h2>' + CM.why.filter(function (w) { return w.s === k.s; }).map(function (w) { return '<details class="why" id="w-' + w.id + '"><summary>' + esc(w.t) + '</summary><div>' + w.a.map(function (a) { return '<p>' + md(a) + '</p>'; }).join('') + '<p class="why__t">' + esc(w.take) + '</p>' + (w.infer ? '<p class="srcnote">The guideline gives the ranking and the data; this link between them is the app’s reading.</p>' : '') + pg(w.p) + '</div></details>'; }).join(''); }).join(''), 'narrow'); };
   AFTER.why = function (id) { var d = id && document.getElementById('w-' + id); if (d) { d.open = true; window.requestAnimationFrame(function () { d.scrollIntoView({ block: 'center' }); }); } };
 
   /* ---------- Glossary + tap-to-define ---------- */

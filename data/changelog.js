@@ -3,6 +3,18 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '1.3.0',
+    date: '2026-12-22',
+    title: 'Bipolar 2018: bipolar II disorder',
+    items: [
+      { type: 'content', text: 'Section 6, bipolar II disorder: hypomania, depression, the antidepressant question and maintenance. Includes 40 flashcards and 15 quiz questions.', href: '#/read/bd/6' },
+      { type: 'feature', text: 'Bipolar II depression and maintenance join the evidence map, patient-fit view, and Line and level drill. CANMAT doesn’t rank these, so they aren’t in Rank the line.', href: '#/map/b2d' },
+      { type: 'content', text: 'Six new ladder cases, 20 new traps and nine new “Why this line?” cards.', href: '#/ladder' },
+      { type: 'feature', text: 'Sertraline, venlafaxine, bupropion, paroxetine, escitalopram, tranylcypromine and agomelatine now have their own drug pages.', href: '#/drug/sertraline' },
+      { type: 'update', text: 'Quiz questions in this section explain why each wrong answer is wrong.', href: '#/quiz/bd/6' }
+    ]
+  },
+  {
     version: '1.2.0',
     date: '2026-12-22',
     title: 'Bipolar 2018: maintenance',
