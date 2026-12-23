@@ -211,7 +211,7 @@ window.TEACH = function (S, X) {
     }
     function full() { var b = $('[data-do="full"]', box); if (b) b.textContent = fsOn() ? 'Exit full screen' : 'Full screen'; }
     document.addEventListener('keydown', key); document.addEventListener('fullscreenchange', full); document.addEventListener('webkitfullscreenchange', full);
-    stopRun = function () { document.removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', full); document.removeEventListener('webkitfullscreenchange', full); document.body.classList.remove('is-teaching'); outside.forEach(function (e) { e.inert = false; }); if (fsOn()) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (x) { /* already closed */ } };
+    stopRun = function () { document.removeEventListener('keydown', key); document.removeEventListener('fullscreenchange', full); document.removeEventListener('webkitfullscreenchange', full); document.body.classList.remove('is-teaching'); outside.forEach(function (e) { e.inert = false; }); if (fsOn() && !document.documentElement.classList.contains('focus-mode')) try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (x) { /* already closed */ } };
     save(); draw(true);
   }
 
