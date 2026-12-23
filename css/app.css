@@ -500,6 +500,7 @@ tr.is-g td:last-child{color:var(--l1);font-weight:700}tr.is-b td:last-child{colo
 .dl{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:3px 7px;margin:3px 0}
 .table-wrap td small{color:var(--ink-3)}
 .li__m:has(.dl){max-width:74%}
+@media (max-width:560px){.li:has(.dl){flex-wrap:wrap}.li:has(.dl) .li__b,.li:has(.dl) .li__m{flex:1 1 100%;max-width:100%}.dl{justify-content:flex-start;margin:4px 0}.dl>span:first-child{text-align:left}}
 
 /* ---------- Learning layer (js/learn.js) ---------- */
 .two{border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--surface);padding:16px 20px;margin:0 0 14px}

@@ -3,6 +3,15 @@
    On every release bump: this file, APP_META.version (data/app-meta.js) and VERSION (sw.js), then run make_offline_list.py. */
 window.APP_CHANGELOG = [
   {
+    version: '2.6.1',
+    date: '2026-12-23',
+    title: 'A page number and the drug list corrected',
+    items: [
+      { type: 'correction', text: 'Drug pages: the note under “In pregnancy and while breastfeeding” gave the page of the early PDF. It now gives the journal pages, 452–453.', href: '#/drug/lithium' },
+      { type: 'correction', text: 'One drug, every phase: on phones, long drug names no longer overlap the tags, and “add-on” is no longer written twice.', href: '#/drug' }
+    ]
+  },
+  {
     version: '2.6.0',
     date: '2026-12-23',
     title: 'Full screen from the sidebar button',
