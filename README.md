@@ -59,6 +59,7 @@ For 2.5.0 (22 Dec 2026) the evidence symbols were decoded from the early PDFs an
 - **Teaching mode** (2.3.0): quiz questions, traps, high-yield blanks or why cards on a full screen; count votes by tapping or with A to F or 1 to 6 (Space reveals, arrows move, U undoes, N shows notes); facilitator notes in a second window at `#/notes`; summary with what to go over again and a group quiz of the missed questions. It never changes personal progress.
 - **While reading**: 2-minute summary, step tracker, Check yourself, bookmarks, pre-test and post-test, Report an error. Confidence ratings (Guessed, Unsure, Sure) are optional.
 - **Look it up**: Next-step finder, Diagnostic helper, Look-alikes (with case drill), Same drug different answer, One-page summaries, Numbers to know (with drill), Where the article disagrees, PDF handouts, Evidence map, Patient-fit view (with side-effect features), One drug every phase, Why this line?, High yield, Glossary.
+- **How to Use** (menu > How to Use): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - Search (`/`), back and forward (`Alt+Left/Right`), Display sheet, What's new, backup export/import/undo, offline copy.
 
 ## Files
